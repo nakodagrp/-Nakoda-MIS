@@ -44,8 +44,9 @@
   }
   function scoreOf(pr, raw){
     var U = units(), sw = 0, sp = 0, parts = (pr.parts || []).map(function(part){ var w = Number(part.w) || 0, r = partOf(part, raw, U); if(r.pct != null && w > 0){ sw += w; sp += w * r.pct; } r.w = w; r.name = part.name; return r; });
-    parts.forEach(function(x){ x.pts = (x.pct != null && sw > 0) ? Math.round(x.w * x.pct / sw * 10) / 10 : null; });
-    return {score:sw > 0 ? Math.round(sp / sw) : null, parts:parts};
+    var tw = 0; parts.forEach(function(x){ tw += x.w; }); var partial = sw < 50 * (tw || 100) / 100;   /* v502: same rule as the server */
+    parts.forEach(function(x){ x.pts = (x.pct != null && sw > 0 && !partial) ? Math.round(x.w * x.pct / sw * 10) / 10 : null; });
+    return {score:(sw > 0 && !partial) ? Math.round(sp / sw) : null, parts:parts, partial:partial, counted:sw};
   }
   function grades(){ return ((W.draft && W.draft.grades) || []).slice().sort(function(a, b){ return b.min - a.min; }); }
   function gradeOf(v){ if(v == null) return ''; var g = grades(); for(var i = 0; i < g.length; i++) if(v >= Number(g[i].min)) return g[i].l; return g.length ? g[g.length - 1].l : ''; }
@@ -76,6 +77,9 @@
       '.kw-ch{display:inline-block;border:1px solid #d5dbe3;border-radius:16px;padding:6px 11px;font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;background:#fff}.kw-ch.on{background:#16202c;color:#fff;border-color:#16202c}' +
       '.kw-st{width:40px;height:40px;border-radius:9px;border:1px solid #d5dbe3;font-size:20px;font-weight:800;background:#fff;cursor:pointer}' +
       '.kw-cols2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}.kw-h5{font-size:11.5px;font-weight:800;color:#5b6675;letter-spacing:.05em;margin-bottom:6px}' +
+      '.kw-ban{display:flex;gap:12px;align-items:center;border-radius:12px;padding:11px 14px;font-weight:700;font-size:13.5px;margin-bottom:8px}.kw-ban.red{background:#fdecec;color:#b3261e}.kw-ban.yel{background:#fff4d6;color:#8a4b00}' +
+      '.kw-apps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.kw-ap{border:1px solid #e3e7ec;border-radius:10px;padding:7px 10px;background:#fff;max-width:340px}.kw-ap.need{border-color:#9aa5b1}.kw-ap b{display:block;font-size:13px}' +
+      '.kw-wrap{overflow-x:auto}' +
       '.kw-pv td{vertical-align:top}.kw-note{margin-top:10px;background:#fff4d6;color:#8a4b00;border-radius:10px;padding:10px 12px;font-size:12.5px;font-weight:700}' +
       '.kw-role{display:flex;justify-content:space-between;align-items:center;padding:10px 11px;border-radius:9px;margin-bottom:6px;font-weight:700;font-size:14px;border:1px solid #e1e6ec;cursor:pointer;background:#fff}.kw-role.on{border:2px solid #16202c;background:#f6f8fa}.kw-role small{font-weight:700;font-size:12px;color:#1e7a46}.kw-role small.bad{color:#c8232b}' +
       '.kw-add{border:1.5px dashed #aab4c0;color:#5b6675;text-align:center;padding:9px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer}' +
@@ -90,7 +94,8 @@
       '.kw-score{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding:12px 14px;border-radius:10px;font-weight:800;font-size:16px}' +
       '.kw-ov td,.kw-ov th{border:1px solid #d5dbe3;padding:9px;font-size:13px;text-align:left}.kw-ov th{background:#1f3a5f;color:#fff;font-size:12px}' +
       '.kw-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#16202c;color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;z-index:99999;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:opacity .3s}.kw-toast.bad{background:#b3261e}.kw-toast.hide{opacity:0;pointer-events:none}' +
-      '@media(max-width:1100px){.kw-grid{grid-template-columns:1fr}.kw-t .kw-hb{display:none}.kw-cols2{grid-template-columns:1fr}}' +
+      '@media(max-width:1650px){.kw-grid{grid-template-columns:240px minmax(0,1fr)}.kw-right{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:14px;align-items:start}.kw-right .kw-card:last-child{display:none}}' +
+      '@media(max-width:1100px){.kw-right{grid-template-columns:1fr}.kw-grid{grid-template-columns:1fr}.kw-t .kw-hb{display:none}.kw-cols2{grid-template-columns:1fr}}' +
       '@media(max-width:820px){.kw-wrap2.ed{grid-template-columns:1fr}.kw-drw{position:fixed;inset:0;z-index:9990;overflow:auto;border:0;padding:16px 16px 40px}.kw-back{display:inline-block;font-size:22px}}';
     document.head.appendChild(s);
   }
@@ -214,7 +219,28 @@
     var right = '<div><div class="kw-card"><h4>Live preview · this month</h4>' + (!W.data.people ? '<div id="kwPrev"></div>' : ppl.length ? '<select class="kw-sel" data-act="prev" style="width:100%;margin-bottom:8px;font-size:13.5px;padding:8px">' + ppl.map(function(z){ return '<option value="' + E(z.empId) + '"' + (who && z.empId === who.empId ? ' selected' : '') + '>' + E(z.name) + ' · ' + E(z.role) + '</option>'; }).join('') + '</select><div id="kwPrev"></div>' : '<div class="kw-mini">Nobody has this KRA yet — add an MIS role.</div>') + '</div>' +
       '<div class="kw-card"><h4>Everyone in this KRA</h4><div id="kwPpl"></div></div>' +
       '<div class="kw-card"><h4>Rules</h4><div class="kw-mini">• Total must be exactly 100.<br>• Each part is capped at 100%.<br>• A part with no number / no target is left out and the others count more.<br>• Old months keep their old weights.<br>• Every save is written in Change history.</div></div></div>';
-    return '<div class="kw-grid">' + left + center + right + '</div>';
+    return banners(pr) + '<div class="kw-grid">' + left + center + right.replace('<div><div class="kw-card"><h4>Live preview', '<div class="kw-right"><div class="kw-card"><h4>Live preview') + '</div>';
+  }
+  /* v502: say clearly what is wrong — not saved · MIS roles left in Default · which app sends numbers */
+  function banners(pr){
+    var h = '';
+    if(!W.data.saved) h += '<div class="kw-ban red"><span style="flex:1">● NOT SAVED YET — nobody is scored with these weights. Everyone still gets the old formula (40 done + 40 on time + 20 attendance).</span><button class="kw-b pr" data-act="save">✓ Save weights</button></div>';
+    if(pr.id !== 'default'){
+      var inAny = {}; W.draft.profiles.forEach(function(x){ (x.roles || []).forEach(function(r){ inAny[r.toLowerCase()] = 1; }); });
+      var keys = [String(pr.name || '').toLowerCase().split(/[^a-z]+/)[0], String(pr.id || '').toLowerCase()].filter(function(k){ return k && k.length >= 3 && !/^r[0-9a-z]{6,}$/.test(k); });
+      var sug = Object.keys(W.data.roles || {}).filter(function(r){ var l = r.toLowerCase(); return !inAny[l] && keys.some(function(k){ return l.indexOf(k) >= 0 || (k.length >= 4 && k.indexOf(l) >= 0 && l.length >= 3); }); });
+      sug.forEach(function(r){
+        var who = ((W.data.people || []).filter(function(p){ return String(p.role || '').toLowerCase() === r.toLowerCase(); }).map(function(p){ return p.name; }));
+        h += '<div class="kw-ban yel"><span style="flex:1">⚠ ' + (who.length ? '<b>' + E(who.slice(0, 3).join(', ')) + (who.length > 3 ? ' +' + (who.length - 3) : '') + '</b> (MIS role “' + E(r) + '”) ' + (who.length > 1 ? 'are' : 'is') : 'MIS role “' + E(r) + '” (' + W.data.roles[r] + ' people) is') + ' in <b>Default</b>, not in ' + E(pr.name) + '. Add the role “' + E(r) + '” to ' + E(pr.name) + '?</span><button class="kw-b" data-addrole="' + E(r) + '">+ Add “' + E(r) + '”</button></div>';
+      });
+    }
+    var st = W.data.appState;
+    if(st && Object.keys(st).length){
+      var need = {}; (pr.parts || []).forEach(function(x){ var a = String(x.src || '').split('.')[0]; if(a && a !== 'mis') need[a] = 1; });
+      h += '<div class="kw-apps"><span class="kw-mini" style="font-weight:800;align-self:center">Numbers from the apps:</span>' + Object.keys(st).map(function(a){ var x = st[a]; if(typeof x === 'string') x = {name:a, ok:x === 'ok', error:x === 'ok' ? '' : x, metrics:[]};
+        return '<div class="kw-ap' + (need[a] ? ' need' : '') + '"><b style="color:' + (x.ok ? '#1e6b3f' : '#b3261e') + '">' + (x.ok ? '✓ ' : '✕ ') + E(x.name || a) + '</b><span class="kw-mini">' + (x.ok ? (x.metrics.length ? E(x.metrics.join(' · ')) : 'answers, but sends no numbers') : 'not answering — ' + E(x.error || '')) + '</span></div>'; }).join('') + '</div>';
+    }
+    return h;
   }
   /* numbers only — called on every key press (no re-render, so typing keeps its place) */
   function calc(){
@@ -239,6 +265,7 @@
         return '<tr' + (x.pct == null ? ' style="color:#a0a7b1"' : '') + '><td><b>' + E(String(x.name || '').split(' (')[0]) + '</b> · ' + x.w + '%<div class="kw-mini">' + (x.pct == null ? '<span class="kw-warn">not counted — ' + E(x.why) + '</span>' : Math.round(x.pct) + '%') + '</div></td><td>' + fmt(x.val) + (x.tgt ? ' / ' + fmt(x.tgt) : '') + '</td><td style="text-align:right"><b>' + (x.pts == null ? '—' : x.pts) + '</b></td></tr>'; }).join('') + '</table>' +
         '<div class="kw-score" style="background:' + colOf(sc.score) + '18;color:' + colOf(sc.score) + '"><span>SCORE ' + (sc.score == null ? '—' : sc.score) + '</span><span>' + E(gradeOf(sc.score)) + '</span></div>' +
         '<div class="kw-mini" style="margin-top:6px">Own score with the weights on screen. Now: ' + (who.final == null ? '—' : who.final) + ' ' + E(who.label || '') + '.</div>' +
+        (sc.partial ? '<div class="kw-note" style="background:#fdecec;color:#b3261e">Only ' + sc.counted + '% of this KRA has numbers, so the OLD formula is used for ' + E(who.name) + ' until the apps send them (at least 50% needed).</div>' : '') +
         (nc ? '<div class="kw-note">⚠ ' + nc + ' part' + (nc > 1 ? 's are' : ' is') + ' not counted (no target / no data), so the other parts count more. Tap the part ▸ Target to fix.</div>' : '');
     }
     var pl = $('kwPpl');
@@ -316,12 +343,13 @@
   }
   function wire(p){
     p.onclick = function(ev){
-      var t = ev.target.closest('[data-tab],[data-sel],[data-act],[data-copy],[data-pick],[data-ed],[data-srcpick],[data-per],[data-wstep]'); if(!t || t.tagName === 'SELECT') return;
+      var t = ev.target.closest('[data-tab],[data-sel],[data-act],[data-copy],[data-pick],[data-ed],[data-srcpick],[data-per],[data-wstep],[data-addrole]'); if(!t || t.tagName === 'SELECT') return;
       if(t.dataset.ed != null && t.dataset.act == null){ W.ed = Number(t.dataset.ed); paint(); var dn = p.querySelector('.kw-drw [data-p="name"]'); if(dn && !prof().parts[W.ed].name) dn.focus(); return; }
       if(t.dataset.srcpick != null){ var px = prof().parts[W.ed]; if(!px) return; px.src = t.dataset.srcpick; if(!px.name){ var cc = (W.data.catalog || []).filter(function(z){ return z.src === px.src; })[0]; if(cc) px.name = cc.label.split(' · ').slice(-1)[0]; } var keepTop = (p.querySelector('.kw-srcs') || {}).scrollTop || 0; paint(); var ns = p.querySelector('.kw-srcs'); if(ns) ns.scrollTop = keepTop; return; }
       if(t.dataset.per){ var pp = prof().parts[W.ed]; if(!pp) return; pp.per = t.dataset.per; [].forEach.call(p.querySelectorAll('[data-per]'), function(e){ e.classList.toggle('on', e.dataset.per === pp.per); }); calc(); return; }
       if(t.dataset.wstep){ var pw = prof().parts[W.ed]; if(!pw) return; pw.w = Math.max(0, Math.min(100, (Number(pw.w) || 0) + Number(t.dataset.wstep))); var wi = p.querySelector('.kw-drw [data-p="w"]'); if(wi) wi.value = pw.w; calc(); return; }
       if(t.dataset.tab){ W.tab = t.dataset.tab; paint(); return; }
+      if(t.dataset.addrole){ var pa = prof(); pa.roles = pa.roles || []; if(pa.roles.indexOf(t.dataset.addrole) < 0) pa.roles.push(t.dataset.addrole); paint(); say('Added “' + t.dataset.addrole + '” — press Save weights'); return; }
       if(t.dataset.copy){ copyOv(t.dataset.copy); return; }
       if(t.dataset.sel){ W.sel = t.dataset.sel; W.prev = ''; W.ed = null; W.ren = 0; paint(); return; }
       if(t.dataset.pick){ W.prev = t.dataset.pick; var s = p.querySelector('[data-act="prev"]'); if(s) s.value = W.prev; calc(); return; }

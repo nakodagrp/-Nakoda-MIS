@@ -138,6 +138,7 @@ REQUIRED_FIXES = [
     ("function scrub(r)",              "v488 a finished task never comes back as open — tasks2.js"),
     ("function stepsBox(",             "v492 checklist sub-steps — tasks2.js"),
     ("window.renderKraWeights",        "v498 KRA weights tab (MIS only) — kraw.js"),
+    ("function banners(pr)",           "v502 KRA weights banners + app status — kraw.js"),
     ("function rowSub(x)",             "v501 KRA weights parts list + edit panel — kraw.js"),
     ("window.__kraPickMonth",          "v499 KRA person page (month, activity, tasks) — kra.js"),
     ("window.__kraReset",               "v498 KRA & KPI grades + role KRA parts — kra.js"),
