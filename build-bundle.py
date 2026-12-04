@@ -58,33 +58,95 @@ MODULES = [
     'watemplates.js',
     'membership.js',     # must precede patients.js (openIssueCardModal)
     'bulksend.js',
-    'messaging.js',     # Bulk Message Send + Timely Message
+    # 'messaging.js'  — v469: removed (screen gone; file kept in _removed-v469)
     'cardadmin.js',
     'tasks.js',
     'calendar.js',
     'attendance.js',
     'hrmodules.js',
-    'leave.js',
-    'accounts.js',
+    # 'leave.js'  — v469: removed (screen gone; file kept in _removed-v469)
+    # 'accounts.js',   # v480: Accounts removed from the MIS
     'training.js',
     'assets.js',
-    'inventory.js',
-    'stockauto.js',
-    'purchase.js',
-    'payreq.js',
+    # 'inventory.js'  — v495: replaced by inv2.js (new Inventory)
+    # 'stockauto.js'  — v495: replaced by inv2.js
+    # 'purchase.js'  — v495: replaced by inv2.js
+    'inv2.js',          # v495: NEW Inventory — reagents in tests, order & send, tests-done upload, audit (backend 55_Inv2.gs)
+    # 'payreq.js'  — v469: removed (screen gone; file kept in _removed-v469)
     'combo.js',
-    'recurring.js',
-    'finance.js',
-    'statementtable.js',
-    'bankpreview.js',
+    'recurring.js',      # v470: back (user keeps Recurring Tasks)
+    # 'finance.js',   # v480: Accounts removed from the MIS
+    # 'statementtable.js',   # v480: Accounts removed from the MIS
+    # 'bankpreview.js',   # v480: Accounts removed from the MIS
     'ops.js',            # must precede patients.js (openCollectSample)
-    'patients.js',       # Patient CRM
-    'quicklog.js',
+    # 'patients.js'  — v469: removed (screen gone; file kept in _removed-v469)
+    # 'quicklog.js'  — v469: removed (screen gone; file kept in _removed-v469)
     'extras.js',
+    'crmlink.js', 'mktlink.js', 'pclink.js', 'saleslink.js', 'fuhub.js', 'dashhub.js', 'navtrim.js', 'leave2.js', 'payslip.js', 'kra.js', 'kraw.js', 'homebar.js', 'tasks2.js', 'accappr.js',   # v484: Task system — Checklist + Delegation, new My Tasks (tasks2.js; backend 53_Tasks.gs)
+             # v481: KRA & KPI tab + home app bar   # v449 PathConnect CRM button · v458/v460 Dashboard (dashhub.js)
+           # v435 Open CRM button (Nakoda CRM app in /crm/) - must be LAST
 ]
 
 OUT = 'nakoda.bundle.js'
 SW  = 'sw.js'
+
+# v447 — NEVER SHIP A BUNDLE THAT HAS LOST A FIX.
+# On 25 Oct a bundle built from OLD copies of the modules (another folder) went live and silently removed the
+# v444 iPhone "Check in does nothing" fix. Every fix that must never disappear is listed here with a piece of
+# text that only exists when that fix is in the code. If any is missing the build STOPS and nothing is written.
+# When you add an important fix, add a line here.
+REQUIRED_FIXES = [
+    ("ATT._pqPaintTs",                 "v444 iPhone Check in fix (paint loop) — attendance.js"),
+    ("box._attHtml",                    "v447 iPhone tap safety net — attendance.js"),
+    ("needSelfie(){ return false; }",   "v438 no selfie — attendance.js"),
+    ("_noPhotos",                       "v439/v440 no photo boxes + punch location — attendance.js"),
+    ("dragSelect(table)",               "v442 drag-to-tick Membership Cards — bulksend.js"),
+    ("cotList",                         "v443 Doctor COT — api.js / accounts.js / app.js"),
+    ("Nakoda Marketing",                "v445 Nakoda Marketing button — mktlink.js"),
+    ("openPathConnect",                "v449 PathConnect CRM button + Dashboard card — pclink.js"),
+    ("attDashCard",                     "v448 Attendance card + Check in / out on the Dashboard — attendance.js"),
+    ("send ANY number of cards",        "v450 Membership Cards any number (cardbatch, in pclink.js)"),
+    ("misTok()",                        "v451 Open CRM signs in by itself — crmlink.js"),
+    ("renderFollowupHub",              "v453 Follow-ups page = all apps (CRM + PathConnect + Marketing) — fuhub.js"),
+    ("LEAD_MIN = 5",                   "v454 Follow-ups doer-first, shows 5 min before — fuhub.js"),
+    (".fu-filters{display:flex",       "v455 Follow-ups filter row CSS — fuhub.js"),
+    ("S.user.Role)||'').trim()==='CRM Head'", "v456 WhatsApp Templates menu for CRM Head — app.js"),
+    ("function attViewOnly()",          "v457 view-only attendance of all staff (Sihir Mehta) — attendance.js"),
+    ("before shift end = half day",     "v452 early-out rule note — attendance.js"),
+    ("__dhLoad",                       "v458 Dashboard: My tasks / KRA & KPI / card sending — dashhub.js"),
+    ("getElementById('dhKpi')||crm",   "v458 Attendance card between My tasks and KRA & KPI — attendance.js"),
+    ("function takeBiz(",              "v460 By branch business table under card sending — dashhub.js"),
+    ("openNakodaSales",                "v462 Nakoda Sales button + Dashboard card — saleslink.js"),
+    ("ATT._srvOk",                      "v461 Dashboard attendance card waits for the server before Check in — attendance.js"),
+    ("saveLater(",                     "v463 Follow-ups Call later + By person — fuhub.js"),
+    ("function curF()",                "v464 Follow-ups separate chips + full FMS flows — fuhub.js"),
+    ("REAL numbers from each app",     "v465 FMS real numbers at every step — fuhub.js"),
+    ("function deepHash(",             "v467 Dashboard Open = the app at that lead — dashhub.js"),
+    ("MIS_OFF_PAGES",                  "v468 menu trim (Calendar, Patient CRM, … removed) — navtrim.js"),
+    ("__lv2Load",                      "v471 new Leave system — leave2.js"),
+    ("__pslLoad",                      "v473 Payslip tab + Nakoda Payroll button — payslip.js"),
+    ("window.__fuFocus",               "v466 Dashboard Open = only that lead on Follow-ups — dashhub.js + fuhub.js"),
+    ("window.__tkPaintDash",           "v484 Task system: My Tasks + Dashboard list + Checklist setup — tasks2.js"),
+    ("window.__tkAll",                 "v484 Dashboard My tasks reads the Task system — dashhub.js"),
+    ("window.__accOpen",               "v489 Nakoda Accounts bill approval inside the MIS — accappr.js"),
+    ("x.app === 'acc' && window.__accOpen", "v489 My tasks 📄 Review opens the approval sheet — tasks2.js"),
+    ("window.__accQuick",              "v490 Approve / Reject (with note) in the My tasks row — accappr.js"),
+    ("data-act=\"acc-no\"",            "v490 Reject button in the row — tasks2.js"),
+    ("acx-pg2",                        "v490 PDF patient list drawn page by page — accappr.js"),
+    ("window.NAKODA_CONFIG && window.NAKODA_CONFIG.API_URL", "v491 Accounts approval calls the MIS server link — accappr.js"),
+    ("window.__tkStampTick",           "v487 Tasks live updates (15 s check) — tasks2.js"),
+    ("function scrub(r)",              "v488 a finished task never comes back as open — tasks2.js"),
+    ("function stepsBox(",             "v492 checklist sub-steps — tasks2.js"),
+    ("window.renderKraWeights",        "v498 KRA weights tab (MIS only) — kraw.js"),
+    ("window.__kraPickMonth",          "v499 KRA person page (month, activity, tasks) — kra.js"),
+    ("window.__kraReset",               "v498 KRA & KPI grades + role KRA parts — kra.js"),
+]
+GITHUB_DIR = 'GITHUB-FOLDER'
+
+
+def build_num(text, pattern):
+    m = re.search(pattern, text or '')
+    return int(m.group(1)) if m else 0
 
 
 def fail(msg):
@@ -134,6 +196,35 @@ def main():
         if not src.endswith('\n'):
             parts.append('\n')
     bundle = ''.join(parts)
+
+    # ---- v447 safety checks: no lost fixes, no going backwards ----
+    lost = [why for (marker, why) in REQUIRED_FIXES if marker not in bundle]
+    if lost:
+        fail('this build has LOST these fixes (the module files are older copies?):\n         - ' +
+             '\n         - '.join(lost) +
+             '\n       Nothing was written. Build only from the ROOT folder\'s current module files.')
+    new_app = build_num(bundle, r"var APP_BUILD='v(\d+)'")
+    # v452: bundles other sessions left in 'Claude outputs/*/upload-to-GitHub' count too (v450/v451 were only there)
+    import glob
+    for other in glob.glob(os.path.join('Claude outputs', '*', 'upload-to-GitHub', OUT)):
+        try:
+            with open(other, encoding='utf-8') as fh:
+                ov = build_num(fh.read(), r"var APP_BUILD='v(\d+)'")
+        except Exception:
+            ov = 0
+        if ov and new_app and new_app <= ov:
+            fail('a NEWER or equal build v%d already exists in %s.\n'
+                 '       Its changes may not be in these module files. Merge them first, then bump APP_BUILD above v%d.'
+                 % (ov, other, ov))
+    live_path = os.path.join(GITHUB_DIR, OUT)
+    if os.path.exists(live_path):
+        with open(live_path, encoding='utf-8') as fh:
+            live_app = build_num(fh.read(), r"var APP_BUILD='v(\d+)'")
+        if live_app and new_app and new_app < live_app:
+            fail('APP_BUILD in app.js is v%d but %s already has v%d.\n'
+                 '       This would go BACKWARDS. Bump APP_BUILD in app.js above v%d first.'
+                 % (new_app, live_path, live_app, live_app))
+    print('  safety check: all %d required fixes present, APP_BUILD v%d' % (len(REQUIRED_FIXES), new_app))
 
     # ---- bump the cache version so browsers actually fetch the new build ----
     new_ver = None

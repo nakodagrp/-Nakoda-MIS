@@ -1,0 +1,324 @@
+/* ============================================================================================
+ *  Nakoda MIS — ⚖ KRA WEIGHTS (only the MIS admin sees this tab)                     kraw.js   v498
+ *  · Edit weights — per role: parts (name · counted from · target · weight %), MIS roles, managers own/team,
+ *    starts-from month, grades. Save only when every role totals 100 %. Live preview with real numbers.
+ *  · All roles — the overview table + Copy table / Copy for WhatsApp.   · Change history — who changed what.
+ *  Backend: 45_DashHub 'dhub' ops kwMe / kwGet / kwSave (56_KraWeights.gs). Scores: 52_WorkKra.gs. Loads after kra.js.
+ * ============================================================================================ */
+(function(){
+  var CFG = window.NAKODA_CONFIG || {};
+  var W = {tab:'edit', data:null, draft:null, sel:'', prev:'', busy:false, saving:false, err:'', admin:null, meTok:''};
+  var LS = 'kw_cache_v1';
+  function $(i){ return document.getElementById(i); }
+  function E(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function tok(){ try{ return localStorage.getItem('nk_tok') || ''; }catch(e){ return ''; } }
+  function post(b){ b.action = 'dhub'; b.token = tok(); return fetch(CFG.API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(b), redirect:'follow'}).then(function(r){ return r.json(); }); }
+  function clone(o){ return JSON.parse(JSON.stringify(o)); }
+  function say(m, bad){ try{ if(typeof window.toast === 'function') return window.toast(m, bad ? 'error' : 'success'); }catch(e){} var t = $('kwToast'); if(!t){ t = document.createElement('div'); t.id = 'kwToast'; document.body.appendChild(t); } t.textContent = m; t.className = 'kw-toast' + (bad ? ' bad' : ''); clearTimeout(t._h); t._h = setTimeout(function(){ t.className = 'kw-toast hide'; }, 3500); }
+  function lsGet(){ try{ var o = JSON.parse(localStorage.getItem(LS) || 'null'); return o && o.tok === tok() ? o.d : null; }catch(e){ return null; } }
+  function lsPut(d){ try{ var s = JSON.stringify({tok:tok(), d:d}); if(s.length < 2500000) localStorage.setItem(LS, s); }catch(e){} }
+
+  /* ---------- the same counting as 56_KraWeights.gs (for the live preview) ---------- */
+  function units(){ var u = {}; ((W.data && W.data.catalog) || []).forEach(function(c){ u[c.src] = c.unit; }); return u; }
+  function tgtOf(part){
+    var n = Number(String(part.tgt == null ? '' : part.tgt).replace(/[^\d.]/g, '')); if(!(n > 0)) return 0;
+    var P = W.data.period, fw = W.data.fullWd || 26;
+    if(part.per === 'day') return n * P.workDays;
+    return n * P.workDays / fw;
+  }
+  function partOf(part, raw, U){
+    var s = String(part.src || ''), pct = null, val = null, tgt = null, why = '';
+    raw = raw || {app:{}};
+    if(s === 'mis.att'){ if(raw.att == null) why = 'no attendance part'; else { pct = raw.att; val = raw.att + '%'; } }
+    else if(s === 'mis.done'){ if(!raw.g) why = 'no work given'; else { pct = raw.d * 100 / raw.g; val = raw.d; tgt = raw.g; } }
+    else if(s === 'mis.ontime'){ if(!raw.g) why = 'no work given'; else { pct = raw.o * 100 / raw.g; val = raw.o; tgt = raw.g; } }
+    else if(s === 'mis.fu'){ if(!raw.fuG) why = 'no follow-ups given'; else { pct = raw.fuO * 100 / raw.fuG; val = raw.fuO; tgt = raw.fuG; } }
+    else {
+      var unit = U[s], v = (raw.app || {})[s];
+      if(!unit) why = 'the app does not send this number yet';
+      else if(unit === 'pct'){ if(!v || !(Number(v[1]) > 0)) why = 'nothing to count yet'; else { val = Number(v[0]) || 0; tgt = Number(v[1]); pct = val * 100 / tgt; } }
+      else { val = v ? (Number(v[0]) || 0) : 0; tgt = tgtOf(part) || (v ? Number(v[1]) || 0 : 0); if(!(tgt > 0)) why = 'no target set'; else pct = val * 100 / tgt; }
+    }
+    if(pct != null) pct = Math.max(0, Math.min(100, pct));
+    return {pct:pct, val:val, tgt:tgt, why:why};
+  }
+  function scoreOf(pr, raw){
+    var U = units(), sw = 0, sp = 0, parts = (pr.parts || []).map(function(part){ var w = Number(part.w) || 0, r = partOf(part, raw, U); if(r.pct != null && w > 0){ sw += w; sp += w * r.pct; } r.w = w; r.name = part.name; return r; });
+    parts.forEach(function(x){ x.pts = (x.pct != null && sw > 0) ? Math.round(x.w * x.pct / sw * 10) / 10 : null; });
+    return {score:sw > 0 ? Math.round(sp / sw) : null, parts:parts};
+  }
+  function grades(){ return ((W.draft && W.draft.grades) || []).slice().sort(function(a, b){ return b.min - a.min; }); }
+  function gradeOf(v){ if(v == null) return ''; var g = grades(); for(var i = 0; i < g.length; i++) if(v >= Number(g[i].min)) return g[i].l; return g.length ? g[g.length - 1].l : ''; }
+  function colOf(v){ return v == null ? '#9aa0a6' : v >= 90 ? '#1a7f37' : v >= 60 ? '#c78a00' : '#DA1017'; }
+  function total(pr){ return (pr.parts || []).reduce(function(a, x){ return a + (Math.round(Number(x.w)) || 0); }, 0); }
+  function prof(){ var d = W.draft; if(!d) return null; var p = null; d.profiles.forEach(function(x){ if(x.id === W.sel) p = x; }); return p || d.profiles[0]; }
+  function profileFor(role){ var r = String(role || '').trim().toLowerCase(), def = null, hit = null; W.draft.profiles.forEach(function(p){ if(p.id === 'default') def = p; if(!hit && (p.roles || []).some(function(x){ return String(x).trim().toLowerCase() === r; })) hit = p; }); return hit || def; }
+  function peopleOf(pr){ return ((W.data && W.data.people) || []).filter(function(x){ return profileFor(x.role) === pr; }); }
+  function fmt(v){ if(v == null || v === '') return '—'; if(typeof v !== 'number') return E(v); var r = Math.round(v); return Math.abs(r) >= 1000 ? r.toLocaleString('en-IN') : String(Math.round(v * 10) / 10); }
+  function dirty(){ return W.data && W.draft && JSON.stringify(W.draft) !== JSON.stringify(W.data.draft); }
+  function monthName(ym){ var M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; return M[Number(ym.slice(5, 7)) - 1] + ' ' + ym.slice(0, 4); }
+  function addMonths(d10, n){ var y = +d10.slice(0, 4), m = +d10.slice(5, 7) - 1 + n; y += Math.floor(m / 12); m = ((m % 12) + 12) % 12; return y + '-' + String(m + 1).padStart(2, '0') + '-01'; }
+
+  function css(){
+    if($('kwCss')) return;
+    var s = document.createElement('style'); s.id = 'kwCss';
+    s.textContent =
+      '.kw-wrap{max-width:1500px}.kw-card{background:#fff;border:1px solid #e3e7ec;border-radius:14px;padding:14px;margin-bottom:12px}.kw-card h4{margin:0 0 10px;font-size:12px;color:#5b6675;letter-spacing:.05em;text-transform:uppercase}' +
+      '.kw-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.kw-h h2{margin:0;font-size:20px}.kw-lock{font-size:12px;background:#f1eafd;color:#5b2fa8;border-radius:20px;padding:3px 10px;font-weight:700}' +
+      '.kw-tabs{display:flex;gap:6px;margin:12px 0 14px;flex-wrap:wrap;align-items:center}.kw-tb{padding:7px 14px;border-radius:20px;border:1px solid #d5dbe3;font-size:13px;font-weight:700;cursor:pointer;background:#fff;color:#334}.kw-tb.on{background:#16202c;color:#fff;border-color:#16202c}' +
+      '.kw-grid{display:grid;grid-template-columns:240px minmax(0,1fr) 310px;gap:14px;align-items:start}' +
+      '.kw-role{display:flex;justify-content:space-between;align-items:center;padding:10px 11px;border-radius:9px;margin-bottom:6px;font-weight:700;font-size:14px;border:1px solid #e1e6ec;cursor:pointer;background:#fff}.kw-role.on{border:2px solid #16202c;background:#f6f8fa}.kw-role small{font-weight:700;font-size:12px;color:#1e7a46}.kw-role small.bad{color:#c8232b}' +
+      '.kw-add{border:1.5px dashed #aab4c0;color:#5b6675;text-align:center;padding:9px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer}' +
+      '.kw-t{width:100%;border-collapse:collapse;font-size:13.5px}.kw-t th{text-align:left;font-size:11px;color:#7a8594;letter-spacing:.05em;padding:6px;border-bottom:1px solid #e1e6ec;text-transform:uppercase}.kw-t td{padding:7px 6px;border-bottom:1px solid #eef1f4;vertical-align:middle}' +
+      '.kw-in{border:1px solid #cbd3dc;border-radius:8px;padding:7px 9px;background:#fff;font-size:13.5px;width:100%;box-sizing:border-box;font-family:inherit}.kw-in:focus{outline:2px solid #2f6fdb33;border-color:#2f6fdb}' +
+      '.kw-w{width:64px;text-align:center;font-weight:800;font-size:15px}.kw-bar{height:8px;border-radius:5px;background:#eef1f4;overflow:hidden;min-width:60px}.kw-bar i{display:block;height:100%;background:#2f6fdb}' +
+      '.kw-x{color:#9aa4b1;font-size:16px;text-align:center;cursor:pointer;background:none;border:0}.kw-x:hover{color:#c8232b}' +
+      '.kw-tot{display:flex;align-items:center;gap:12px;margin-top:12px;padding:12px 14px;border-radius:10px;background:#e8f6ee;color:#1e6b3f;font-weight:800}.kw-tot.bad{background:#fdecec;color:#b3261e}' +
+      '.kw-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap}.kw-b{padding:10px 16px;border-radius:9px;font-weight:700;font-size:13.5px;border:1px solid #cbd3dc;background:#fff;cursor:pointer}.kw-b.pr{background:#16202c;color:#fff;border-color:#16202c}.kw-b[disabled]{opacity:.5;cursor:default}' +
+      '.kw-chip{display:inline-flex;align-items:center;gap:6px;background:#eef2f7;border-radius:14px;padding:4px 6px 4px 10px;font-size:12.5px;margin:0 4px 6px 0;font-weight:700}.kw-chip button{border:0;background:none;color:#8a94a3;cursor:pointer;font-size:13px}' +
+      '.kw-mini{font-size:12.5px;color:#5b6675;line-height:1.5}.kw-warn{color:#b3261e;font-size:11.5px;font-weight:700}.kw-sel{border:1px solid #cbd3dc;border-radius:8px;padding:6px 8px;font-size:12.5px;background:#fff;font-family:inherit;max-width:100%}' +
+      '.kw-score{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding:12px 14px;border-radius:10px;font-weight:800;font-size:16px}' +
+      '.kw-ov td,.kw-ov th{border:1px solid #d5dbe3;padding:9px;font-size:13px;text-align:left}.kw-ov th{background:#1f3a5f;color:#fff;font-size:12px}' +
+      '.kw-toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:#16202c;color:#fff;padding:12px 18px;border-radius:12px;font-weight:700;z-index:99999;box-shadow:0 8px 24px rgba(0,0,0,.25);transition:opacity .3s}.kw-toast.bad{background:#b3261e}.kw-toast.hide{opacity:0;pointer-events:none}' +
+      '@media(max-width:1100px){.kw-grid{grid-template-columns:1fr}.kw-t .kw-hb{display:none}}';
+    document.head.appendChild(s);
+  }
+  function page(){
+    var p = $('page-kraw');
+    if(!p){ var ref = $('page-kra') || $('page-leave') || $('page-dashboard'); if(!ref) return null; p = document.createElement('div'); p.id = 'page-kraw'; p.className = 'hidden'; ref.parentNode.insertBefore(p, ref.nextSibling); }
+    return p;
+  }
+
+  function load(fresh){
+    if(!W.data){ var c = lsGet(); if(c){ W.data = c; W.draft = clone(c.draft); } }
+    if(W.busy) return; W.busy = true; W.err = '';
+    post({op:'kwGet', fresh:!!fresh}).then(function(r){
+      W.busy = false;
+      if(!r || !r.ok){ W.err = (r && r.error) || 'No answer'; paint(); return; }
+      var keep = dirty() ? W.draft : null;
+      W.data = r; lsPut(r);
+      W.draft = keep || clone(r.draft);
+      if(!W.sel || !W.draft.profiles.some(function(p){ return p.id === W.sel; })) W.sel = W.draft.profiles[0].id;
+      paint();
+    }, function(e){ W.busy = false; W.err = 'Network: ' + (e && e.message || e); paint(); });
+  }
+
+  /* ---------- painting ---------- */
+  function paint(){
+    var p = page(); if(!p || p.classList.contains('hidden')) return;
+    css();
+    var h = '<div class="kw-wrap"><div class="kw-h"><h2>⚖ KRA weights by role</h2><span class="kw-lock">🔒 Only MIS can see and edit</span>' + (W.busy ? '<span class="kw-mini">Refreshing…</span>' : '') + '</div>' +
+      '<div class="kw-tabs">' + [['edit','Edit weights'],['all','All roles (overview)'],['hist','Change history']].map(function(t){ return '<span class="kw-tb' + (W.tab === t[0] ? ' on' : '') + '" data-tab="' + t[0] + '">' + t[1] + '</span>'; }).join('') +
+      (W.tab === 'all' ? '<span style="margin-left:auto"></span><span class="kw-tb" data-copy="t">⧉ Copy table</span><span class="kw-tb" data-copy="w">⧉ Copy for WhatsApp</span>' : '') + '</div>';
+    if(!W.data){ h += '<div class="kw-card">' + (W.err ? '<b style="color:#b3261e">' + E(W.err) + '</b>' : 'Loading…') + '</div></div>'; p.innerHTML = h; wire(p); return; }
+    if(W.err) h += '<div class="kw-card" style="color:#b3261e;font-weight:700">' + E(W.err) + '</div>';
+    if(W.tab === 'edit') h += editHtml(); else if(W.tab === 'all') h += allHtml(); else h += histHtml();
+    p.innerHTML = h + '</div>'; wire(p); calc();
+  }
+  function srcOptions(cur){
+    var cat = W.data.catalog || [], groups = {}, order = [], found = false;
+    cat.forEach(function(c){ var g = c.app === 'mis' ? 'MIS' : (c.label.split(' · ')[0] || c.app); if(!groups[g]){ groups[g] = []; order.push(g); } groups[g].push(c); if(c.src === cur) found = true; });
+    var h = '<option value="">— pick —</option>';
+    if(cur && !found) h += '<option value="' + E(cur) + '" selected>⚠ ' + E(cur) + ' — not sent by the app yet</option>';
+    order.forEach(function(g){ h += '<optgroup label="' + E(g) + '">' + groups[g].map(function(c){ return '<option value="' + E(c.src) + '"' + (c.src === cur ? ' selected' : '') + '>' + E(c.label.indexOf(' · ') > 0 && c.app !== 'mis' ? c.label.split(' · ').slice(1).join(' · ') : c.label) + '</option>'; }).join('') + '</optgroup>'; });
+    return h;
+  }
+  function editHtml(){
+    var d = W.draft, pr = prof(), U = units(), isDef = pr.id === 'default';
+    var used = {}; d.profiles.forEach(function(x){ if(x !== pr) (x.roles || []).forEach(function(r){ used[r.toLowerCase()] = x.name; }); });
+    var roleList = Object.keys(W.data.roles || {}).sort();
+    var left = '<div><div class="kw-card"><h4>Roles</h4>' + d.profiles.map(function(x){ var t = total(x); return '<div class="kw-role' + (x === pr ? ' on' : '') + '" data-sel="' + E(x.id) + '"><span>' + E(x.name) + '</span><small class="' + (t === 100 ? '' : 'bad') + '" data-rt="' + E(x.id) + '">' + t + (t === 100 ? ' ✓' : ' ✗') + '</small></div>'; }).join('') +
+      '<div class="kw-add" data-act="addRole">+ Add role</div></div>' +
+      '<div class="kw-card"><h4>Grades</h4>' + d.grades.map(function(g, i){ return '<div style="display:flex;gap:6px;align-items:center;margin-bottom:6px"><input class="kw-in" data-g="l" data-i="' + i + '" value="' + E(g.l) + '" style="flex:1"><input class="kw-in" data-g="min" data-i="' + i + '" value="' + E(g.min) + '" inputmode="numeric" style="width:58px;text-align:center;font-weight:800"><span class="kw-mini">+</span>' + (d.grades.length > 2 ? '<button class="kw-x" data-act="delGrade" data-i="' + i + '" title="Remove">✕</button>' : '') + '</div>'; }).join('') +
+      '<div class="kw-add" data-act="addGrade" style="padding:6px">+ Add grade</div><div class="kw-mini" style="margin-top:6px">Score at or above the number gets that grade. Same for every role.</div></div></div>';
+    var rows = (pr.parts || []).map(function(x, i){
+      var pc = U[x.src] === 'pct' || /^mis\./.test(x.src || '');
+      return '<tr><td><input class="kw-in" data-p="name" data-i="' + i + '" value="' + E(x.name) + '" placeholder="Part name"></td>' +
+        '<td><select class="kw-sel" data-p="src" data-i="' + i + '" style="width:100%">' + srcOptions(x.src) + '</select></td>' +
+        '<td>' + (pc ? '<span class="kw-mini">— (a %)</span>' : '<div style="display:flex;gap:4px"><input class="kw-in" data-p="tgt" data-i="' + i + '" value="' + E(x.tgt) + '" inputmode="numeric" placeholder="from app" style="min-width:70px"><select class="kw-sel" data-p="per" data-i="' + i + '"><option value="month"' + (x.per !== 'day' ? ' selected' : '') + '>/ month</option><option value="day"' + (x.per === 'day' ? ' selected' : '') + '>/ day</option></select></div>') + '</td>' +
+        '<td><input class="kw-in kw-w" data-p="w" data-i="' + i + '" value="' + E(x.w) + '" inputmode="numeric"></td>' +
+        '<td class="kw-hb"><div class="kw-bar"><i data-bar="' + i + '" style="width:' + Math.min(100, Number(x.w) || 0) + '%"></i></div></td>' +
+        '<td><button class="kw-x" data-act="delPart" data-i="' + i + '" title="Remove part">✕</button></td></tr>';
+    }).join('');
+    var opts = roleList.filter(function(r){ return !used[r.toLowerCase()] && !(pr.roles || []).some(function(x){ return x.toLowerCase() === r.toLowerCase(); }); });
+    var fromOpts = [], cur = d.from, t1 = (W.data.today || '').slice(0, 8) + '01';
+    [0, 1, 2, 3].forEach(function(n){ var m = addMonths(t1, n); fromOpts.push(m); });
+    if(fromOpts.indexOf(cur) < 0) fromOpts.unshift(cur);
+    var center = '<div class="kw-card"><div style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><input class="kw-in" data-pr="name" value="' + E(pr.name) + '" style="font-weight:800;font-size:15px;max-width:340px"' + (isDef ? ' readonly title="The Default KRA keeps its name"' : '') + '><span class="kw-mini" style="flex:1">parts and weights</span>' + (isDef ? '' : '<button class="kw-b" data-act="delRole" style="padding:6px 10px;font-size:12px">🗑 Remove role</button>') + '</div>' +
+      '<table class="kw-t"><tr><th style="width:24%">Part name</th><th style="width:28%">Counted from</th><th style="width:20%">Target</th><th>Weight %</th><th class="kw-hb" style="width:12%"></th><th></th></tr>' + rows + '</table>' +
+      '<div style="margin-top:10px;font-size:13px;color:#2f6fdb;font-weight:700;cursor:pointer" data-act="addPart">+ Add part</div>' +
+      '<div class="kw-tot" id="kwTot"></div>' +
+      '<div style="margin-top:14px"><div style="font-size:12px;font-weight:700;color:#5b6675;margin-bottom:6px">WHO GETS THIS KRA (MIS roles)</div>' +
+      (isDef ? '<div class="kw-mini">Everyone whose MIS role is not in another KRA (' + peopleOf(pr).length + ' people now).</div>' :
+        (pr.roles || []).map(function(r, i){ return '<span class="kw-chip">' + E(r) + ' <span class="kw-mini">' + ((W.data.roles || {})[r] || 0) + '</span><button data-act="delMisRole" data-i="' + i + '" title="Remove">✕</button></span>'; }).join('') +
+        '<select class="kw-sel" data-act="addMisRole"><option value="">+ add MIS role</option>' + opts.map(function(r){ return '<option value="' + E(r) + '">' + E(r) + ' (' + W.data.roles[r] + ')</option>'; }).join('') + '</select>' +
+        (Object.keys(used).length ? '<div class="kw-mini" style="margin-top:4px">Roles already in another KRA are not listed.</div>' : '')) + '</div>' +
+      '<div style="margin-top:12px;display:flex;gap:22px;align-items:center;flex-wrap:wrap;font-size:13px"><span><b>Managers:</b> own <input class="kw-in" data-pr="mgrOwn" value="' + E(pr.mgrOwn) + '" inputmode="numeric" style="width:56px;text-align:center;display:inline-block;padding:4px"> % + team <b id="kwTeam">' + (100 - (Number(pr.mgrOwn) || 0)) + '</b> %</span>' +
+      '<span><b>Starts from:</b> <select class="kw-sel" data-act="from">' + fromOpts.map(function(m){ return '<option value="' + m + '"' + (m === cur ? ' selected' : '') + '>1 ' + monthName(m) + (m === t1 ? ' (this month)' : '') + '</option>'; }).join('') + '</select></span></div>' +
+      '<div class="kw-mini" style="margin-top:6px">Starts from this month → today\'s scores change as soon as you save. A later month → the current month keeps its weights.</div>' +
+      '<div class="kw-btns"><button class="kw-b" data-act="undo"' + (dirty() ? '' : ' disabled') + '>Undo changes</button><button class="kw-b pr" data-act="save" id="kwSave">' + (W.saving ? 'Saving…' : '✓ Save weights') + '</button></div></div>';
+    var ppl = peopleOf(pr), who = ppl.filter(function(x){ return x.empId === W.prev; })[0] || ppl[0];
+    var right = '<div><div class="kw-card"><h4>Live preview · this month</h4>' + (ppl.length ? '<select class="kw-sel" data-act="prev" style="width:100%;margin-bottom:8px">' + ppl.map(function(x){ return '<option value="' + E(x.empId) + '"' + (who && x.empId === who.empId ? ' selected' : '') + '>' + E(x.name) + ' · ' + E(x.role) + '</option>'; }).join('') + '</select><div id="kwPrev"></div>' : '<div class="kw-mini">Nobody has this KRA yet — add an MIS role above.</div>') + '</div>' +
+      '<div class="kw-card"><h4>Everyone in this KRA</h4><div id="kwPpl"></div></div>' +
+      '<div class="kw-card"><h4>Rules</h4><div class="kw-mini">• Total must be exactly 100.<br>• Each part is capped at 100%.<br>• A part with no number / no target is left out and the others are scaled up.<br>• Old months keep their old weights.<br>• Every save is written in Change history.</div></div></div>';
+    return '<div class="kw-grid">' + left + center + right + '</div>';
+  }
+  /* numbers only — called on every key press (no re-render, so typing keeps its place) */
+  function calc(){
+    if(W.tab !== 'edit' || !W.draft) return;
+    var pr = prof(), t = total(pr), el = $('kwTot');
+    if(el){ el.className = 'kw-tot' + (t === 100 ? '' : ' bad'); el.innerHTML = 'TOTAL ' + t + '% <span style="font-weight:600">' + (t === 100 ? '✓ ready to save' : (t < 100 ? 'add ' + (100 - t) + '% more' : 'remove ' + (t - 100) + '%') + ' before Save works') + '</span>'; }
+    (pr.parts || []).forEach(function(x, i){ var b = document.querySelector('[data-bar="' + i + '"]'); if(b) b.style.width = Math.min(100, Number(x.w) || 0) + '%'; });
+    W.draft.profiles.forEach(function(x){ var s = document.querySelector('[data-rt="' + x.id + '"]'); if(s){ var tt = total(x); s.className = tt === 100 ? '' : 'bad'; s.textContent = tt + (tt === 100 ? ' ✓' : ' ✗'); } });
+    var tm = $('kwTeam'); if(tm) tm.textContent = Math.max(0, 100 - (Number(pr.mgrOwn) || 0));
+    var ppl = peopleOf(pr), who = ppl.filter(function(x){ return x.empId === W.prev; })[0] || ppl[0];
+    var pv = $('kwPrev');
+    if(pv && who){
+      var sc = scoreOf(pr, who.raw);
+      pv.innerHTML = (who.raw ? '' : '<div class="kw-warn">No numbers for this person yet.</div>') + '<table class="kw-t"><tr><th>Part</th><th>Done</th><th>%</th><th>Pts</th></tr>' + sc.parts.map(function(x){
+        return '<tr' + (x.pct == null ? ' style="color:#a0a7b1"' : '') + '><td>' + E(String(x.name || '').split(' (')[0]) + '<div class="kw-mini">' + x.w + '%</div></td><td>' + fmt(x.val) + (x.tgt ? ' / ' + fmt(x.tgt) : '') + '</td><td>' + (x.pct == null ? '<span class="kw-warn">' + E(x.why) + '</span>' : Math.round(x.pct)) + '</td><td><b>' + (x.pts == null ? '—' : x.pts) + '</b></td></tr>'; }).join('') + '</table>' +
+        '<div class="kw-score" style="background:' + colOf(sc.score) + '18;color:' + colOf(sc.score) + '"><span>SCORE ' + (sc.score == null ? '—' : sc.score) + '</span><span>' + E(gradeOf(sc.score)) + '</span></div>' +
+        '<div class="kw-mini" style="margin-top:6px">Own score with the weights on screen. Now: ' + (who.final == null ? '—' : who.final) + ' ' + E(who.label || '') + '.</div>';
+    }
+    var pl = $('kwPpl');
+    if(pl) pl.innerHTML = ppl.length ? ppl.map(function(x){ var s = scoreOf(pr, x.raw).score; return '<div style="display:flex;justify-content:space-between;gap:8px;padding:5px 0;border-top:1px solid #f1f3f5;font-size:12.5px;cursor:pointer" data-pick="' + E(x.empId) + '"><span><b>' + E(x.name) + '</b> <span class="kw-mini">' + E(x.role) + '</span></span><span><span class="kw-mini">' + (x.final == null ? '—' : x.final) + ' → </span><b style="color:' + colOf(s) + '">' + (s == null ? '—' : s) + '</b></span></div>'; }).join('') + '<div class="kw-mini" style="margin-top:6px">now → own score with these weights (team part of managers not included)</div>' : '<div class="kw-mini">Nobody yet.</div>';
+    var sb = $('kwSave'); if(sb) sb.disabled = W.saving;
+    var ub = document.querySelector('[data-act="undo"]'); if(ub) ub.disabled = !dirty();
+  }
+  function ovRows(){ var d = W.draft, max = 0; d.profiles.forEach(function(p){ max = Math.max(max, p.parts.filter(function(x){ return x.src !== 'mis.att'; }).length); }); return {d:d, max:max}; }
+  function allHtml(){
+    var o = ovRows(), d = o.d, cols = [];
+    for(var i = 0; i < o.max; i++) cols.push('Part ' + (i + 1));
+    var cell = 'border:1px solid #9aa5b1;padding:8px;text-align:left;vertical-align:top';
+    var t = '<div id="kwOv"><p style="font-family:Arial,sans-serif;font-size:15px;font-weight:bold;color:#111;margin:0 0 8px">Nakoda Diagnostics: KRA weights by role (total 100)' + (dirty() ? ' — NOT SAVED YET' : '') + '</p>' +
+      '<table style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:13px;color:#111"><tr style="background:#1f3a5f;color:#fff"><th style="' + cell + '">Role</th>' + cols.map(function(c){ return '<th style="' + cell + '">' + c + '</th>'; }).join('') + '<th style="' + cell + '">Attendance</th><th style="' + cell + '">Total</th></tr>' +
+      d.profiles.map(function(p, k){ var parts = p.parts.filter(function(x){ return x.src !== 'mis.att'; }), att = p.parts.filter(function(x){ return x.src === 'mis.att'; }).reduce(function(a, x){ return a + (Number(x.w) || 0); }, 0);
+        var tds = ''; for(var i = 0; i < o.max; i++){ var x = parts[i]; tds += '<td style="' + cell + '">' + (x ? E(x.name.split(' (')[0]) + ' <b>' + x.w + '</b>' + (x.name.indexOf(' (') > 0 ? '<br>(' + E(x.name.split(' (').slice(1).join(' (')) : '') : '—') + '</td>'; }
+        return '<tr style="background:' + (k % 2 ? '#f2f5f8' : '#fff') + '"><td style="' + cell + ';font-weight:bold">' + E(p.name) + '</td>' + tds + '<td style="' + cell + '"><b>' + (att || '—') + '</b></td><td style="' + cell + ';font-weight:bold">' + total(p) + '</td></tr>'; }).join('') + '</table>' +
+      '<p style="font-family:Arial,sans-serif;font-size:12px;color:#444;margin:8px 0 0">Each part = achieved ÷ target, capped at 100%. Managers: own % + team average. Grades: ' + grades().map(function(g, i, a){ return E(g.l) + ' ' + (i === a.length - 1 && g.min <= 0 ? 'below ' + (a[i - 1] ? a[i - 1].min : '') : g.min + '+'); }).join(', ') + '. Starts from 1 ' + monthName(d.from) + '.</p></div>';
+    return '<div class="kw-card" style="overflow-x:auto">' + t + '</div>';
+  }
+  function waText(){
+    var d = W.draft, L = ['*Nakoda Diagnostics: KRA weights by role (total 100)*', ''];
+    d.profiles.forEach(function(p){ L.push('*' + p.name.toUpperCase() + '*'); p.parts.forEach(function(x){ L.push('• ' + x.name + ' – ' + x.w); }); L.push(''); });
+    L.push('_Each part = achieved ÷ target, capped at 100%. Grades: ' + grades().map(function(g, i, a){ return g.l + ' ' + (i === a.length - 1 && g.min <= 0 ? 'below ' + (a[i - 1] ? a[i - 1].min : '') : g.min + '+'); }).join(', ') + '._');
+    return L.join('\n');
+  }
+  function histHtml(){
+    var h = W.data.history || [];
+    return '<div class="kw-card"><table class="kw-t"><tr><th>When</th><th>Starts from</th><th>Change</th><th>By</th></tr>' + (h.length ? h.map(function(x){ return '<tr><td style="white-space:nowrap">' + E(x.at) + '</td><td>' + E(monthName(x.from)) + '</td><td>' + E(x.change).replace(/ \| /g, '<br>') + '</td><td>' + E(x.by) + '</td></tr>'; }).join('') : '<tr><td colspan="4" class="kw-mini">Nothing saved yet — until the first Save the old formula (40 done + 40 on time + 20 attendance) is used for everyone.</td></tr>') + '</table>' +
+      '<div class="kw-mini" style="margin-top:8px">Old months keep the weights that were set for them. Nothing is ever deleted.</div></div>';
+  }
+
+  /* ---------- actions ---------- */
+  function copyOv(kind){
+    if(kind === 'w'){ var tx = waText(); (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(tx) : Promise.reject()).then(function(){ say('Copied — paste in WhatsApp'); }, function(){ var t = document.createElement('textarea'); t.value = tx; document.body.appendChild(t); t.select(); try{ document.execCommand('copy'); say('Copied — paste in WhatsApp'); }catch(e){ say('Copy did not work here', true); } t.remove(); }); return; }
+    var n = $('kwOv'); if(!n) return;
+    var done = function(){ say('Copied — paste in email, Word, Docs or Excel'); };
+    try{ if(window.ClipboardItem && navigator.clipboard && navigator.clipboard.write){ navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([n.innerHTML], {type:'text/html'}), 'text/plain':new Blob([n.innerText], {type:'text/plain'})})]).then(done, sel); return; } }catch(e){}
+    sel();
+    function sel(){ var r = document.createRange(); r.selectNode(n); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try{ document.execCommand('copy'); done(); }catch(e){ say('Select the table and press Ctrl+C', true); } s.removeAllRanges(); }
+  }
+  function validate(){
+    var d = W.draft, seen = {};
+    for(var i = 0; i < d.profiles.length; i++){
+      var p = d.profiles[i]; if(!String(p.name || '').trim()) return {p:p, m:'Every role needs a name.'};
+      if(!p.parts.length) return {p:p, m:p.name + ': add at least one part.'};
+      for(var k = 0; k < p.parts.length; k++){ var x = p.parts[k]; if(!String(x.name || '').trim()) return {p:p, m:p.name + ': every part needs a name.'}; if(!x.src) return {p:p, m:p.name + ' · ' + x.name + ': pick where it is counted from.'}; }
+      var t = total(p); if(t !== 100) return {p:p, m:p.name + ': weights total ' + t + '% — they must total exactly 100%.'};
+      for(var j = 0; j < (p.roles || []).length; j++){ var r = p.roles[j].toLowerCase(); if(seen[r]) return {p:p, m:'"' + p.roles[j] + '" is in two KRAs.'}; seen[r] = 1; }
+    }
+    return null;
+  }
+  function save(){
+    var v = validate(); if(v){ W.sel = v.p.id; W.tab = 'edit'; paint(); say(v.m, true); return; }
+    if(W.saving) return; W.saving = true; calc();
+    var sent = clone(W.draft);
+    post({op:'kwSave', data:sent}).then(function(r){
+      W.saving = false;
+      if(!r || !r.ok){ say((r && r.error) || 'Not saved', true); calc(); return; }
+      W.data.draft = clone(sent); W.data.saved = true; W.draft = clone(sent);
+      (W.data.history = W.data.history || []).unshift({at:r.at, by:(window.S && S.user && S.user.FullName) || '', from:sent.from, change:r.change});
+      lsPut(W.data);
+      try{ if(typeof window.__kraReset === 'function') window.__kraReset(); }catch(e){}
+      try{ window.__kwGrades = sent.grades; }catch(e){}
+      var t1 = (W.data.today || '').slice(0, 8) + '01';
+      say(sent.from <= t1 ? 'Saved ✓ — KRA & KPI now uses these weights' : 'Saved ✓ — starts from 1 ' + monthName(sent.from));
+      paint();
+      load(true);
+    }, function(e){ W.saving = false; say('Network — not saved: ' + (e && e.message || e), true); calc(); });
+  }
+  function wire(p){
+    p.onclick = function(ev){
+      var t = ev.target.closest('[data-tab],[data-sel],[data-act],[data-copy],[data-pick]'); if(!t || t.tagName === 'SELECT') return;
+      if(t.dataset.tab){ W.tab = t.dataset.tab; paint(); return; }
+      if(t.dataset.copy){ copyOv(t.dataset.copy); return; }
+      if(t.dataset.sel){ W.sel = t.dataset.sel; W.prev = ''; paint(); return; }
+      if(t.dataset.pick){ W.prev = t.dataset.pick; var s = p.querySelector('[data-act="prev"]'); if(s) s.value = W.prev; calc(); return; }
+      var a = t.dataset.act, pr = prof(), i = Number(t.dataset.i), d = W.draft;
+      if(a === 'addPart'){ pr.parts.push({name:'', src:'', tgt:'', per:'month', w:0}); paint(); var ins = p.querySelectorAll('[data-p="name"]'); if(ins.length) ins[ins.length - 1].focus(); }
+      else if(a === 'delPart'){ pr.parts.splice(i, 1); paint(); }
+      else if(a === 'addRole'){ var id = 'r' + Date.now().toString(36); d.profiles.splice(Math.max(0, d.profiles.length - 1), 0, {id:id, name:'New role', roles:[], mgrOwn:50, parts:[{name:'', src:'', tgt:'', per:'month', w:85}, {name:'Attendance', src:'mis.att', tgt:'', per:'month', w:15}]}); W.sel = id; paint(); var nm = p.querySelector('[data-pr="name"]'); if(nm){ nm.focus(); nm.select(); } }
+      else if(a === 'delRole'){ if(pr.id === 'default') return; if(!confirm('Remove the KRA "' + pr.name + '"? Its people will use Default after you save.')) return; d.profiles = d.profiles.filter(function(x){ return x !== pr; }); W.sel = d.profiles[0].id; paint(); }
+      else if(a === 'delMisRole'){ pr.roles.splice(i, 1); paint(); }
+      else if(a === 'addGrade'){ d.grades.push({l:'New grade', min:50}); paint(); }
+      else if(a === 'delGrade'){ d.grades.splice(i, 1); paint(); }
+      else if(a === 'undo'){ W.draft = clone(W.data.draft); if(!W.draft.profiles.some(function(x){ return x.id === W.sel; })) W.sel = W.draft.profiles[0].id; paint(); }
+      else if(a === 'save'){ save(); }
+    };
+    p.oninput = function(ev){
+      var t = ev.target, pr = prof(); if(!pr) return;
+      if(t.dataset.p && t.tagName === 'INPUT'){ var x = pr.parts[Number(t.dataset.i)]; if(!x) return; if(t.dataset.p === 'w'){ t.value = t.value.replace(/[^\d]/g, '').slice(0, 3); x.w = t.value === '' ? 0 : Number(t.value); } else if(t.dataset.p === 'tgt'){ t.value = t.value.replace(/[^\d.]/g, ''); x.tgt = t.value; } else x[t.dataset.p] = t.value; calc(); }
+      else if(t.dataset.pr){ if(t.dataset.pr === 'mgrOwn'){ t.value = t.value.replace(/[^\d]/g, '').slice(0, 3); pr.mgrOwn = Math.min(100, Number(t.value) || 0); } else { pr.name = t.value; var s = p.querySelector('.kw-role.on span'); if(s) s.textContent = t.value; } calc(); }
+      else if(t.dataset.g){ var g = W.draft.grades[Number(t.dataset.i)]; if(!g) return; if(t.dataset.g === 'min'){ t.value = t.value.replace(/[^\d]/g, '').slice(0, 3); g.min = Number(t.value) || 0; } else g.l = t.value; calc(); }
+    };
+    p.onchange = function(ev){
+      var t = ev.target, pr = prof(); if(!pr) return;
+      if(t.tagName !== 'SELECT') return;
+      if(t.dataset.p === 'src'){ var x = pr.parts[Number(t.dataset.i)]; x.src = t.value; if(!x.name){ var c = (W.data.catalog || []).filter(function(z){ return z.src === t.value; })[0]; if(c) x.name = c.label.split(' · ').slice(-1)[0]; } paint(); }
+      else if(t.dataset.p === 'per'){ pr.parts[Number(t.dataset.i)].per = t.value; calc(); }
+      else if(t.dataset.act === 'addMisRole'){ if(t.value){ pr.roles = pr.roles || []; pr.roles.push(t.value); paint(); } }
+      else if(t.dataset.act === 'from'){ W.draft.from = t.value; calc(); }
+      else if(t.dataset.act === 'prev'){ W.prev = t.value; calc(); }
+    };
+  }
+
+  /* ---------- menu (MIS admin only) + go('kraw') ---------- */
+  function checkAdmin(){
+    var t = tok(); if(!t) return;
+    if(W.meTok === t && W.admin != null) return;
+    try{ var c = JSON.parse(localStorage.getItem('kw_me') || 'null'); if(c && c.tok === t){ W.meTok = t; W.admin = c.admin; return; } }catch(e){}
+    if(W.meBusy) return; W.meBusy = true;
+    post({op:'kwMe'}).then(function(r){ W.meBusy = false; W.meTok = t; W.admin = !!(r && r.ok && r.admin); try{ localStorage.setItem('kw_me', JSON.stringify({tok:t, admin:W.admin})); }catch(e){} }, function(){ W.meBusy = false; });
+  }
+  function addNav(){
+    checkAdmin();
+    var n = $('navKraw');
+    if(!W.admin || W.meTok !== tok()){ if(n) n.remove(); return; }
+    if(n) return;
+    var after = $('navKra') || document.querySelector('.nav-item[data-page="attendance"]'); if(!after) return;
+    n = document.createElement('div'); n.className = 'nav-item'; n.id = 'navKraw'; n.setAttribute('data-page', 'kraw');
+    n.innerHTML = '<span class="ic">⚖</span> KRA weights <span style="background:#6D3FC0;color:#fff;border-radius:4px;font-size:10px;padding:1px 5px;margin-left:4px;font-weight:700">MIS</span>';
+    n.addEventListener('click', function(){ if(typeof window.go === 'function') window.go('kraw'); });
+    after.parentNode.insertBefore(n, after.nextSibling);
+  }
+  window.renderKraWeights = function(){ css(); if(!W.admin){ var p = page(); if(p) p.innerHTML = '<div class="kw-card">Only the MIS admin can open KRA weights.</div>'; return; } paint(); load(false); };
+  if(typeof window.go === 'function' && !window.go.__kraw){
+    var g0 = window.go;
+    window.go = function(pg){
+      if(pg === 'kraw' && dirty() === false){}
+      var r = g0.apply(this, arguments), p = page();
+      if(p) p.classList.toggle('hidden', pg !== 'kraw');
+      if(pg === 'kraw'){
+        [].map.call(document.querySelectorAll('[id^="page-"]'), function(e){ return e; }).forEach(function(e){ if(e.id !== 'page-kraw') e.classList.add('hidden'); });
+        [].forEach.call(document.querySelectorAll('.nav-item'), function(n){ n.classList.toggle('active', n.getAttribute('data-page') === 'kraw'); });
+        try{ var tt = $('pageTitle'); if(tt) tt.textContent = 'KRA weights'; }catch(e){}
+        window.renderKraWeights();
+      }
+      return r;
+    };
+    window.go.__kraw = 1;
+  }
+  window.addEventListener('beforeunload', function(e){ if(dirty()){ e.preventDefault(); e.returnValue = ''; } });
+  setInterval(function(){ if(window.S && S.user) addNav(); else { var n = $('navKraw'); if(n) n.remove(); } }, 1500);
+})();
