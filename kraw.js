@@ -1,5 +1,5 @@
 /* ============================================================================================
- *  Nakoda MIS — ⚖ KRA WEIGHTS (only the MIS admin sees this tab)                     kraw.js   v501 (final layout: parts list + edit panel beside it, wider grades, preview 3 columns + warning) · v499b (instant: saved copy at once, fast kwGet + background kwPeople, optimistic Save, prefetch after login; v498)
+ *  Nakoda MIS — ⚖ KRA WEIGHTS (only the MIS admin sees this tab)                     kraw.js   v503 (counted from: type-and-search, several numbers added up, wanted numbers that connect by themselves, Wanted numbers card) · v501 (final layout: parts list + edit panel beside it, wider grades, preview 3 columns + warning) · v499b (instant: saved copy at once, fast kwGet + background kwPeople, optimistic Save, prefetch after login; v498)
  *  · Edit weights — per role: parts (name · counted from · target · weight %), MIS roles, managers own/team,
  *    starts-from month, grades. Save only when every role totals 100 %. Live preview with real numbers.
  *  · All roles — the overview table + Copy table / Copy for WhatsApp.   · Change history — who changed what.
@@ -26,8 +26,28 @@
     if(part.per === 'day') return n * P.workDays;
     return n * P.workDays / fw;
   }
+  /* v503: several numbers per part + wanted numbers that connect by themselves (same rules as 56_KraWeights.gs) */
+  function norm(t){ return String(t || '').toLowerCase().replace(/₹|rs\.?/g, '').replace(/[^a-z0-9]/g, '').replace(/s$/, ''); }
+  function readable(src){ return String(src || '').split('.').slice(1).join('.').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/^./, function(m){ return m.toUpperCase(); }); }
+  function srcsOf(x){ return (x.srcs && x.srcs.length) ? x.srcs : (x.src ? [{src:x.src, label:''}] : []); }
+  function labIdx(){ if(W._li && W._liAt === W.data) return W._li; var L = {}; ((W.data && W.data.catalog) || []).forEach(function(c){ if(c.app === 'mis') return; (L[c.app] = L[c.app] || []).push({key:c.src, n:norm(c.label.split(' · ').slice(1).join(' · ') || c.label), i:norm(c.src.split('.').slice(1).join('.'))}); }); W._li = L; W._liAt = W.data; return L; }
+  function resolve(e, U){
+    var src = String((e && e.src) || ''); if(!src) return null; U = U || units();
+    if(/^mis\./.test(src) || U[src]) return src;
+    var app = src.split('.')[0], want = [norm(e.label), norm(src.split('.').slice(1).join('.'))].filter(function(x){ return x && x.length >= 3; }), hit = null;
+    (labIdx()[app] || []).some(function(m){ return want.some(function(w){ if(m.n === w || m.i === w || (w.length >= 5 && (m.n.indexOf(w) >= 0 || w.indexOf(m.n) >= 0) && m.n.length >= 5)){ hit = m.key; return true; } return false; }); });
+    return hit;
+  }
   function partOf(part, raw, U){
-    var s = String(part.src || ''), pct = null, val = null, tgt = null, why = '';
+    var list = srcsOf(part), live = [], wait = [];
+    list.forEach(function(e){ var k = resolve(e, U); if(k) live.push(k); else wait.push(e.label || String(e.src).split('.').slice(1).join('.').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/^./, function(m){ return m.toUpperCase(); })); });
+    if(!live.length) return {pct:null, val:null, tgt:null, why:list.length ? 'waiting for the app to send “' + wait.join('”, “') + '”' : 'no number picked'};
+    if(live.length === 1 || live.some(function(k){ return /^mis\./.test(k) || U[k] === 'pct'; })) return part1(part, live[0], raw, U);
+    raw = raw || {app:{}}; var val = 0, at = 0; live.forEach(function(k){ var v = (raw.app || {})[k]; if(v){ val += Number(v[0]) || 0; at += Number(v[1]) || 0; } });
+    var tgt = tgtOf(part) || at; return {pct:tgt > 0 ? Math.max(0, Math.min(100, val * 100 / tgt)) : null, val:val, tgt:tgt || null, why:tgt > 0 ? '' : 'no target set'};
+  }
+  function part1(part, s, raw, U){
+    s = String(s || ''); var pct = null, val = null, tgt = null, why = '';
     raw = raw || {app:{}};
     if(s === 'mis.att'){ if(raw.att == null) why = 'no attendance part'; else { pct = raw.att; val = raw.att + '%'; } }
     else if(s === 'mis.done'){ if(!raw.g) why = 'no work given'; else { pct = raw.d * 100 / raw.g; val = raw.d; tgt = raw.g; } }
@@ -80,6 +100,10 @@
       '.kw-ban{display:flex;gap:12px;align-items:center;border-radius:12px;padding:11px 14px;font-weight:700;font-size:13.5px;margin-bottom:8px}.kw-ban.red{background:#fdecec;color:#b3261e}.kw-ban.yel{background:#fff4d6;color:#8a4b00}' +
       '.kw-apps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.kw-ap{border:1px solid #e3e7ec;border-radius:10px;padding:7px 10px;background:#fff;max-width:340px}.kw-ap.need{border-color:#9aa5b1}.kw-ap b{display:block;font-size:13px}' +
       '.kw-wrap{overflow-x:auto}' +
+      '.kw-sg{border:1px solid #e3e7ec;border-radius:10px;margin-top:6px;max-height:260px;overflow:auto}.kw-sg div{padding:7px 11px;font-size:13px;border-bottom:1px solid #f1f3f5;display:flex;justify-content:space-between;gap:8px;cursor:pointer}.kw-sg div:hover{background:#f6f8fa}.kw-sg .h{background:#f6f8fa;font-size:10.5px;font-weight:800;color:#7a8594;padding:4px 11px;cursor:default;position:sticky;top:0}.kw-sg .best{background:#e8f1fe}.kw-sg small{color:#7a8594;font-size:11px;white-space:nowrap}' +
+      '.kw-none{background:#fff8ee;border:1.5px dashed #e0b060;border-radius:10px;padding:9px 11px;margin-top:8px;font-size:13px}' +
+      '.kw-cmb{border:1px solid #e3e7ec;border-radius:10px;padding:7px 9px;display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:13px}.kw-cmb.live{background:#f1faf4;border-color:#bfe3cb}.kw-cmb.wt{background:#fffaeb;border-color:#f1d79a}.kw-op{width:22px;height:22px;border-radius:50%;background:#eef2f7;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}' +
+      '.kw-tag.ok{background:#e7f6ec;color:#1e6b3f}.kw-tag.wt{background:#fff4d6;color:#8a4b00}' +
       '.kw-pv td{vertical-align:top}.kw-note{margin-top:10px;background:#fff4d6;color:#8a4b00;border-radius:10px;padding:10px 12px;font-size:12.5px;font-weight:700}' +
       '.kw-role{display:flex;justify-content:space-between;align-items:center;padding:10px 11px;border-radius:9px;margin-bottom:6px;font-weight:700;font-size:14px;border:1px solid #e1e6ec;cursor:pointer;background:#fff}.kw-role.on{border:2px solid #16202c;background:#f6f8fa}.kw-role small{font-weight:700;font-size:12px;color:#1e7a46}.kw-role small.bad{color:#c8232b}' +
       '.kw-add{border:1.5px dashed #aab4c0;color:#5b6675;text-align:center;padding:9px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer}' +
@@ -155,16 +179,73 @@
   }
   /* v501: FINAL layout — roles + grades (left) · parts list + edit panel beside it (format C) · live preview (right) */
   function srcLabel(src){ var c = ((W.data && W.data.catalog) || []).filter(function(z){ return z.src === src; })[0]; return c ? c.label : (src ? src + ' (not sent by the app yet)' : '— pick where it is counted from'); }
-  function isPct(x){ var U = units(); return U[x.src] === 'pct' || /^mis\./.test(x.src || ''); }
+  function appName(a){ var c = ((W.data && W.data.catalog) || []).filter(function(z){ return z.app === a; })[0]; if(c) return c.label.split(' · ')[0]; var st = W.data && W.data.appState && W.data.appState[a]; return (st && st.name) || ({crm:'Nakoda CRM', sales:'Nakoda Sales', phlebo:'Phlebo Visits', pc:'PathConnect', mkt:'Marketing', acc:'Nakoda Accounts', cnt:'Nakoda Content'})[a] || a; }
+  function firstLive(x){ var U = units(), k = null; srcsOf(x).some(function(e){ k = resolve(e, U); return !!k; }); return k; }
+  function isPct(x){ var U = units(), k = firstLive(x) || x.src || ''; return U[k] === 'pct' || /^mis\./.test(k); }
+  function srcText(e){ var k = resolve(e); return k ? srcLabel(k) : (e.label || readable(e.src)) + ' · ' + appName(String(e.src).split('.')[0]); }
   function rowSub(x){
-    var s = E(srcLabel(x.src));
-    if(!x.src) return '<span class="kw-tag">pick where it is counted from</span>';
+    var L = srcsOf(x); if(!L.length) return '<span class="kw-tag">pick where it is counted from</span>';
+    var U = units(), wait = L.filter(function(e){ return !resolve(e, U); });
+    var s = L.map(function(e){ return E(srcText(e)); }).join(' <b>+</b> ') + (wait.length ? ' <span class="kw-tag wt">⏳ waiting: ' + E(wait.map(function(e){ return e.label || readable(e.src); }).join(', ')) + '</span>' : '');
+    if(wait.length === L.length) return s;
+    x = {src:firstLive(x), tgt:x.tgt, per:x.per, name:x.name};
     if(isPct(x)) return s + ' (a %)';
     var n = Number(String(x.tgt || '').replace(/[^\d.]/g, ''));
     var cU = ((W.data.catalog || []).filter(function(z){ return z.src === x.src; })[0] || {});
     if(n > 0) return s + ' · ' + (cU.unit === 'inr' || /₹/.test(cU.label || '') ? '₹' + n.toLocaleString('en-IN') : n) + ' / ' + (x.per === 'day' ? 'day' : 'month');
     var app = null; (W.data.people || []).some(function(p){ var v = p.raw && p.raw.app && p.raw.app[x.src]; if(v && Number(v[1]) > 0){ app = v[1]; return true; } return false; });
     return s + (app ? ' · target from app' : ' <span class="kw-tag">no target yet</span>');
+  }
+  /* v503: type-and-search over the numbers of every connected app */
+  var SYN = {amount:['amount','revenue','business','sale','bill','collected','resell','₹','rs','money','income'], sale:['amount','revenue','camp'], sales:['amount','revenue','camp'], revenue:['amount','bill'], business:['amount'], money:['amount','collected'],
+    call:['call','phone','dial'], phone:['call'], visit:['visit'], late:['time','ontime'], ontime:['time','ontime'], time:['time'], tie:['tie','meeting'], tieup:['tie','meeting'], meeting:['meeting','tie'],
+    card:['card','membership'], membership:['card','membership'], referral:['referral','refer'], refer:['referral'], attendance:['attendance','present'], present:['attendance'], task:['work','task','done'], work:['work','done'], follow:['follow','followup'], followup:['follow'],
+    lead:['lead'], camp:['camp'], resell:['resell','extra'], extra:['extra','resell'], test:['test','extra'], msg:['msg','message'], message:['msg']};
+  function lev1(a, b){ if(Math.abs(a.length - b.length) > 1) return false; var i = 0, j = 0, d = 0; while(i < a.length && j < b.length){ if(a[i] === b[j]){ i++; j++; continue; } if(++d > 1) return false; if(a.length > b.length) i++; else if(b.length > a.length) j++; else { i++; j++; } } return d + (a.length - i) + (b.length - j) <= 1; }
+  function searchSrc(q){
+    var toks = String(q || '').toLowerCase().replace(/₹/g, ' amount ').split(/[^a-z0-9]+/).filter(function(t){ return t.length >= 2; });
+    if(!toks.length) return [];
+    var out = [];
+    ((W.data && W.data.catalog) || []).forEach(function(c){
+      var app = c.app === 'mis' ? 'mis' : c.app, words = (c.label + ' ' + c.src.replace('.', ' ') + (/₹/.test(c.label) || c.unit === 'inr' ? ' amount money' : '')).toLowerCase().split(/[^a-z0-9]+/).filter(String), an = appName(app).toLowerCase(), sc = 0;
+      toks.forEach(function(t){
+        var best = 0;
+        words.forEach(function(w){ if(w === t) best = Math.max(best, 3); else if(t.length >= 3 && (w.indexOf(t) === 0 || t.indexOf(w) === 0) && w.length >= 3) best = Math.max(best, 2.2); else if(t.length >= 4 && lev1(t, w)) best = Math.max(best, 1.8); });
+        (SYN[t] || []).forEach(function(sy){ words.forEach(function(w){ if(w === sy || (sy.length >= 3 && w.indexOf(sy) === 0)) best = Math.max(best, 1.5); }); });
+        if(an.indexOf(t) >= 0 || (t === 'phlebo' && app === 'phlebo') || (t === 'mis' && app === 'mis')) best = Math.max(best, 1.2) + 0.6;
+        sc += best;
+      });
+      if(sc > 0) out.push({c:c, s:sc});
+    });
+    return out.sort(function(a, b){ return b.s - a.s; });
+  }
+  function sugHtml(q){
+    var cat = (W.data && W.data.catalog) || [], ed = prof().parts[W.ed], have = {}; if(ed) srcsOf(ed).forEach(function(e){ have[e.src] = 1; });
+    var item = function(c, best){ var parts2 = c.label.split(' · '), nm = c.app !== 'mis' && parts2.length > 1 ? parts2.slice(1).join(' · ') : c.label; return '<div data-srcpick="' + E(c.src) + '" data-lab="' + E(nm) + '"' + (best ? ' class="best"' : '') + '><span>' + (best ? '✓ ' : '') + '<b>' + E(nm) + '</b> · ' + E(c.app === 'mis' ? 'MIS' : parts2[0]) + '</span><small>' + (c.unit === 'pct' ? '%' : c.unit === 'inr' || /₹/.test(c.label) ? '₹' : 'count') + '</small></div>'; };
+    if(!String(q || '').trim()){
+      var groups = {}, order = []; cat.forEach(function(c){ if(have[c.src]) return; var g = c.app === 'mis' ? 'MIS' : c.label.split(' · ')[0]; if(!groups[g]){ groups[g] = []; order.push(g); } groups[g].push(c); });
+      return '<div class="kw-sg">' + order.map(function(g){ return '<div class="h">' + E(g) + '</div>' + groups[g].map(function(c){ return item(c, false); }).join(''); }).join('') + '</div><div class="kw-mini" style="margin-top:4px">…or type in your own words.</div>';
+    }
+    var r = searchSrc(q).filter(function(x){ return !have[x.c.src]; }), good = r.length && r[0].s >= 1.8;
+    var title = String(q).trim().replace(/\s+/g, ' ').replace(/\b\w/g, function(m){ return m.toUpperCase(); });
+    var apps = {}; cat.forEach(function(c){ if(c.app !== 'mis') apps[c.app] = 1; }); ['crm', 'sales', 'phlebo', 'pc', 'mkt'].forEach(function(a){ apps[a] = 1; });
+    var guess = r.length && r[0].c.app !== 'mis' ? r[0].c.app : (/(tie|camp|doctor|lab|visit|lead)/i.test(q) ? 'sales' : /(call|card|referr|patient)/i.test(q) ? 'crm' : /(phlebo|sample|resell)/i.test(q) ? 'phlebo' : 'sales');
+    var want = '<div class="kw-none">' + (good ? '<span class="kw-mini">Not what you want?</span>' : '✕ <b>No app sends “' + E(String(q).trim()) + '” yet.</b>' + (r.length ? '<div class="kw-mini">Closest: ' + r.slice(0, 3).map(function(x){ return E(x.c.label); }).join(' · ') + '</div>' : '')) +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:6px"><button class="kw-b pr" data-act="wantAdd" style="padding:7px 11px;font-size:12.5px">+ Save as wanted number “' + E(title) + '”</button><span class="kw-mini">from</span><select class="kw-sel" id="kwWantApp">' + Object.keys(apps).map(function(a){ return '<option value="' + a + '"' + (a === guess ? ' selected' : '') + '>' + E(appName(a)) + '</option>'; }).join('') + '</select></div>' +
+      '<div class="kw-mini" style="margin-top:4px">It waits and connects by itself when that app sends a number with this name.</div></div>';
+    return (r.length ? '<div class="kw-sg">' + (good ? '<div class="h">BEST MATCH</div>' + item(r[0].c, true) + (r.length > 1 ? '<div class="h">ALSO FOUND</div>' + r.slice(1, 7).map(function(x){ return item(x.c, false); }).join('') : '') : r.slice(0, 5).map(function(x){ return item(x.c, false); }).join('')) + '</div>' : '') + want;
+  }
+  function wantedList(){
+    var U = units(), out = [];
+    (W.draft.profiles || []).forEach(function(p){ (p.parts || []).forEach(function(x){ srcsOf(x).forEach(function(e){ if(/^mis\./.test(e.src)) return; var k = resolve(e, U); var known = ((W.data.catalog || []).some(function(c){ return c.src === e.src; }));
+      if(!k || !known) out.push({num:e.label || (k ? srcLabel(k).split(' · ').slice(-1)[0] : readable(e.src)), app:appName(String(e.src).split('.')[0]), used:p.name + ' · ' + String(x.name || '').split(' (')[0], live:!!k}); }); }); });
+    return out;
+  }
+  function wantedHtml(){
+    var L = wantedList(); if(!L.length) return '';
+    return '<div class="kw-card"><h4>Wanted numbers — not sent by an app yet</h4><table class="kw-t"><tr><th>Number</th><th>App</th><th>Used in</th><th>Status</th></tr>' + L.map(function(x){ return '<tr><td><b>' + E(x.num) + '</b></td><td>' + E(x.app) + '</td><td>' + E(x.used) + '</td><td><span class="kw-tag ' + (x.live ? 'ok' : 'wt') + '">' + (x.live ? '✓ live' : '⏳ waiting') + '</span></td></tr>'; }).join('') + '</table>' +
+      '<div style="display:flex;gap:8px;margin-top:8px"><button class="kw-b" data-act="wantCopy" style="padding:6px 10px;font-size:12.5px">⧉ Copy list</button><button class="kw-b" data-act="wantCsv" style="padding:6px 10px;font-size:12.5px">⬇ Excel</button></div>' +
+      '<div class="kw-mini" style="margin-top:6px">The MIS counts only what an app sends. A waiting number needs a small update in that app; after that it connects by itself.</div></div>';
   }
   function editHtml(){
     var d = W.draft, pr = prof(), isDef = pr.id === 'default';
@@ -181,15 +262,17 @@
     }).join('');
     var drw = '';
     if(W.ed != null){
-      var x = pr.parts[W.ed], cat = W.data.catalog || [], groups = {}, order = [];
-      cat.forEach(function(c){ var g = c.app === 'mis' ? 'MIS' : (c.label.split(' · ')[0] || c.app); if(!groups[g]){ groups[g] = []; order.push(g); } groups[g].push(c); });
-      var srcs = (x.src && !cat.some(function(c){ return c.src === x.src; }) ? '<div class="on" data-srcpick="' + E(x.src) + '">✓ ⚠ ' + E(x.src) + ' — not sent by the app yet</div>' : '') +
-        order.map(function(g){ return '<div class="g">' + E(g) + '</div>' + groups[g].map(function(c){ var nm = c.app !== 'mis' && c.label.indexOf(' · ') > 0 ? c.label.split(' · ').slice(1).join(' · ') : c.label; return '<div data-srcpick="' + E(c.src) + '"' + (c.src === x.src ? ' class="on"' : '') + '>' + (c.src === x.src ? '✓ ' : '') + E(nm) + '</div>'; }).join(''); }).join('');
+      var x = pr.parts[W.ed], LS2 = srcsOf(x), U2 = units(), showQ = !LS2.length || W.adding;
+      var conn = LS2.map(function(e, j){ var k = resolve(e, U2), ex = '';
+        if(k && W.data.people){ var pp = peopleOf(pr).filter(function(z){ return z.raw && z.raw.app && z.raw.app[k]; })[0]; if(pp) ex = E(pp.name.split(' ')[0]) + ' ' + fmt(Number(pp.raw.app[k][0]) || 0) + ' this month'; }
+        return '<div class="kw-cmb ' + (k ? 'live' : 'wt') + '"><span class="kw-op">' + (j ? '+' : '=') + '</span><span class="kw-tag ' + (k ? 'ok' : 'wt') + '">' + (k ? '✓ live' : '⏳ waiting') + '</span><span style="flex:1;min-width:0"><b>' + E(k ? srcLabel(k).split(' · ').slice(-1)[0] : (e.label || readable(e.src))) + '</b> · ' + E(k ? (srcLabel(k).split(' · ').length > 1 ? srcLabel(k).split(' · ')[0] : 'MIS') : appName(String(e.src).split('.')[0])) + (ex ? '<div class="kw-mini">' + ex + '</div>' : (k ? '' : '<div class="kw-mini">connects by itself when the app sends it</div>')) + '</span><button class="kw-x" data-srcdel="' + j + '" title="Remove">✕</button></div>'; }).join('');
+      var srcs = conn + (showQ ? '<input class="kw-in" id="kwQ" data-q="1" value="' + E(W.q || '') + '" placeholder="Type what to count — e.g. sales amount, calls, doctor tie-up" style="font-size:14.5px;padding:10px 12px;margin-top:' + (LS2.length ? 6 : 0) + 'px"><div id="kwSug">' + sugHtml(W.q || '') + '</div>'
+        : '<div style="color:#2f6fdb;font-weight:800;font-size:13px;cursor:pointer;margin-top:4px" data-act="addSrc">+ add another number (added up)</div>');
       var so = '';
       if(!isPct(x) && W.data.period){ var tg = tgtOf(x); if(tg) so = 'So far this month (' + W.data.period.workDays + ' of ' + (W.data.fullWd || 26) + ' working days): ' + fmt(tg) + '.'; }
       drw = '<div class="kw-drw"><div class="kw-dh"><button class="kw-x kw-back" data-act="edDone" title="Back">←</button><b>Edit · ' + E(x.name || 'new part') + '</b><button class="kw-x" data-act="edDone" title="Close" style="font-size:20px">✕</button></div>' +
         '<div class="kw-lb">PART NAME</div><input class="kw-in" data-p="name" data-i="' + W.ed + '" value="' + E(x.name) + '" placeholder="e.g. Amount generated" style="font-size:15px;padding:10px 12px">' +
-        '<div class="kw-lb">COUNTED FROM</div><div class="kw-srcs">' + srcs + '</div>' +
+        '<div class="kw-lb">COUNTED FROM — type in your words</div>' + srcs +
         '<div class="kw-lb">TARGET</div>' + (isPct(x) ? '<div class="kw-mini">This number is already a % — no target needed.</div>' :
           '<div style="display:flex;gap:6px;align-items:center"><input class="kw-in" data-p="tgt" data-i="' + W.ed + '" value="' + E(x.tgt) + '" inputmode="numeric" placeholder="from the app" style="flex:1;font-size:15px;padding:10px 12px"><span class="kw-ch' + (x.per !== 'day' ? ' on' : '') + '" data-per="month">per month</span><span class="kw-ch' + (x.per === 'day' ? ' on' : '') + '" data-per="day">per day</span></div>' +
           '<div class="kw-mini" style="margin-top:4px">Empty = the target the app sends. <span id="kwSoFar">' + so + '</span></div>') +
@@ -218,6 +301,7 @@
     var ppl = peopleOf(pr), who = ppl.filter(function(z){ return z.empId === W.prev; })[0] || ppl[0];
     var right = '<div><div class="kw-card"><h4>Live preview · this month</h4>' + (!W.data.people ? '<div id="kwPrev"></div>' : ppl.length ? '<select class="kw-sel" data-act="prev" style="width:100%;margin-bottom:8px;font-size:13.5px;padding:8px">' + ppl.map(function(z){ return '<option value="' + E(z.empId) + '"' + (who && z.empId === who.empId ? ' selected' : '') + '>' + E(z.name) + ' · ' + E(z.role) + '</option>'; }).join('') + '</select><div id="kwPrev"></div>' : '<div class="kw-mini">Nobody has this KRA yet — add an MIS role.</div>') + '</div>' +
       '<div class="kw-card"><h4>Everyone in this KRA</h4><div id="kwPpl"></div></div>' +
+      wantedHtml() +
       '<div class="kw-card"><h4>Rules</h4><div class="kw-mini">• Total must be exactly 100.<br>• Each part is capped at 100%.<br>• A part with no number / no target is left out and the others count more.<br>• Old months keep their old weights.<br>• Every save is written in Change history.</div></div></div>';
     return banners(pr) + '<div class="kw-grid">' + left + center + right.replace('<div><div class="kw-card"><h4>Live preview', '<div class="kw-right"><div class="kw-card"><h4>Live preview') + '</div>';
   }
@@ -343,9 +427,11 @@
   }
   function wire(p){
     p.onclick = function(ev){
-      var t = ev.target.closest('[data-tab],[data-sel],[data-act],[data-copy],[data-pick],[data-ed],[data-srcpick],[data-per],[data-wstep],[data-addrole]'); if(!t || t.tagName === 'SELECT') return;
+      var t = ev.target.closest('[data-tab],[data-sel],[data-act],[data-copy],[data-pick],[data-ed],[data-srcpick],[data-srcdel],[data-per],[data-wstep],[data-addrole]'); if(!t || t.tagName === 'SELECT') return;
       if(t.dataset.ed != null && t.dataset.act == null){ W.ed = Number(t.dataset.ed); paint(); var dn = p.querySelector('.kw-drw [data-p="name"]'); if(dn && !prof().parts[W.ed].name) dn.focus(); return; }
-      if(t.dataset.srcpick != null){ var px = prof().parts[W.ed]; if(!px) return; px.src = t.dataset.srcpick; if(!px.name){ var cc = (W.data.catalog || []).filter(function(z){ return z.src === px.src; })[0]; if(cc) px.name = cc.label.split(' · ').slice(-1)[0]; } var keepTop = (p.querySelector('.kw-srcs') || {}).scrollTop || 0; paint(); var ns = p.querySelector('.kw-srcs'); if(ns) ns.scrollTop = keepTop; return; }
+      if(t.dataset.srcpick != null){ var px = prof().parts[W.ed]; if(!px) return; var L0 = srcsOf(px).slice(); if(!L0.some(function(e){ return e.src === t.dataset.srcpick; })) L0.push({src:t.dataset.srcpick, label:t.dataset.lab || ''}); px.srcs = L0; px.src = L0[0].src;
+        if(!px.name) px.name = t.dataset.lab || ''; W.adding = false; W.q = ''; paint(); return; }
+      if(t.dataset.srcdel != null){ var pd = prof().parts[W.ed]; if(!pd) return; var L1 = srcsOf(pd).slice(); L1.splice(Number(t.dataset.srcdel), 1); pd.srcs = L1; pd.src = L1.length ? L1[0].src : ''; paint(); return; }
       if(t.dataset.per){ var pp = prof().parts[W.ed]; if(!pp) return; pp.per = t.dataset.per; [].forEach.call(p.querySelectorAll('[data-per]'), function(e){ e.classList.toggle('on', e.dataset.per === pp.per); }); calc(); return; }
       if(t.dataset.wstep){ var pw = prof().parts[W.ed]; if(!pw) return; pw.w = Math.max(0, Math.min(100, (Number(pw.w) || 0) + Number(t.dataset.wstep))); var wi = p.querySelector('.kw-drw [data-p="w"]'); if(wi) wi.value = pw.w; calc(); return; }
       if(t.dataset.tab){ W.tab = t.dataset.tab; paint(); return; }
@@ -356,7 +442,12 @@
       var a = t.dataset.act, pr = prof(), i = Number(t.dataset.i), d = W.draft;
       if(a === 'addPart'){ pr.parts.push({name:'', src:'', tgt:'', per:'month', w:0}); W.ed = pr.parts.length - 1; paint(); var ins = p.querySelector('.kw-drw [data-p="name"]'); if(ins) ins.focus(); }
       else if(a === 'delPart'){ if(pr.parts[i] && pr.parts[i].name && !confirm('Remove the part "' + pr.parts[i].name + '"?')) return; pr.parts.splice(i, 1); W.ed = null; paint(); }
-      else if(a === 'edDone'){ W.ed = null; paint(); }
+      else if(a === 'edDone'){ W.ed = null; W.adding = false; W.q = ''; paint(); }
+      else if(a === 'addSrc'){ W.adding = true; W.q = ''; paint(); var qi = $('kwQ'); if(qi) qi.focus(); }
+      else if(a === 'wantAdd'){ var pw2 = pr.parts[W.ed]; if(!pw2 || !String(W.q || '').trim()) return; var lab = String(W.q).trim().replace(/\s+/g, ' ').replace(/\b\w/g, function(m){ return m.toUpperCase(); }), app = ($('kwWantApp') || {}).value || 'sales';
+        var key = app + '.' + lab.toLowerCase().replace(/[^a-z0-9]+(.)/g, function(m, c){ return c.toUpperCase(); }).replace(/[^a-zA-Z0-9]/g, ''); var L2 = srcsOf(pw2).slice(); if(!L2.some(function(e){ return e.src === key; })) L2.push({src:key, label:lab}); pw2.srcs = L2; pw2.src = L2[0].src; if(!pw2.name) pw2.name = lab; W.adding = false; W.q = ''; paint(); say('Saved as a wanted number — it connects by itself when ' + appName(app) + ' sends it'); }
+      else if(a === 'wantCopy' || a === 'wantCsv'){ var WL = wantedList(); if(a === 'wantCopy'){ var tx = 'Numbers the MIS KRA needs from the apps:\n' + WL.map(function(x){ return '• ' + x.num + ' — ' + x.app + ' (used in ' + x.used + ') — ' + (x.live ? 'live' : 'waiting'); }).join('\n'); (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(tx) : Promise.reject()).then(function(){ say('Copied'); }, function(){ say('Copy did not work here', true); }); }
+        else { var csv = '\ufeff' + [['Number', 'App', 'Used in', 'Status']].concat(WL.map(function(x){ return [x.num, x.app, x.used, x.live ? 'live' : 'waiting']; })).map(function(r){ return r.map(function(v){ return '"' + String(v).replace(/"/g, '""') + '"'; }).join(','); }).join('\n'); var bl = new Blob([csv], {type:'text/csv'}), u3 = URL.createObjectURL(bl), aa = document.createElement('a'); aa.href = u3; aa.download = 'KRA-wanted-numbers.csv'; document.body.appendChild(aa); aa.click(); setTimeout(function(){ URL.revokeObjectURL(u3); aa.remove(); }, 400); } }
       else if(a === 'ren'){ W.ren = 1; paint(); var rn2 = p.querySelector('[data-pr="name"]'); if(rn2){ rn2.focus(); rn2.select(); } }
       else if(a === 'renDone'){ W.ren = 0; paint(); }
       else if(a === 'addRole'){ var id = 'r' + Date.now().toString(36); d.profiles.splice(Math.max(0, d.profiles.length - 1), 0, {id:id, name:'New role', roles:[], mgrOwn:50, parts:[{name:'', src:'', tgt:'', per:'month', w:85}, {name:'Attendance', src:'mis.att', tgt:'', per:'month', w:15}]}); W.sel = id; W.ed = null; W.ren = 1; paint(); var nm = p.querySelector('[data-pr="name"]'); if(nm){ nm.focus(); nm.select(); } }
@@ -369,10 +460,12 @@
     };
     p.oninput = function(ev){
       var t = ev.target, pr = prof(); if(!pr) return;
+      if(t.dataset.q){ W.q = t.value; var sg = $('kwSug'); if(sg) sg.innerHTML = sugHtml(W.q); return; }   /* v503: suggestions only, no redraw */
       if(t.dataset.p && t.tagName === 'INPUT'){ var x = pr.parts[Number(t.dataset.i)]; if(!x) return; if(t.dataset.p === 'w'){ t.value = t.value.replace(/[^\d]/g, '').slice(0, 3); x.w = t.value === '' ? 0 : Number(t.value); } else if(t.dataset.p === 'tgt'){ t.value = t.value.replace(/[^\d.]/g, ''); x.tgt = t.value; } else x[t.dataset.p] = t.value; calc(); }
       else if(t.dataset.pr){ if(t.dataset.pr === 'mgrOwn'){ t.value = t.value.replace(/[^\d]/g, '').slice(0, 3); pr.mgrOwn = Math.min(100, Number(t.value) || 0); } else { pr.name = t.value; var s = p.querySelector('.kw-role.on span'); if(s) s.textContent = t.value; } calc(); }
       else if(t.dataset.g){ var g = W.draft.grades[Number(t.dataset.i)]; if(!g) return; if(t.dataset.g === 'min'){ t.value = t.value.replace(/[^\d]/g, '').slice(0, 3); g.min = Number(t.value) || 0; } else g.l = t.value; calc(); }
     };
+    p.onkeydown = function(ev){ if(ev.target && ev.target.dataset && ev.target.dataset.q && ev.key === 'Enter'){ ev.preventDefault(); var b0 = p.querySelector('#kwSug .best') || p.querySelector('#kwSug [data-srcpick]'); if(b0 && String(W.q || '').trim()) b0.click(); else { var wa = p.querySelector('[data-act="wantAdd"]'); if(wa) wa.click(); } } };
     p.onchange = function(ev){
       var t = ev.target, pr = prof(); if(!pr) return;
       if(t.tagName !== 'SELECT') return;
