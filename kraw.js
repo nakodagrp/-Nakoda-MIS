@@ -42,6 +42,7 @@
     var list = srcsOf(part), live = [], wait = [];
     list.forEach(function(e){ var k = resolve(e, U); if(k) live.push(k); else wait.push(e.label || String(e.src).split('.').slice(1).join('.').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/^./, function(m){ return m.toUpperCase(); })); });
     if(!live.length) return {pct:null, val:null, tgt:null, why:list.length ? 'waiting for the app to send “' + wait.join('”, “') + '”' : 'no number picked'};
+    if(live.length > 1 && live.every(function(k){ return U[k] === 'work'; })){ raw = raw || {work:{}}; var seen = {}, wk = {work:{}}; live.forEach(function(k){ workOf(k, raw).by.forEach(function(t){ if(!seen[t]){ seen[t] = 1; wk.work[t] = raw.work[t]; } }); }); return work1(part, workOf('mis.done', wk), false); }
     if(live.length === 1 || live.some(function(k){ return /^mis\./.test(k) || U[k] === 'pct'; })) return part1(part, live[0], raw, U);
     raw = raw || {app:{}}; var val = 0, at = 0; live.forEach(function(k){ var v = (raw.app || {})[k]; if(v){ val += Number(v[0]) || 0; at += Number(v[1]) || 0; } });
     var tgt = tgtOf(part) || at; return {pct:tgt > 0 ? Math.max(0, Math.min(100, val * 100 / tgt)) : null, val:val, tgt:tgt || null, why:tgt > 0 ? '' : 'no target set'};
@@ -49,10 +50,9 @@
   function part1(part, s, raw, U){
     s = String(s || ''); var pct = null, val = null, tgt = null, why = '';
     raw = raw || {app:{}};
-    if(s === 'mis.att'){ if(raw.att == null) why = 'no attendance part'; else { pct = raw.att; val = raw.att + '%'; } }
-    else if(s === 'mis.done'){ if(!raw.g) why = 'no work given'; else { pct = raw.d * 100 / raw.g; val = raw.d; tgt = raw.g; } }
-    else if(s === 'mis.ontime'){ if(!raw.g) why = 'no work given'; else { pct = raw.o * 100 / raw.g; val = raw.o; tgt = raw.g; } }
-    else if(s === 'mis.fu'){ if(!raw.fuG) why = 'no follow-ups given'; else { pct = raw.fuO * 100 / raw.fuG; val = raw.fuO; tgt = raw.fuG; } }
+    if(s === 'mis.att'){ if(raw.att == null) return {pct:null, val:null, tgt:null, why:'no attendance part (top role)', na:true}; pct = raw.att; val = raw.att + '%'; }
+    else if(s === 'mis.team') return {pct:raw.team == null ? null : raw.team, val:raw.team, tgt:null, why:'team average is added after everyone is scored', team:true};
+    else if(U[s] === 'work' || /^mis\.w\./.test(s) || WORK[s]) return work1(part, workOf(s, raw), s === 'mis.ontime');
     else {
       var unit = U[s], v = (raw.app || {})[s];
       if(!unit) why = 'the app does not send this number yet';
@@ -62,11 +62,18 @@
     if(pct != null) pct = Math.max(0, Math.min(100, pct));
     return {pct:pct, val:val, tgt:tgt, why:why};
   }
+  /* v506: work parts — on time 1 · late ½ (part.late) · not done 0; points = part % × weight, no number = 0 points (same as 56_KraWeights.gs) */
+  var WORK = {'mis.tasks':['mis.task', 'tk'], 'mis.fu':['crm', 'pc', 'mkt', 'sales.visit', 'sales.call', 'sales.camp'], 'mis.done':'*', 'mis.ontime':'*'};
+  function workOf(src, raw){ var Wk = (raw && raw.work) || {}, list = WORK[src]; if(list === '*') list = Object.keys(Wk); else if(!list) list = /^mis\.w\./.test(src) ? [src.slice(6)] : [];
+    var g = 0, d = 0, o = 0, by = []; list.forEach(function(t){ var x = Wk[t]; if(x && x.g){ g += x.g; d += x.d; o += x.o; by.push(t); } }); return {g:g, d:d, o:Math.min(o, d), by:by}; }
+  function lateOf(part){ return part.late == null || part.late === '' ? 0.5 : Math.max(0, Math.min(1, Number(part.late))); }
+  function work1(part, w, strict){ var L = strict ? 0 : lateOf(part); if(!w.g) return {pct:null, val:0, tgt:0, why:'nothing was due', work:{g:0, d:0, o:0, late:0, nd:0, L:L}};
+    var late = w.d - w.o; return {pct:Math.max(0, Math.min(100, (w.o + late * L) * 100 / w.g)), val:w.d, tgt:w.g, why:'', work:{g:w.g, d:w.d, o:w.o, late:late, nd:w.g - w.d, L:L}}; }
   function scoreOf(pr, raw){
-    var U = units(), sw = 0, sp = 0, parts = (pr.parts || []).map(function(part){ var w = Number(part.w) || 0, r = partOf(part, raw, U); if(r.pct != null && w > 0){ sw += w; sp += w * r.pct; } r.w = w; r.name = part.name; return r; });
-    var tw = 0; parts.forEach(function(x){ tw += x.w; }); var partial = sw < 50 * (tw || 100) / 100;   /* v502: same rule as the server */
-    parts.forEach(function(x){ x.pts = (x.pct != null && sw > 0 && !partial) ? Math.round(x.w * x.pct / sw * 10) / 10 : null; });
-    return {score:(sw > 0 && !partial) ? Math.round(sp / sw) : null, parts:parts, partial:partial, counted:sw};
+    var U = units(), tw = 0, parts = (pr.parts || []).map(function(part){ var w = Number(part.w) || 0, r = partOf(part, raw, U); r.w = w; r.name = part.name; if(!r.na) tw += w; return r; });
+    if(!(tw > 0)) return {score:null, parts:parts};
+    var sc = 0; parts.forEach(function(x){ x.pts = x.na ? null : Math.round((x.pct || 0) * x.w / tw * 10) / 10; if(!x.na) sc += (x.pct || 0) * x.w / tw; });
+    return {score:Math.round(sc), parts:parts, hasTeam:parts.some(function(x){ return x.team; })};
   }
   function grades(){ return ((W.draft && W.draft.grades) || []).slice().sort(function(a, b){ return b.min - a.min; }); }
   function gradeOf(v){ if(v == null) return ''; var g = grades(); for(var i = 0; i < g.length; i++) if(v >= Number(g[i].min)) return g[i].l; return g.length ? g[g.length - 1].l : ''; }
@@ -181,6 +188,7 @@
   function srcLabel(src){ var c = ((W.data && W.data.catalog) || []).filter(function(z){ return z.src === src; })[0]; return c ? c.label : (src ? src + ' (not sent by the app yet)' : '— pick where it is counted from'); }
   function appName(a){ var c = ((W.data && W.data.catalog) || []).filter(function(z){ return z.app === a; })[0]; if(c) return c.label.split(' · ')[0]; var st = W.data && W.data.appState && W.data.appState[a]; return (st && st.name) || ({crm:'Nakoda CRM', sales:'Nakoda Sales', phlebo:'Phlebo Visits', pc:'PathConnect', mkt:'Marketing', acc:'Nakoda Accounts', cnt:'Nakoda Content'})[a] || a; }
   function firstLive(x){ var U = units(), k = null; srcsOf(x).some(function(e){ k = resolve(e, U); return !!k; }); return k; }
+  function isWork(x){ var U = units(); return srcsOf(x).some(function(e){ var k = resolve(e, U); return k && (U[k] === 'work' || /^mis\.w\./.test(k)); }); }
   function isPct(x){ var U = units(), k = firstLive(x) || x.src || ''; return U[k] === 'pct' || /^mis\./.test(k); }
   function srcText(e){ var k = resolve(e); return k ? srcLabel(k) : (e.label || readable(e.src)) + ' · ' + appName(String(e.src).split('.')[0]); }
   function rowSub(x){
@@ -255,7 +263,10 @@
     var left = '<div><div class="kw-card"><h4>Roles</h4>' + d.profiles.map(function(x){ var t = total(x); return '<div class="kw-role' + (x === pr ? ' on' : '') + '" data-sel="' + E(x.id) + '"><span>' + E(x.name) + '</span><small class="' + (t === 100 ? '' : 'bad') + '" data-rt="' + E(x.id) + '">' + t + (t === 100 ? ' ✓' : ' ✗') + '</small></div>'; }).join('') +
       '<div class="kw-add" data-act="addRole">+ Add role</div></div>' +
       '<div class="kw-card"><h4>Grades</h4>' + d.grades.map(function(g, i){ return '<div class="kw-gr"><input class="kw-in" data-g="l" data-i="' + i + '" value="' + E(g.l) + '"><input class="kw-in" data-g="min" data-i="' + i + '" value="' + E(g.min) + '" inputmode="numeric" style="text-align:center;font-weight:800;padding:7px 4px"><span class="kw-mini">+</span>' + (d.grades.length > 2 ? '<button class="kw-x" data-act="delGrade" data-i="' + i + '" title="Remove">✕</button>' : '<span></span>') + '</div>'; }).join('') +
-      '<div class="kw-add" data-act="addGrade" style="padding:6px">+ Add grade</div><div class="kw-mini" style="margin-top:6px">Score at or above the number gets that grade. Same for every role.</div></div></div>';
+      '<div class="kw-add" data-act="addGrade" style="padding:6px">+ Add grade</div><div class="kw-mini" style="margin-top:6px">Score at or above the number gets that grade. Same for every role.</div></div>' +
+      (function(){ var A = d.att || {grace:15, half:0.5, on:true}; return '<div class="kw-card"><h4>Attendance · late in</h4><label style="display:flex;gap:6px;align-items:center;font-size:13px;cursor:pointer"><input type="checkbox" data-act="attOn"' + (A.on !== false ? ' checked' : '') + '> Late in = half day</label>' +
+        (A.on !== false ? '<div style="display:flex;gap:6px;align-items:center;margin-top:8px;font-size:13px">In after duty start + <input class="kw-in" data-att="grace" value="' + E(A.grace == null ? 15 : A.grace) + '" inputmode="numeric" style="width:52px;text-align:center;padding:5px;font-weight:800"> min</div><div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">' + [[0.5, '½ day'], [0.25, '¼ day'], [0, '0 (absent)']].map(function(o){ return '<span class="kw-ch' + (Number(A.half == null ? 0.5 : A.half) === o[0] ? ' on' : '') + '" data-atth="' + o[0] + '">' + o[1] + '</span>'; }).join('') + '</div>' : '') +
+        '<div class="kw-mini" style="margin-top:6px">e.g. duty 09:30 + 15 → in after 09:45 counts as a half day in KRA. Early out stays half day (as now).</div></div>'; })() + '</div>';
     var list = (pr.parts || []).map(function(x, i){
       return '<div class="kw-row' + (W.ed === i ? ' on' : '') + '" data-ed="' + i + '"><div class="kw-rn"><b data-rname="' + i + '">' + (x.name ? E(x.name) : '<span class="kw-mini">(no name yet)</span>') + '</b><div class="kw-mini" data-rsub="' + i + '">' + rowSub(x) + '</div></div>' +
         '<div class="kw-bar" style="width:70px;min-width:70px"><i data-bar="' + i + '" style="width:' + Math.min(100, Number(x.w) || 0) + '%"></i></div><span class="kw-rw" data-rw="' + i + '">' + (Number(x.w) || 0) + '%</span></div>';
@@ -273,9 +284,10 @@
       drw = '<div class="kw-drw"><div class="kw-dh"><button class="kw-x kw-back" data-act="edDone" title="Back">←</button><b>Edit · ' + E(x.name || 'new part') + '</b><button class="kw-x" data-act="edDone" title="Close" style="font-size:20px">✕</button></div>' +
         '<div class="kw-lb">PART NAME</div><input class="kw-in" data-p="name" data-i="' + W.ed + '" value="' + E(x.name) + '" placeholder="e.g. Amount generated" style="font-size:15px;padding:10px 12px">' +
         '<div class="kw-lb">COUNTED FROM — type in your words</div>' + srcs +
-        '<div class="kw-lb">TARGET</div>' + (isPct(x) ? '<div class="kw-mini">This number is already a % — no target needed.</div>' :
+        '<div class="kw-lb">TARGET</div>' + (isPct(x) ? '<div class="kw-mini">' + (isWork(x) ? 'Counted from the jobs that were due (on time / late / not done) — no target needed.' : 'This number is already a % — no target needed.') + '</div>' :
           '<div style="display:flex;gap:6px;align-items:center"><input class="kw-in" data-p="tgt" data-i="' + W.ed + '" value="' + E(x.tgt) + '" inputmode="numeric" placeholder="from the app" style="flex:1;font-size:15px;padding:10px 12px"><span class="kw-ch' + (x.per !== 'day' ? ' on' : '') + '" data-per="month">per month</span><span class="kw-ch' + (x.per === 'day' ? ' on' : '') + '" data-per="day">per day</span></div>' +
           '<div class="kw-mini" style="margin-top:4px">Empty = the target the app sends. <span id="kwSoFar">' + so + '</span></div>') +
+        (isWork(x) ? '<div class="kw-lb">A JOB DONE LATE COUNTS</div><div style="display:flex;gap:6px;flex-wrap:wrap">' + [[1, 'full (1)'], [0.5, 'half (½)'], [0.25, 'quarter (¼)'], [0, 'nothing (0)']].map(function(o){ return '<span class="kw-ch' + (lateOf(x) === o[0] ? ' on' : '') + '" data-late="' + o[0] + '">' + o[1] + '</span>'; }).join('') + '</div><div class="kw-mini" style="margin-top:4px">On time = 1 · not done = 0 · not due yet = not counted.</div>' : '') +
         '<div class="kw-lb">WEIGHT %</div><div style="display:flex;align-items:center;gap:8px"><button class="kw-st" data-wstep="-1">−</button><input class="kw-in" data-p="w" data-i="' + W.ed + '" value="' + E(x.w) + '" inputmode="numeric" style="width:70px;text-align:center;font-size:21px;font-weight:800;padding:6px"><button class="kw-st" data-wstep="1">+</button><span class="kw-mini">' + E(pr.name) + ' total <b id="kwDTot"></b></span></div>' +
         '<div style="margin-top:16px;display:flex;justify-content:space-between;gap:8px"><button class="kw-b" data-act="delPart" data-i="' + W.ed + '" style="color:#b3261e">🗑 Remove part</button><button class="kw-b pr" data-act="edDone">✓ Done</button></div>' +
         '<div class="kw-mini" style="margin-top:8px">Done keeps it in the list — press “Save weights” to save everything.</div></div>';
@@ -302,12 +314,13 @@
     var right = '<div><div class="kw-card"><h4>Live preview · this month</h4>' + (!W.data.people ? '<div id="kwPrev"></div>' : ppl.length ? '<select class="kw-sel" data-act="prev" style="width:100%;margin-bottom:8px;font-size:13.5px;padding:8px">' + ppl.map(function(z){ return '<option value="' + E(z.empId) + '"' + (who && z.empId === who.empId ? ' selected' : '') + '>' + E(z.name) + ' · ' + E(z.role) + '</option>'; }).join('') + '</select><div id="kwPrev"></div>' : '<div class="kw-mini">Nobody has this KRA yet — add an MIS role.</div>') + '</div>' +
       '<div class="kw-card"><h4>Everyone in this KRA</h4><div id="kwPpl"></div></div>' +
       wantedHtml() +
-      '<div class="kw-card"><h4>Rules</h4><div class="kw-mini">• Total must be exactly 100.<br>• Each part is capped at 100%.<br>• A part with no number / no target is left out and the others count more.<br>• Old months keep their old weights.<br>• Every save is written in Change history.</div></div></div>';
+      '<div class="kw-card"><h4>Rules</h4><div class="kw-mini">• Total must be exactly 100.<br>• Points = part % × weight. Each part is capped at 100%.<br>• A part with no number / no target earns <b>0 points</b> (no false 100).<br>• Work parts: on time 1 · late ½ · not done 0 · not due yet not counted.<br>• Team performance = average score of the people who report to them.<br>• Old months keep their old weights.<br>• Every save is written in Change history.</div></div></div>';
     return banners(pr) + '<div class="kw-grid">' + left + center + right.replace('<div><div class="kw-card"><h4>Live preview', '<div class="kw-right"><div class="kw-card"><h4>Live preview') + '</div>';
   }
   /* v502: say clearly what is wrong — not saved · MIS roles left in Default · which app sends numbers */
   function banners(pr){
     var h = '';
+    if(W.data.seed506 && !hasNew()) h += '<div class="kw-ban yel"><span style="flex:1">★ NEW: each part counts the person\'s real work — on time = 1 · late = ½ · not done = 0 · late in = half day · Operation Manager gets “Team performance 50%”. Put this structure into the roles?</span><button class="kw-b pr" data-act="apply506">Use the new structure</button></div>';
     if(!W.data.saved) h += '<div class="kw-ban red"><span style="flex:1">● NOT SAVED YET — nobody is scored with these weights. Everyone still gets the old formula (40 done + 40 on time + 20 attendance).</span><button class="kw-b pr" data-act="save">✓ Save weights</button></div>';
     if(pr.id !== 'default'){
       var inAny = {}; W.draft.profiles.forEach(function(x){ (x.roles || []).forEach(function(r){ inAny[r.toLowerCase()] = 1; }); });
@@ -344,13 +357,13 @@
     if(pv && !W.data.people){ pv.innerHTML = '<div class="kw-mini">Getting this month\'s numbers… (you can edit and save meanwhile)</div>'; }
     if(pv && who){
       var sc = scoreOf(pr, who.raw);
-      var nc = sc.parts.filter(function(x){ return x.pct == null; }).length;
+      var nc = sc.parts.filter(function(x){ return x.pct == null && !x.na && !x.team; }).length;
       pv.innerHTML = (who.raw ? '' : '<div class="kw-warn">No numbers for this person yet.</div>') + '<table class="kw-t kw-pv"><tr><th>Part</th><th>Done / target</th><th style="text-align:right">Pts</th></tr>' + sc.parts.map(function(x){
-        return '<tr' + (x.pct == null ? ' style="color:#a0a7b1"' : '') + '><td><b>' + E(String(x.name || '').split(' (')[0]) + '</b> · ' + x.w + '%<div class="kw-mini">' + (x.pct == null ? '<span class="kw-warn">not counted — ' + E(x.why) + '</span>' : Math.round(x.pct) + '%') + '</div></td><td>' + fmt(x.val) + (x.tgt ? ' / ' + fmt(x.tgt) : '') + '</td><td style="text-align:right"><b>' + (x.pts == null ? '—' : x.pts) + '</b></td></tr>'; }).join('') + '</table>' +
+        return '<tr' + (x.pct == null ? ' style="color:#a0a7b1"' : '') + '><td><b>' + E(String(x.name || '').split(' (')[0]) + '</b> · ' + x.w + '%<div class="kw-mini">' + (x.pct == null ? (x.na ? 'not for this person' : '<span class="kw-warn">0 points — ' + E(x.why) + '</span>') : Math.round(x.pct) + '%' + (x.work && x.work.g ? ' · ' + x.work.o + ' on time · ' + x.work.late + ' late · ' + x.work.nd + ' not done' : '')) + '</div></td><td>' + fmt(x.val) + (x.tgt ? ' / ' + fmt(x.tgt) : '') + '</td><td style="text-align:right"><b>' + (x.pts == null ? '—' : x.pts) + '</b></td></tr>'; }).join('') + '</table>' +
         '<div class="kw-score" style="background:' + colOf(sc.score) + '18;color:' + colOf(sc.score) + '"><span>SCORE ' + (sc.score == null ? '—' : sc.score) + '</span><span>' + E(gradeOf(sc.score)) + '</span></div>' +
         '<div class="kw-mini" style="margin-top:6px">Own score with the weights on screen. Now: ' + (who.final == null ? '—' : who.final) + ' ' + E(who.label || '') + '.</div>' +
-        (sc.partial ? '<div class="kw-note" style="background:#fdecec;color:#b3261e">Only ' + sc.counted + '% of this KRA has numbers, so the OLD formula is used for ' + E(who.name) + ' until the apps send them (at least 50% needed).</div>' : '') +
-        (nc ? '<div class="kw-note">⚠ ' + nc + ' part' + (nc > 1 ? 's are' : ' is') + ' not counted (no target / no data), so the other parts count more. Tap the part ▸ Target to fix.</div>' : '');
+        (sc.hasTeam ? '<div class="kw-note">Team performance shows after everyone is scored (see the KRA & KPI page).</div>' : '') +
+        (nc ? '<div class="kw-note">⚠ ' + nc + ' part' + (nc > 1 ? 's earn' : ' earns') + ' 0 points (no target / no data yet). Tap the part ▸ Target to fix.</div>' : '');
     }
     var pl = $('kwPpl');
     if(pl && !W.data.people){ pl.innerHTML = '<div class="kw-mini">Loading…</div>'; pl = null; }
@@ -425,15 +438,30 @@
       W.draft = sent; lsPut(W.data); paint(); say('NOT saved — ' + m + '. Your changes are still on screen — press Save again.', true);
     }
   }
+  /* v506: put the agreed structure into every role (keeps each role's MIS roles and targets) — then Save */
+  function hasNew(){ return W.draft.profiles.some(function(x){ return (x.parts || []).some(function(z){ return srcsOf(z).some(function(e){ return /^mis\.(w\.|team|tasks)/.test(e.src); }); }); }); }
+  function applyNew(){
+    var S = (W.data && W.data.seed506) || []; if(!S.length) return say('Reload the page first', true);
+    if(!confirm('Put the new structure (work done on time · late counts ½ · Team performance for managers) into the roles below?\n\n' + S.map(function(x){ return x.name + ': ' + x.parts.map(function(z){ return z.name + ' ' + z.w; }).join(' · '); }).join('\n') + '\n\nMIS roles and targets you typed are kept. Nothing is saved until you press Save weights.')) return;
+    var match = function(sp){ var re = sp.id === 'opsmgr' ? /op(e)?ration/i : null; return W.draft.profiles.filter(function(x){ return x.id === sp.id || (re && re.test(x.name)) || String(x.name).toLowerCase() === String(sp.name).toLowerCase(); })[0]; };
+    S.forEach(function(sp){
+      var cur = match(sp), parts = clone(sp.parts);
+      if(cur){ parts.forEach(function(np){ var old = (cur.parts || []).filter(function(op){ return op.name === np.name || op.src === np.src; })[0]; if(old && old.tgt) { np.tgt = old.tgt; np.per = old.per; } }); cur.parts = parts; if(sp.id === 'opsmgr') cur.mgrOwn = 0; }
+      else { var np2 = clone(sp); np2.roles = []; Object.keys(W.data.roles || {}).forEach(function(r){ if(sp.id === 'opsmgr' && /op(e)?ration/i.test(r) && !W.draft.profiles.some(function(x){ return (x.roles || []).some(function(z){ return z.toLowerCase() === r.toLowerCase(); }); })) np2.roles.push(r); }); W.draft.profiles.splice(Math.max(0, W.draft.profiles.length - 1), 0, np2); }
+    });
+    W.draft.att = W.draft.att || {grace:15, half:0.5, on:true}; W.ed = null; paint(); say('New structure put in — check it, then press Save weights');
+  }
   function wire(p){
     p.onclick = function(ev){
-      var t = ev.target.closest('[data-tab],[data-sel],[data-act],[data-copy],[data-pick],[data-ed],[data-srcpick],[data-srcdel],[data-per],[data-wstep],[data-addrole]'); if(!t || t.tagName === 'SELECT') return;
+      var t = ev.target.closest('[data-tab],[data-sel],[data-act],[data-copy],[data-pick],[data-ed],[data-srcpick],[data-srcdel],[data-per],[data-wstep],[data-addrole],[data-late],[data-atth]'); if(!t || t.tagName === 'SELECT') return;
       if(t.dataset.ed != null && t.dataset.act == null){ W.ed = Number(t.dataset.ed); paint(); var dn = p.querySelector('.kw-drw [data-p="name"]'); if(dn && !prof().parts[W.ed].name) dn.focus(); return; }
       if(t.dataset.srcpick != null){ var px = prof().parts[W.ed]; if(!px) return; var L0 = srcsOf(px).slice(); if(!L0.some(function(e){ return e.src === t.dataset.srcpick; })) L0.push({src:t.dataset.srcpick, label:t.dataset.lab || ''}); px.srcs = L0; px.src = L0[0].src;
         if(!px.name) px.name = t.dataset.lab || ''; W.adding = false; W.q = ''; paint(); return; }
       if(t.dataset.srcdel != null){ var pd = prof().parts[W.ed]; if(!pd) return; var L1 = srcsOf(pd).slice(); L1.splice(Number(t.dataset.srcdel), 1); pd.srcs = L1; pd.src = L1.length ? L1[0].src : ''; paint(); return; }
       if(t.dataset.per){ var pp = prof().parts[W.ed]; if(!pp) return; pp.per = t.dataset.per; [].forEach.call(p.querySelectorAll('[data-per]'), function(e){ e.classList.toggle('on', e.dataset.per === pp.per); }); calc(); return; }
       if(t.dataset.wstep){ var pw = prof().parts[W.ed]; if(!pw) return; pw.w = Math.max(0, Math.min(100, (Number(pw.w) || 0) + Number(t.dataset.wstep))); var wi = p.querySelector('.kw-drw [data-p="w"]'); if(wi) wi.value = pw.w; calc(); return; }
+      if(t.dataset.late != null){ var pl0 = prof().parts[W.ed]; if(!pl0) return; pl0.late = Number(t.dataset.late); if(pl0.late === 0.5) delete pl0.late; [].forEach.call(p.querySelectorAll('[data-late]'), function(e){ e.classList.toggle('on', Number(e.dataset.late) === lateOf(pl0)); }); calc(); return; }
+      if(t.dataset.atth != null){ W.draft.att = W.draft.att || {grace:15, half:0.5, on:true}; W.draft.att.half = Number(t.dataset.atth); [].forEach.call(p.querySelectorAll('[data-atth]'), function(e){ e.classList.toggle('on', Number(e.dataset.atth) === W.draft.att.half); }); calc(); return; }
       if(t.dataset.tab){ W.tab = t.dataset.tab; paint(); return; }
       if(t.dataset.addrole){ var pa = prof(); pa.roles = pa.roles || []; if(pa.roles.indexOf(t.dataset.addrole) < 0) pa.roles.push(t.dataset.addrole); paint(); say('Added “' + t.dataset.addrole + '” — press Save weights'); return; }
       if(t.dataset.copy){ copyOv(t.dataset.copy); return; }
@@ -457,12 +485,15 @@
       else if(a === 'delGrade'){ d.grades.splice(i, 1); paint(); }
       else if(a === 'undo'){ W.ed = null; W.ren = 0; W.draft = clone(W.data.draft); if(!W.draft.profiles.some(function(x){ return x.id === W.sel; })) W.sel = W.draft.profiles[0].id; paint(); }
       else if(a === 'save'){ save(); }
+      else if(a === 'apply506'){ applyNew(); }
+      else if(a === 'attOn'){ W.draft.att = W.draft.att || {grace:15, half:0.5, on:true}; W.draft.att.on = !(W.draft.att.on !== false); paint(); }
     };
     p.oninput = function(ev){
       var t = ev.target, pr = prof(); if(!pr) return;
       if(t.dataset.q){ W.q = t.value; var sg = $('kwSug'); if(sg) sg.innerHTML = sugHtml(W.q); return; }   /* v503: suggestions only, no redraw */
       if(t.dataset.p && t.tagName === 'INPUT'){ var x = pr.parts[Number(t.dataset.i)]; if(!x) return; if(t.dataset.p === 'w'){ t.value = t.value.replace(/[^\d]/g, '').slice(0, 3); x.w = t.value === '' ? 0 : Number(t.value); } else if(t.dataset.p === 'tgt'){ t.value = t.value.replace(/[^\d.]/g, ''); x.tgt = t.value; } else x[t.dataset.p] = t.value; calc(); }
       else if(t.dataset.pr){ if(t.dataset.pr === 'mgrOwn'){ t.value = t.value.replace(/[^\d]/g, '').slice(0, 3); pr.mgrOwn = Math.min(100, Number(t.value) || 0); } else { pr.name = t.value; var s = p.querySelector('.kw-role.on span'); if(s) s.textContent = t.value; } calc(); }
+      else if(t.dataset.att === 'grace'){ t.value = t.value.replace(/[^\d]/g, '').slice(0, 3); W.draft.att = W.draft.att || {grace:15, half:0.5, on:true}; W.draft.att.grace = Math.min(120, Number(t.value) || 0); calc(); }
       else if(t.dataset.g){ var g = W.draft.grades[Number(t.dataset.i)]; if(!g) return; if(t.dataset.g === 'min'){ t.value = t.value.replace(/[^\d]/g, '').slice(0, 3); g.min = Number(t.value) || 0; } else g.l = t.value; calc(); }
     };
     p.onkeydown = function(ev){ if(ev.target && ev.target.dataset && ev.target.dataset.q && ev.key === 'Enter'){ ev.preventDefault(); var b0 = p.querySelector('#kwSug .best') || p.querySelector('#kwSug [data-srcpick]'); if(b0 && String(W.q || '').trim()) b0.click(); else { var wa = p.querySelector('[data-act="wantAdd"]'); if(wa) wa.click(); } } };

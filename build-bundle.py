@@ -82,7 +82,7 @@ MODULES = [
     # 'patients.js'  — v469: removed (screen gone; file kept in _removed-v469)
     # 'quicklog.js'  — v469: removed (screen gone; file kept in _removed-v469)
     'extras.js',
-    'crmlink.js', 'mktlink.js', 'pclink.js', 'saleslink.js', 'fuhub.js', 'dashhub.js', 'navtrim.js', 'leave2.js', 'payslip.js', 'kra.js', 'kraw.js', 'homebar.js', 'tasks2.js', 'accappr.js',   # v484: Task system — Checklist + Delegation, new My Tasks (tasks2.js; backend 53_Tasks.gs)
+    'crmlink.js', 'mktlink.js', 'pclink.js', 'saleslink.js', 'fuhub.js', 'dashhub.js', 'navtrim.js', 'leave2.js', 'payslip.js', 'kra.js', 'kraw.js', 'homebar.js', 'tasks2.js', 'accappr.js', 'acclink.js',   # v484: Task system — Checklist + Delegation, new My Tasks (tasks2.js; backend 53_Tasks.gs)
              # v481: KRA & KPI tab + home app bar   # v449 PathConnect CRM button · v458/v460 Dashboard (dashhub.js)
            # v435 Open CRM button (Nakoda CRM app in /crm/) - must be LAST
 ]
@@ -141,6 +141,10 @@ REQUIRED_FIXES = [
     ("function sugHtml(q)",            "v503 KRA counted-from search + wanted numbers — kraw.js"),
     ("function banners(pr)",           "v502 KRA weights banners + app status — kraw.js"),
     ("function rowSub(x)",             "v501 KRA weights parts list + edit panel — kraw.js"),
+    ("window.openNakodaAccounts",      "v504 Accounts icon in the app bar — acclink.js"),
+    ("rita(ben)?",                     "v505 Ritaben Gandhi views attendance — attendance.js"),
+    ("function applyNew()",            "v506 KRA new structure button + late value + attendance rule — kraw.js"),
+    ("window.__kraAllT",               "v506 KRA person page: all work with counts-in + credit — kra.js"),
     ("window.__kraPickMonth",          "v499 KRA person page (month, activity, tasks) — kra.js"),
     ("window.__kraReset",               "v498 KRA & KPI grades + role KRA parts — kra.js"),
 ]
