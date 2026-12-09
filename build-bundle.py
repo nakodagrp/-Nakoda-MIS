@@ -152,6 +152,7 @@ REQUIRED_FIXES = [
     ("v511 — per WEEK",                "v511 KRA target per week — kraw.js"),
     ("window.__kraPays",               "v512 person page PathConnect weeks + payments — kra.js"),
     ("data-act=\"askApps\"",           "v513 KRA weights: Ask the apps again — kraw.js"),
+    ("id=\"krQ\"",                     "v514 KRA & KPI name search — kra.js"),
     ("function tmode(x)",              "v512 target from the app / one number — kraw.js"),
     ("function createOwn()",           "v508 KRA by person name (own KRA + people in a KRA) — kraw.js"),
     ("window.__kraPickMonth",          "v499 KRA person page (month, activity, tasks) — kra.js"),

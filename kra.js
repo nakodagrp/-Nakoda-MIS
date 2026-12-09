@@ -57,6 +57,7 @@
       '.kr-sel{border:1px solid #dde1e8;border-radius:9px;padding:6px 10px;font-size:12.5px;background:#fff}' +
       '.kr-tabs{display:flex;gap:22px;border-bottom:1px solid #eceef2;margin:12px 0 14px;overflow-x:auto}.kr-tabs span{padding:8px 2px;font-size:14px;color:#666;cursor:pointer;white-space:nowrap}.kr-tabs .on{color:#DA1017;font-weight:800;border-bottom:3px solid #DA1017}' +
       '.kr-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}.kr-sum div{border:1px solid #eceef2;border-radius:12px;padding:10px 12px;background:#fff;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform .18s cubic-bezier(.3,1.6,.6,1),box-shadow .18s}.kr-sum div:hover{transform:translateY(-3px);box-shadow:0 6px 14px rgba(0,0,0,.07)}.kr-sum div.on{transform:translateY(-6px);box-shadow:0 10px 20px rgba(0,0,0,.12);border-width:2px}.kr-sum div:active{transform:translateY(-4px) scale(.98)}.kr-sum span{display:block;margin-top:2px}.kr-sum small{font-size:11px;color:#888;font-weight:700}.kr-sum b{display:block;font-size:24px}' +
+      '.kr-srch{display:flex;gap:10px;align-items:center;margin:0 0 12px}.kr-srch input{flex:1;max-width:520px;border:1px solid #dde2e8;border-radius:10px;padding:10px 14px;font-size:14.5px;background:#fff;outline:none}.kr-srch input:focus{border-color:#16202c;box-shadow:0 0 0 3px rgba(22,32,44,.08)}' +
       '.kr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}' +
       '.kr-p{border:1px solid #eceef2;border-radius:14px;padding:12px 10px;text-align:center;position:relative;cursor:pointer;transition:transform .15s,box-shadow .15s;background:#fff}.kr-p:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(0,0,0,.08)}' +
       '.kr-p .rk{position:absolute;left:10px;top:8px;color:#bbb;font-weight:800;font-size:12px}.kr-p b{display:block;font-size:13px;margin-top:6px}.kr-mut{color:#888;font-size:11.5px}' +
@@ -78,7 +79,7 @@
       '.kr-tg.late{background:#fff1d6;color:#8a4b00}.kr-chs{display:flex;flex-wrap:wrap;gap:2px;margin-top:4px}.kr-calc{font-size:11px;color:#5b6675;margin-top:4px;font-family:ui-monospace,Consolas,monospace}.kr-from{display:inline-block;font-size:11px;color:#1f4e9c;background:#eef3fb;border-radius:6px;padding:2px 7px;margin-top:7px}' +
       '.kr-ts{display:grid;grid-template-columns:1.5fr repeat(6,1fr);padding:0}.kr-ts>div{padding:12px 14px;border-right:1px solid #eef0f3}.kr-ts>div:last-child{border:0}.kr-ts small{font-size:10.5px;color:#7a8494;font-weight:800;display:block}.kr-ts b{display:block;font-size:22px}' +
       '.kr-cal div{height:auto!important;min-height:38px;flex-direction:column;padding:3px 0}' +
-      '.kr-2c{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}.kr-2c .kr-card{margin:0}.kr-wk{display:flex;gap:8px;align-items:flex-end;height:120px;margin:22px 0 26px;border-bottom:1px solid #e1e6ec}.kr-wb{flex:1;height:100%;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch}.kr-wbar{border-radius:5px 5px 0 0;min-height:2px}.kr-wv{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:11px;font-weight:800}.kr-wt{position:absolute;left:-3px;right:-3px;border-top:2px dashed #b3261e}.kr-wb small{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:10px;color:#7a8494}' +
+      '.kr-2c{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}.kr-2c .kr-card{margin:0}.kr-wk{display:flex;gap:8px;align-items:flex-end;height:120px;margin:22px 0 26px;border-bottom:1px solid #e1e6ec}.kr-wb{flex:1;height:100%;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch}.kr-wbar{border-radius:5px 5px 0 0;min-height:2px}.kr-wv{position:absolute;left:0;right:0;text-align:center;font-size:11px;font-weight:800}.kr-wt{position:absolute;left:-3px;right:-3px;border-top:2px dashed #b3261e}.kr-wb small{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:10px;color:#7a8494}' +
       '@media(max-width:900px){.kr-2c{grid-template-columns:1fr}}' +
       '@media(max-width:760px){.kr-ts{grid-template-columns:repeat(3,1fr)}.kr-ts>div:first-child{grid-column:1/-1}.kr-rsep{border:0;padding:0}}' +
       '.kr-at td{vertical-align:top}.kr-tm{display:block;font-size:8.5px;font-weight:600;opacity:.8;line-height:1}' +
@@ -120,12 +121,16 @@
     rows.forEach(function(r){ if(r.final != null) n[lvOf(r.final)]++; });
     if(K.lvl && !n.hasOwnProperty(K.lvl)) K.lvl = '';
     var inLv = function(r){ if(!K.lvl) return true; if(r.final == null) return false; return lvOf(r.final) === K.lvl; };
+    var qOf = function(r){ return (String(r.name || '') + ' ' + String(r.role || '') + ' ' + String(r.branch || '') + ' ' + String(r.empId || '')).toLowerCase(); };   /* v514: search by name */
+    var qWords = String(K.q || '').toLowerCase().split(/\s+/).filter(Boolean), inQ = function(r){ var t2 = qOf(r); return qWords.every(function(w){ return t2.indexOf(w) >= 0; }); };
     var shown = rows.filter(inLv), cur = LV.filter(function(l){ return l[0] === K.lvl; })[0];
     return '<div class="kr-sum">' + LV.map(function(l){ var on = K.lvl === l[0]; return '<div class="kr-lv' + (on ? ' on' : '') + '" data-lv="' + l[0] + '" role="button" tabindex="0" style="' + (on ? 'border-color:' + l[2] + ';background:' + l[2] + '10' : '') + '"><small style="' + (on ? 'color:' + l[2] : '') + '">' + l[1] + '</small><b style="color:' + l[2] + '">' + n[l[0]] + '</b><span class="kr-mut">' + (on ? '● showing — tap again for all' : 'tap to see who') + '</span></div>'; }).join('') + '</div>' +
       (cur ? '<div style="font-weight:800;font-size:13.5px;margin:-2px 0 10px">' + cur[3] + ' — ' + shown.length + ' ' + (shown.length === 1 ? 'person' : 'people') + ' <span class="kr-c" data-lv="' + cur[0] + '" style="padding:3px 9px;font-size:11px">✕ show everyone</span></div>' : '') +
+      '<div class="kr-srch"><input id="krQ" type="search" placeholder="🔍 Search a name, role or branch…" value="' + E(K.q || '') + '" autocomplete="off"><span class="kr-mut" id="krQn">' + (qWords.length ? shown.filter(inQ).length + ' of ' + shown.length : shown.length + ' people') + '</span></div>' +
       (shown.length ? '' : '<div class="kr-mut" style="padding:16px;text-align:center">Nobody here.</div>') +
+      '<div class="kr-mut" id="krQnone" style="padding:16px;text-align:center;' + (qWords.length && shown.length && !shown.filter(inQ).length ? '' : 'display:none') + '">Nobody called “' + E(K.q || '') + '”.</div>' +
       '<div class="kr-grid">' + shown.map(function(r){
-        return '<div class="kr-p" data-who="' + E(r.empId) + '"><span class="rk">#' + r.rank + '</span>' + av(r, 54) + '<b>' + E(r.name) + '</b><div class="kr-mut">' + E(r.role) + (r.branch ? ' · ' + E(r.branch) : '') + ((r.team || []).length ? ' · team of ' + r.team.length : '') + '</div>' +
+        return '<div class="kr-p" data-who="' + E(r.empId) + '" data-q="' + E(qOf(r)) + '"' + (inQ(r) ? '' : ' style="display:none"') + '><span class="rk">#' + r.rank + '</span>' + av(r, 54) + '<b>' + E(r.name) + '</b><div class="kr-mut">' + E(r.role) + (r.branch ? ' · ' + E(r.branch) : '') + ((r.team || []).length ? ' · team of ' + r.team.length : '') + '</div>' +
           '<div style="margin:6px 0 2px">' + ring(r.final, 62) + '</div><div class="kr-lb" style="color:' + col(r.final) + '">' + (lab(r.final) || '—') + '</div><div style="margin-top:5px">' + chips(r) + '</div></div>';
       }).join('') + '</div>';
   }
@@ -158,14 +163,21 @@
     else if(K.tab === 'branch') h += branchHtml((d.rows || []).filter(function(r){ return !isDoc(r); }));
     else if(K.tab === 'me'){ var me = d.mine; if(me){ K.who = me.empId; K.fromMe = 1; paint(); openPerson(me.empId); return; } h += '<div class="kr-mut">No score yet.</div>'; }
     else h += howHtml();
+    var fq = document.activeElement && document.activeElement.id === 'krQ', fs = fq ? document.activeElement.selectionStart : 0;   /* v514: a refresh never takes the search box away */
     p.innerHTML = h + '</div></div>';
     wire(p);
+    if(fq){ var q2 = document.getElementById('krQ'); if(q2){ q2.focus(); try{ q2.setSelectionRange(fs, fs); }catch(e){} } }
   }
   function wire(p){
     var each = function(s, f){ [].forEach.call(p.querySelectorAll(s), f); };
     each('[data-per]', function(e){ e.onclick = function(){ K.per = e.getAttribute('data-per'); load(); paint(); }; });
     each('[data-tab]', function(e){ e.onclick = function(){ K.tab = e.getAttribute('data-tab'); K.fromMe = 0; paint(); }; });
     each('[data-who]', function(e){ e.onclick = function(){ openPerson(e.getAttribute('data-who')); }; });
+    var qi = document.getElementById('krQ');                                   /* v514: filter as you type — no repaint, the box keeps focus */
+    if(qi) qi.oninput = function(){ K.q = qi.value; var ws = K.q.toLowerCase().split(/\s+/).filter(Boolean), all = 0, hit = 0;
+      each('.kr-grid .kr-p', function(c){ all++; var ok = ws.every(function(w){ return (c.getAttribute('data-q') || '').indexOf(w) >= 0; }); c.style.display = ok ? '' : 'none'; if(ok) hit++; });
+      var qn = document.getElementById('krQn'); if(qn) qn.textContent = ws.length ? hit + ' of ' + all : all + ' people';
+      var nn = document.getElementById('krQnone'); if(nn){ nn.style.display = ws.length && all && !hit ? '' : 'none'; nn.textContent = 'Nobody called “' + K.q + '”.'; } };
     each('[data-lv]', function(e){ e.onclick = function(){ var v = e.getAttribute('data-lv'); K.lvl = K.lvl === v ? '' : v; paint(); }; });
     var b = $('krBr'); if(b) b.onchange = function(){ K.branch = this.value; load(); };
     var r = $('krRole'); if(r) r.onchange = function(){ K.role = this.value; load(); };
@@ -268,6 +280,7 @@
         calc = '(' + W2.o + (W2.late ? ' + ' + W2.late + '×' + half(W2.L) : '') + ') ÷ ' + W2.g + ' = ' + Math.round(x.pct) + '%'; }
       else if(W2){ big = '—'; sub = 'nothing was due'; }
       else if(isAtt(x) && R2.attDays){ var hd = (R2.attLate || 0) + (R2.attHalf || 0), full = Math.max(0, Math.round((R2.attDays[0] - hd * (AR.half == null ? 0.5 : AR.half)) * 10) / 10), ab = Math.max(0, Math.round((R2.attDays[1] - R2.attDays[0] - hd * (1 - (AR.half == null ? 0.5 : AR.half))) * 10) / 10);
+        if(kp && kp.ok && kp.attendance){ var cf = 0, ch = 0, ca = 0; Object.keys(kp.attendance).forEach(function(d4){ if(d4 > t) return; var s4 = kp.attendance[d4]; if(s4 === 'present') cf++; else if(s4 === 'half' || s4 === 'halfLate') ch++; else if(s4 === 'absent') ca++; }); full = cf; hd = ch; ab = ca; }   /* v514: real days from the calendar (full + half + absent add up) */
         big = String(R2.attDays[0]).replace('.5', '½') + ' <span class="kr-of">of ' + R2.attDays[1] + ' days</span>'; ch = '<span class="kr-tg ok">' + full + ' full</span><span class="kr-tg late">' + hd + ' half day</span><span class="kr-tg bad">' + ab + ' absent</span>';
         if(R2.attDays[1]) calc = '(' + full + (hd ? ' + ' + hd + '×' + half(AR.half == null ? 0.5 : AR.half) : '') + ') ÷ ' + R2.attDays[1] + ' = ' + (x.pct == null ? '—' : Math.round(x.pct)) + '%'; }
       else if(x.team){ big = x.pct == null ? '—' : Math.round(x.pct) + ' <span class="kr-of">team average</span>'; sub = (x.teamN || 0) + ' people scored · not-scored people left out'; }
@@ -286,7 +299,8 @@
     if(PX2 && (PX2.weeks || []).length){
       var mx = 1; PX2.weeks.forEach(function(w3){ mx = Math.max(mx, w3.amt, w3.target || 0); });
       var bars = PX2.weeks.map(function(w3){ var hit = w3.target && w3.amt >= w3.target, fut = w3.from > t;
-        return '<div class="kr-wb"><span class="kr-wv">' + (fut ? '' : (w3.amt >= 1000 ? Math.round(w3.amt / 1000) + 'k' : w3.amt)) + '</span><div class="kr-wbar" style="height:' + Math.max(2, Math.round(w3.amt * 100 / mx)) + '%;background:' + (fut ? '#eef0f3' : hit ? '#1a7f37' : '#2f6fdb') + '"></div>' + (w3.target ? '<div class="kr-wt" style="bottom:' + Math.round(w3.target * 100 / mx) + '%"></div>' : '') + '<small>' + E(dmon(w3.from)) + '</small></div>'; }).join('');
+        var hp = Math.round(w3.amt * 100 / mx);
+        return '<div class="kr-wb"><span class="kr-wv" style="bottom:calc(' + hp + '% + 4px)">' + (fut ? '' : '₹' + (w3.amt >= 1000 ? Math.round(w3.amt / 1000) + 'k' : w3.amt)) + '</span><div class="kr-wbar" style="height:' + (w3.amt > 0 ? Math.max(3, hp) : 0) + '%;background:' + (fut ? '#eef0f3' : hit ? '#1a7f37' : '#2f6fdb') + '"></div>' + (w3.target ? '<div class="kr-wt" style="bottom:' + Math.round(w3.target * 100 / mx) + '%"></div>' : '') + '<small>' + E(dmon(w3.from)) + '</small></div>'; }).join('');
       var pays = ((kp.activity || []).filter(function(a){ return a.app === 'pc' && /^Payment approved/.test(a.title || ''); }));
       h += '<div class="kr-2c"><div class="kr-card"><div class="kr-h"><b>Target week by week · PathConnect</b><span class="kr-mut">' + (PX2.target ? 'target ' + fmn(PX2.target, true) + ' / week' : '<span style="color:#b3261e">no weekly target set in PathConnect</span>') + '</span></div><div class="kr-wk">' + bars + '</div><div class="kr-mut" style="margin-top:6px">dashed line = weekly target · green = target met · approved payments only</div></div>' +
         '<div class="kr-card"><div class="kr-h"><b>Approved payments · ' + MN[Number(ymSel.slice(5, 7)) - 1] + '</b><span class="kr-mut">' + pays.length + '</span></div>' + (pays.length ? '<table class="kr-t"><tr><th>Date</th><th>Client</th><th style="text-align:right">₹</th></tr>' + pays.slice(0, K.showPays ? 200 : 8).map(function(a){ var am = /₹([\d,]+)/.exec(a.sub || ''); return '<tr><td style="white-space:nowrap">' + E(dmon(String(a.at).slice(0, 10))) + '</td><td>' + E(String(a.title).replace(/^Payment approved — /, '')) + '</td><td style="text-align:right;font-weight:800">' + E(am ? am[1] : '') + '</td></tr>'; }).join('') + '</table>' + (pays.length > 8 && !K.showPays ? '<div style="text-align:center;margin-top:6px"><span class="kr-c" onclick="__kraPays()">Show all ' + pays.length + '</span></div>' : '') : '<div class="kr-mut">No approved payment this month yet.</div>') +
