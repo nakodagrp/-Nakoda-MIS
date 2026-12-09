@@ -78,6 +78,8 @@
       '.kr-tg.late{background:#fff1d6;color:#8a4b00}.kr-chs{display:flex;flex-wrap:wrap;gap:2px;margin-top:4px}.kr-calc{font-size:11px;color:#5b6675;margin-top:4px;font-family:ui-monospace,Consolas,monospace}.kr-from{display:inline-block;font-size:11px;color:#1f4e9c;background:#eef3fb;border-radius:6px;padding:2px 7px;margin-top:7px}' +
       '.kr-ts{display:grid;grid-template-columns:1.5fr repeat(6,1fr);padding:0}.kr-ts>div{padding:12px 14px;border-right:1px solid #eef0f3}.kr-ts>div:last-child{border:0}.kr-ts small{font-size:10.5px;color:#7a8494;font-weight:800;display:block}.kr-ts b{display:block;font-size:22px}' +
       '.kr-cal div{height:auto!important;min-height:38px;flex-direction:column;padding:3px 0}' +
+      '.kr-2c{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}.kr-2c .kr-card{margin:0}.kr-wk{display:flex;gap:8px;align-items:flex-end;height:120px;margin:22px 0 26px;border-bottom:1px solid #e1e6ec}.kr-wb{flex:1;height:100%;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch}.kr-wbar{border-radius:5px 5px 0 0;min-height:2px}.kr-wv{position:absolute;top:-18px;left:0;right:0;text-align:center;font-size:11px;font-weight:800}.kr-wt{position:absolute;left:-3px;right:-3px;border-top:2px dashed #b3261e}.kr-wb small{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:10px;color:#7a8494}' +
+      '@media(max-width:900px){.kr-2c{grid-template-columns:1fr}}' +
       '@media(max-width:760px){.kr-ts{grid-template-columns:repeat(3,1fr)}.kr-ts>div:first-child{grid-column:1/-1}.kr-rsep{border:0;padding:0}}' +
       '.kr-at td{vertical-align:top}.kr-tm{display:block;font-size:8.5px;font-weight:600;opacity:.8;line-height:1}' +
       '.kr-tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-bottom:14px}.kr-tiles div{background:#fff;border:1px solid #ecedf0;border-radius:12px;padding:10px 12px}.kr-tiles small{font-size:10.5px;color:#888;font-weight:700}.kr-tiles b{display:block;font-size:22px}' +
@@ -198,7 +200,8 @@
   function curYm(){ return K.pm || ((K.pc && K.pc.today) || new Date().toISOString()).slice(0, 7); }
   function loadKp(id, ym, fresh){
     var key = id + '|' + ym; if(K.kpBusy === key) return; K.kpBusy = key;
-    post({op:'kraPerson', empId:id, month:ym, fresh:!!fresh}).then(function(r){ if(K.kpBusy === key) K.kpBusy = ''; K.kp[key] = r && r.ok ? r : {ok:false, error:(r && r.error) || 'No answer'}; if(K.who === id && curYm() === ym) paint(); },
+    clearTimeout(K.kpTo); K.kpTo = setTimeout(function(){ if(K.kpBusy === key && !K.kp[key]){ K.kp[key] = {ok:false, slow:1, error:'The server is taking long to send the activity.'}; if(K.who === id) paint(); } }, 45000);   /* v512 */
+    post({op:'kraPerson', empId:id, month:ym, fresh:!!fresh}).then(function(r){ if(K.kpBusy === key) K.kpBusy = ''; if(K.kp[key] && K.kp[key].slow) delete K.kp[key]; K.kp[key] = r && r.ok ? r : {ok:false, error:(r && r.error) || 'No answer'}; if(K.who === id && curYm() === ym) paint(); },
       function(e){ if(K.kpBusy === key) K.kpBusy = ''; K.kp[key] = {ok:false, error:'Network: ' + (e && e.message || e)}; if(K.who === id) paint(); });
   }
   window.__kraPickMonth = function(ym){ K.pm = ym; K.af = 'all'; K.showAll = 0; paint(); if(K.who && !K.kp[K.who + '|' + ym]) loadKp(K.who, ym); };
@@ -268,7 +271,9 @@
         big = String(R2.attDays[0]).replace('.5', '½') + ' <span class="kr-of">of ' + R2.attDays[1] + ' days</span>'; ch = '<span class="kr-tg ok">' + full + ' full</span><span class="kr-tg late">' + hd + ' half day</span><span class="kr-tg bad">' + ab + ' absent</span>';
         if(R2.attDays[1]) calc = '(' + full + (hd ? ' + ' + hd + '×' + half(AR.half == null ? 0.5 : AR.half) : '') + ') ÷ ' + R2.attDays[1] + ' = ' + (x.pct == null ? '—' : Math.round(x.pct)) + '%'; }
       else if(x.team){ big = x.pct == null ? '—' : Math.round(x.pct) + ' <span class="kr-of">team average</span>'; sub = (x.teamN || 0) + ' people scored · not-scored people left out'; }
-      else if(m){ big = fmn(typeof x.val === 'number' ? x.val : 0, true) + (x.tgt ? ' <span class="kr-of">of ' + fmn(x.tgt, true) + '</span>' : ''); sub = grey ? E(x.why || '') : Math.round(x.pct) + '% of target'; }
+      else if(m){ big = fmn(typeof x.val === 'number' ? x.val : 0, true) + (x.tgt ? ' <span class="kr-of">of ' + fmn(x.tgt, true) + '</span>' : ''); sub = grey ? E(x.why || '') : Math.round(x.pct) + '% of target';
+        var PX = kp && kp.ok && kp.appExtra && kp.appExtra.pc, isPc = (x.srcs && x.srcs.length ? x.srcs : [x.src]).some(function(s3){ return /^pc\./.test(String(s3 || '')); });
+        if(PX && isPc){ var cw = (PX.weeks || []).filter(function(w3){ return t >= w3.from && t <= w3.to; })[0]; if(cw) sub += '<br>this week ' + fmn(cw.amt, true) + (cw.target ? ' of ' + fmn(cw.target, true) : ''); } }
       else { big = typeof x.val === 'number' && x.tgt ? fmn(x.val) + ' <span class="kr-of">of ' + fmn(x.tgt) + '</span>' : fmn(x.val); sub = grey ? E(x.why || '') : (x.tgt ? Math.round(x.pct) + '% of target' : ''); }
       var from = (x.srcs && x.srcs.length ? x.srcs : [x.src]).map(function(s){ var a = String(s || '').split('.'); return a[0] === 'mis' ? (a[1] === 'w' ? ({sales:'Nakoda Sales', crm:'Nakoda CRM', pc:'PathConnect', mkt:'Marketing', acc:'Accounts', phlebo:'Phlebo app', cnt:'Content'}[a[2]] || 'MIS') : 'MIS') : (APPC[a[0]] ? APPC[a[0]][0] : a[0]); }).filter(function(v, i, z){ return z.indexOf(v) === i; }).join(' + ');
       return '<div class="kr-kb' + (grey && !x.team ? ' grey' : '') + '"><span class="kr-w">' + x.w + '%</span><small>' + E(short.toUpperCase()) + (m ? ' · ' + MN[Number(ymSel.slice(5, 7)) - 1].toUpperCase() : '') + '</small><b>' + big + '</b>' +
@@ -276,9 +281,21 @@
         '<div class="kr-bar" style="margin:8px 0 6px"><i style="width:' + (grey ? 0 : x.pct) + '%;background:' + (isAtt(x) ? '#1a7f37' : '#2f6fdb') + '"></i></div><div class="kr-pt"><span>Points</span><span style="color:' + (x.pts ? '#1e7a45' : '#b3261e') + ';font-size:16px">' + (x.pts == null ? '0' : x.pts) + ' <span class="kr-of">/ ' + Math.round(x.w / tw * 1000) / 10 + '</span></span></div>' +
         '<span class="kr-from">from ' + E(from || 'MIS') + '</span></div>';
     }).join('') + '</div>';
+    /* v512: PathConnect target week by week + approved payments (approved image 3) */
+    var PX2 = kp && kp.ok && kp.appExtra && kp.appExtra.pc;
+    if(PX2 && (PX2.weeks || []).length){
+      var mx = 1; PX2.weeks.forEach(function(w3){ mx = Math.max(mx, w3.amt, w3.target || 0); });
+      var bars = PX2.weeks.map(function(w3){ var hit = w3.target && w3.amt >= w3.target, fut = w3.from > t;
+        return '<div class="kr-wb"><span class="kr-wv">' + (fut ? '' : (w3.amt >= 1000 ? Math.round(w3.amt / 1000) + 'k' : w3.amt)) + '</span><div class="kr-wbar" style="height:' + Math.max(2, Math.round(w3.amt * 100 / mx)) + '%;background:' + (fut ? '#eef0f3' : hit ? '#1a7f37' : '#2f6fdb') + '"></div>' + (w3.target ? '<div class="kr-wt" style="bottom:' + Math.round(w3.target * 100 / mx) + '%"></div>' : '') + '<small>' + E(dmon(w3.from)) + '</small></div>'; }).join('');
+      var pays = ((kp.activity || []).filter(function(a){ return a.app === 'pc' && /^Payment approved/.test(a.title || ''); }));
+      h += '<div class="kr-2c"><div class="kr-card"><div class="kr-h"><b>Target week by week · PathConnect</b><span class="kr-mut">' + (PX2.target ? 'target ' + fmn(PX2.target, true) + ' / week' : '<span style="color:#b3261e">no weekly target set in PathConnect</span>') + '</span></div><div class="kr-wk">' + bars + '</div><div class="kr-mut" style="margin-top:6px">dashed line = weekly target · green = target met · approved payments only</div></div>' +
+        '<div class="kr-card"><div class="kr-h"><b>Approved payments · ' + MN[Number(ymSel.slice(5, 7)) - 1] + '</b><span class="kr-mut">' + pays.length + '</span></div>' + (pays.length ? '<table class="kr-t"><tr><th>Date</th><th>Client</th><th style="text-align:right">₹</th></tr>' + pays.slice(0, K.showPays ? 200 : 8).map(function(a){ var am = /₹([\d,]+)/.exec(a.sub || ''); return '<tr><td style="white-space:nowrap">' + E(dmon(String(a.at).slice(0, 10))) + '</td><td>' + E(String(a.title).replace(/^Payment approved — /, '')) + '</td><td style="text-align:right;font-weight:800">' + E(am ? am[1] : '') + '</td></tr>'; }).join('') + '</table>' + (pays.length > 8 && !K.showPays ? '<div style="text-align:center;margin-top:6px"><span class="kr-c" onclick="__kraPays()">Show all ' + pays.length + '</span></div>' : '') : '<div class="kr-mut">No approved payment this month yet.</div>') +
+        (PX2.waitingN ? '<div class="kr-mut" style="margin-top:6px">+ ' + PX2.waitingN + ' waiting approval (' + fmn(PX2.waiting, true) + ') — not counted yet</div>' : '') + '</div></div>';
+    }
     /* v506: every job of the month (MIS tasks, checklists, visits, calls, follow-ups, approvals …) — given · done · on time · late · % not done · % not on time */
     var bt = (kp && kp.ok && kp.byType) || [], T0 = {g:0, d:0, o:0, late:0, nd:0, nyd:0}; bt.forEach(function(b){ ['g', 'd', 'o', 'late', 'nd', 'nyd'].forEach(function(k4){ T0[k4] += b[k4] || 0; }); });
     var pp = function(a, b){ return b ? Math.round(a * 100 / b) + '%' : '—'; };
+    if(!(kp && kp.ok)){ T0 = {g:'…', d:'…', o:'…', late:'…', nd:0, nyd:0}; pp = function(){ return '…'; }; }   /* v512: still loading — not 0 */
     h += '<div class="kr-card kr-ts"><div><small>ALL WORK · ' + MN[Number(ymSel.slice(5, 7)) - 1].toUpperCase() + '</small><span class="kr-mut">tasks, visits, calls, follow-ups, approvals — every app</span></div><div><small>DUE</small><b>' + T0.g + '</b></div><div><small>DONE</small><b>' + T0.d + '</b></div><div><small>ON TIME</small><b style="color:#1e6b3f">' + T0.o + '</b></div><div><small>LATE</small><b style="color:#8a4b00">' + T0.late + '</b></div><div><small>% NOT DONE</small><b style="color:' + (T0.nd ? '#b3261e' : '#1e6b3f') + '">' + pp(T0.nd, T0.g) + '</b></div><div><small>% NOT ON TIME</small><b style="color:' + (T0.nd + T0.late ? '#b3261e' : '#1e6b3f') + '">' + pp(T0.nd + T0.late, T0.g) + '</b></div></div>';
     if(bt.length) h += '<div class="kr-card"><table class="kr-t"><tr><th>Work type</th><th>Counts in</th><th>Due</th><th>Done</th><th>On time</th><th>Late</th><th>Not done</th><th>% not done</th><th>% not on time</th><th>Not due yet</th></tr>' + bt.map(function(b){
       return '<tr style="cursor:pointer" onclick="__kraAf(\'t:' + E(b.type) + '\')"><td><b>' + E(b.name) + '</b></td><td>' + (b.part ? '<span class="kr-tg ok">' + E(b.part) + '</span>' : '<span class="kr-tg no">info only</span>') + '</td><td>' + b.g + '</td><td>' + b.d + '</td><td>' + b.o + '</td><td>' + b.late + '</td><td>' + b.nd + '</td><td style="color:' + (b.nd ? '#b3261e' : '#1e6b3f') + ';font-weight:800">' + pp(b.nd, b.g) + '</td><td style="color:' + (b.nd + b.late ? '#b3261e' : '#1e6b3f') + ';font-weight:800">' + pp(b.nd + b.late, b.g) + '</td><td class="kr-mut">' + b.nyd + '</td></tr>'; }).join('') +
@@ -303,7 +320,7 @@
           return '<tr><td style="white-space:nowrap;color:#777">' + E(dmon(String(a.at).slice(0, 10)) + ' ' + String(a.at).slice(11, 16)) + '</td><td><b>' + E(a.title) + '</b>' + (a.sub ? '<div class="kr-mut">' + E(a.sub) + '</div>' : '') + '</td><td>' + stTag(a) + '</td><td>' + (a.tags || []).map(function(t2){ return '<span class="' + (TC[t2.k] || TC.no) + '">' + E(t2.t) + '</span>'; }).join('') + '</td><td style="text-align:right;font-weight:800">' + crd(a.credit) + '</td></tr>'; }).join('') + '</table></div>' +
           (shown.length > 40 && !K.showAll ? '<div style="text-align:center;margin-top:8px"><span class="kr-c" onclick="__kraAll()">Show all ' + shown.length + '</span></div>' : '') : '<div class="kr-mut" style="margin-top:6px">Nothing in ' + mLab(ymSel) + '.</div>') +
         (kp.appMsg && Object.keys(kp.appMsg).length ? '<div class="kr-mut" style="margin-top:8px">ⓘ ' + Object.keys(kp.appMsg).map(function(k2){ return E(kp.appMsg[k2]); }).join(' · ') + '</div>' : '')
-      : (kp && !kp.ok ? '<div class="kr-mut" style="color:#DA1017">' + E(kp.error) + '</div>' : '<div class="kr-mut" style="margin-top:6px">Loading the activity of ' + mLab(ymSel) + '…</div>')) + '</div>';
+      : (kp && !kp.ok ? '<div class="kr-mut" style="color:#DA1017">' + E(kp.error) + ' <span class="kr-c" onclick="__kraRetry()" style="color:#16202c">↻ Try again</span></div>' : '<div class="kr-mut" style="margin-top:6px">Loading the activity of ' + mLab(ymSel) + '…</div>')) + '</div>';
     /* every job of the month with the part it counts in */
     var tl = (kp && kp.ok && kp.tasks) || [], TS = {'on time':'ok', 'late':'late', 'not done':'bad', 'not due yet':'no'};
     var tc = {}; tl.forEach(function(q){ tc[q.st] = (tc[q.st] || 0) + 1; });
@@ -350,6 +367,8 @@
   window.__kraTf = function(f){ K.tf = f; paint(); };
   window.__kraAll = function(){ K.showAll = 1; paint(); };
   window.__kraAllT = function(){ K.showAllT = 1; paint(); };
+  window.__kraPays = function(){ K.showPays = 1; paint(); };
+  window.__kraRetry = function(){ if(K.who){ delete K.kp[K.who + '|' + curYm()]; K.kpBusy = ''; loadKp(K.who, curYm(), true); paint(); } };
   window.__kraReset = function(){ K.kp = {}; K.data = null; K.at = 0; K.pc = null; K.pcAt = 0; K.person = null; try{ localStorage.removeItem(LS); }catch(e){} };   /* v498: after KRA weights are saved */
   window.renderKra = function(){ css(); if(!K.data || Date.now() - K.at > 300000) load(); paint(); };
   window.openKraPerson = function(id){ if(typeof window.go === 'function') window.go('kra'); openPerson(id); };
