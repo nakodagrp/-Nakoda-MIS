@@ -86,7 +86,11 @@
       if(!hit && !p.person && (p.roles || []).some(function(z){ return String(z).trim().toLowerCase() === r; })) hit = p; }); return own || named || hit || def; }
   function peopleOf(pr){ var L = ((W.data && W.data.people) || []).filter(function(x){ return profileFor(x) === pr; });
     if(pr.person && !L.length){ var st = staffOf(pr.person.empId); if(st) L = [{empId:st.empId, name:st.name, role:st.role, raw:null}]; } return L; }
-  function staffOf(id){ return ((W.data && W.data.staff) || []).filter(function(z){ return String(z.empId) === String(id); })[0] || null; }
+  /* v509: staff = Employees sheet (kwGet) + everyone scored this month (kwPeople) — so the search works even before the new server code or from the saved copy */
+  function staffAll(){ var m = {}, L = [];
+    ((W.data && W.data.staff) || []).concat(((W.data && W.data.people) || []).map(function(x){ return {empId:x.empId, name:x.name, role:x.role, branch:x.branch}; })).forEach(function(z){ if(z && z.empId && !m[z.empId]){ m[z.empId] = 1; L.push(z); } });
+    return L; }
+  function staffOf(id){ return staffAll().filter(function(z){ return String(z.empId) === String(id); })[0] || null; }
   function initials(n){ return String(n || '?').split(/\s+/).filter(Boolean).slice(0, 2).map(function(w){ return w.charAt(0).toUpperCase(); }).join(''); }
   function fromOf(pr){ if(!pr || !pr.person) return null; return W.draft.profiles.filter(function(q){ return q.id === pr.person.from; })[0] || null; }
   function rolesKraOf(st){ return st ? profileFor({role:st.role}) : null; }
@@ -279,7 +283,9 @@
   /* v508: person search (people chips + Add person popup) */
   function pqHtml(q, mode){
     q = String(q || '').trim().toLowerCase(); if(!q) return '';
-    var L = ((W.data && W.data.staff) || []).filter(function(z){ return String(z.name).toLowerCase().indexOf(q) >= 0 || String(z.empId).toLowerCase() === q; }).slice(0, 8);
+    var words = q.split(/\s+/).filter(Boolean), all = staffAll();
+    var L = all.filter(function(z){ var n = String(z.name || '').toLowerCase().replace(/\s+/g, ' '); return String(z.empId).toLowerCase() === q || words.every(function(w){ return n.indexOf(w) >= 0; }); }).slice(0, 8);
+    if(!all.length) return '<div class="kw-dd"><div class="kw-mini" style="padding:8px 12px">Loading the staff list… (if this stays, paste the new 56_KraWeights.gs and deploy a New version)</div></div>';
     if(!L.length) return '<div class="kw-dd"><div class="kw-mini" style="padding:8px 12px">Nobody called “' + E(q) + '”.</div></div>';
     return '<div class="kw-dd">' + L.map(function(z){ var now = profileFor(z), own = now && now.person;
       return '<div data-' + (mode === 'add' ? 'addp' : 'popp') + '="' + E(z.empId) + '"' + (mode === 'pop' && W.pop && W.pop.empId === z.empId ? ' class="hl"' : '') + '><span class="kw-av" style="width:24px;height:24px;font-size:10px">' + E(initials(z.name)) + '</span><b>' + E(z.name) + '</b> · ' + E(z.role) + (z.branch ? ' · ' + E(z.branch) : '') + '<small>now: ' + E(own ? 'own KRA' : (now ? now.name : '—')) + '</small></div>'; }).join('') + '</div>';

@@ -147,6 +147,7 @@ REQUIRED_FIXES = [
     ("function applyNew()",            "v506 KRA new structure button + late value + attendance rule — kraw.js"),
     ("window.__kraAllT",               "v506 KRA person page: all work with counts-in + credit — kra.js"),
     ("window.__pushTurnOn",            "v507 phone notifications — push.js"),
+    ("function staffAll()",             "v509 KRA person search from the Employees list — kraw.js"),
     ("function createOwn()",           "v508 KRA by person name (own KRA + people in a KRA) — kraw.js"),
     ("window.__kraPickMonth",          "v499 KRA person page (month, activity, tasks) — kra.js"),
     ("window.__kraReset",               "v498 KRA & KPI grades + role KRA parts — kra.js"),
