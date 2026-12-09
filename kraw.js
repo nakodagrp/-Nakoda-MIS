@@ -35,7 +35,8 @@
     var src = String((e && e.src) || ''); if(!src) return null; U = U || units();
     if(/^mis\./.test(src) || U[src]) return src;
     var app = src.split('.')[0], want = [norm(e.label), norm(src.split('.').slice(1).join('.'))].filter(function(x){ return x && x.length >= 3; }), hit = null;
-    (labIdx()[app] || []).some(function(m){ return want.some(function(w){ if(m.n === w || m.i === w || (w.length >= 5 && (m.n.indexOf(w) >= 0 || w.indexOf(m.n) >= 0) && m.n.length >= 5)){ hit = m.key; return true; } return false; }); });
+    want = want.concat(want.map(function(w){ return w.replace(/pathconnect|digipath|pathoflex|nakoda|phlebo|sales|crm|marketing|app/g, ''); }).filter(function(w){ return w.length >= 3; }));
+    (labIdx()[app] || []).some(function(m){ return want.some(function(w){ if(m.n === w || m.i === w || (m.i.length >= 5 && w.indexOf(m.i) === 0) || (w.length >= 5 && (m.n.indexOf(w) >= 0 || w.indexOf(m.n) >= 0) && m.n.length >= 5)){ hit = m.key; return true; } return false; }); });
     return hit;
   }
   function partOf(part, raw, U){
@@ -413,7 +414,7 @@
     var st = W.data.appState;
     if(st && Object.keys(st).length){
       var need = {}; (pr.parts || []).forEach(function(x){ var a = String(x.src || '').split('.')[0]; if(a && a !== 'mis') need[a] = 1; });
-      h += '<div class="kw-apps"><span class="kw-mini" style="font-weight:800;align-self:center">Numbers from the apps:</span>' + Object.keys(st).map(function(a){ var x = st[a]; if(typeof x === 'string') x = {name:a, ok:x === 'ok', error:x === 'ok' ? '' : x, metrics:[]};
+      h += '<div class="kw-apps"><span class="kw-mini" style="font-weight:800;align-self:center">Numbers from the apps:</span><button class="kw-b" data-act="askApps" style="padding:5px 10px;font-size:12px;align-self:center">' + (W.pBusy ? '⏳ asking the apps…' : '↻ Ask the apps again') + '</button>' + Object.keys(st).map(function(a){ var x = st[a]; if(typeof x === 'string') x = {name:a, ok:x === 'ok', error:x === 'ok' ? '' : x, metrics:[]};
         return '<div class="kw-ap' + (need[a] ? ' need' : '') + '"><b style="color:' + (x.ok ? '#1e6b3f' : '#b3261e') + '">' + (x.ok ? '✓ ' : '✕ ') + E(x.name || a) + '</b><span class="kw-mini">' + (x.ok ? (x.metrics.length ? E(x.metrics.join(' · ')) : 'answers, but sends no numbers') : 'not answering — ' + E(x.error || '')) + '</span></div>'; }).join('') + '</div>';
     }
     return h;
@@ -592,6 +593,7 @@
       else if(a === 'undo'){ W.ed = null; W.ren = 0; W.draft = clone(W.data.draft); if(!W.draft.profiles.some(function(x){ return x.id === W.sel; })) W.sel = W.draft.profiles[0].id; paint(); }
       else if(a === 'save'){ save(); }
       else if(a === 'apply506'){ applyNew(); }
+      else if(a === 'askApps'){ if(!W.pBusy){ loadPeople(true); paint(); say('Asking every app for fresh numbers…'); } }
       else if(a === 'addPerson'){ W.pop = {q:'', empId:'', start:'role', other:(W.draft.profiles.filter(function(q){ return !q.person; })[0] || {}).id, focus:1}; paint(); }
       else if(a === 'popClose'){ if(ev.target.closest('.kw-pop') && t.classList.contains('kw-ovl')) return; W.pop = null; paint(); }
       else if(a === 'popCreate'){ createOwn(); }
