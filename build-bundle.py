@@ -85,6 +85,7 @@ MODULES = [
     'crmlink.js', 'mktlink.js', 'pclink.js', 'saleslink.js', 'fuhub.js', 'dashhub.js', 'navtrim.js', 'leave2.js', 'payslip.js', 'kra.js', 'kraw.js', 'homebar.js', 'tasks2.js', 'accappr.js', 'acclink.js',   # v484: Task system — Checklist + Delegation, new My Tasks (tasks2.js; backend 53_Tasks.gs)
              # v481: KRA & KPI tab + home app bar   # v449 PathConnect CRM button · v458/v460 Dashboard (dashhub.js)
            # v435 Open CRM button (Nakoda CRM app in /crm/) - must be LAST
+    'push.js',           # v507: phone notifications — must be LAST
 ]
 
 OUT = 'nakoda.bundle.js'
@@ -145,6 +146,8 @@ REQUIRED_FIXES = [
     ("rita(ben)?",                     "v505 Ritaben Gandhi views attendance — attendance.js"),
     ("function applyNew()",            "v506 KRA new structure button + late value + attendance rule — kraw.js"),
     ("window.__kraAllT",               "v506 KRA person page: all work with counts-in + credit — kra.js"),
+    ("window.__pushTurnOn",            "v507 phone notifications — push.js"),
+    ("function createOwn()",           "v508 KRA by person name (own KRA + people in a KRA) — kraw.js"),
     ("window.__kraPickMonth",          "v499 KRA person page (month, activity, tasks) — kra.js"),
     ("window.__kraReset",               "v498 KRA & KPI grades + role KRA parts — kra.js"),
 ]
