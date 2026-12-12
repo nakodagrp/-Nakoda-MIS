@@ -79,6 +79,14 @@
       '.kr-tg.late{background:#fff1d6;color:#8a4b00}.kr-chs{display:flex;flex-wrap:wrap;gap:2px;margin-top:4px}.kr-calc{font-size:11px;color:#5b6675;margin-top:4px;font-family:ui-monospace,Consolas,monospace}.kr-from{display:inline-block;font-size:11px;color:#1f4e9c;background:#eef3fb;border-radius:6px;padding:2px 7px;margin-top:7px}' +
       '.kr-ts{display:grid;grid-template-columns:1.5fr repeat(6,1fr);padding:0}.kr-ts>div{padding:12px 14px;border-right:1px solid #eef0f3}.kr-ts>div:last-child{border:0}.kr-ts small{font-size:10.5px;color:#7a8494;font-weight:800;display:block}.kr-ts b{display:block;font-size:22px}' +
       '.kr-cal div{height:auto!important;min-height:38px;flex-direction:column;padding:3px 0}' +
+      '.kr-date{display:flex;align-items:center;gap:8px;flex-wrap:wrap;border:2px solid #16202c;padding:12px 14px}.kr-date input[type=date]{border:1px solid #dde2e8;border-radius:9px;padding:7px 9px;font-weight:800;font-size:14px;font-family:inherit}.kr-dsc{margin-left:auto;font-size:14px;font-weight:700}' +
+      '.kr-tap{display:block;text-align:center;margin-top:8px;font-size:11.5px;font-weight:800;color:#1f4e9c;background:#eef3fb;border-radius:7px;padding:5px;cursor:pointer}.kr-kb.kr-sel{border:2px solid #2f6fdb;box-shadow:0 6px 18px rgba(47,111,219,.15)}.kr-kb.kr-sel .kr-tap{background:#2f6fdb;color:#fff}' +
+      '.kr-det{border:2px solid #2f6fdb}.kr-k4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-bottom:10px}.kr-k4>div{border:1px solid #e1e6ec;border-radius:11px;padding:8px 11px}.kr-k4 small{display:block;font-size:10.5px;font-weight:800;color:#7a8494}.kr-k4 b{font-size:19px}' +
+      '.kr-2d{display:grid;grid-template-columns:1fr 1.3fr;gap:16px}.kr-h5{font-size:13px;font-weight:800;margin:4px 0 6px}' +
+      '.kr-wr{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;align-items:start}.kr-wr>div,.kr-2d>div,.kr-det{min-width:0}.kr-det table,.kr-2d table{display:block;overflow-x:auto}.kr-wcal{display:grid;grid-template-columns:92px repeat(7,minmax(38px,1fr)) 132px;gap:5px;font-size:12px;text-align:center;min-width:560px}.kr-wh{font-size:10px;font-weight:800;color:#7a8494}' +
+      '.kr-wl{text-align:left;font-weight:800;font-size:12px;padding:7px 6px;border-radius:9px;background:#f7f9fb;cursor:pointer}.kr-wl span{display:block;font-weight:600;color:#7a8494;font-size:11px}.kr-wd{border-radius:9px;padding:5px 0;font-weight:800;min-height:44px;cursor:pointer}.kr-wd small{display:block;font-size:10px;font-weight:700;margin-top:2px}.kr-win{box-shadow:inset 0 0 0 2px #16202c}' +
+      '.kr-ws{border-radius:9px;padding:5px 8px;text-align:left;font-size:11.5px;border:1px solid #e1e6ec;line-height:1.4;cursor:pointer}.kr-wsel{outline:2px solid #16202c;outline-offset:1px}.kr-verd{border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.5;margin-bottom:10px}' +
+      '@media(max-width:1100px){.kr-wr,.kr-2d{grid-template-columns:1fr}}@media(max-width:760px){#page-kra .kr-t{display:block;overflow-x:auto;max-width:100%}#page-kra .kr-2>div,#page-kra .kr-card{min-width:0;max-width:100%}.kr-date input[type=date]{font-size:13px;padding:6px}.kr-dsc{margin-left:0;width:100%}}' +
       '.kr-2c{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}.kr-2c .kr-card{margin:0}.kr-wk{display:flex;gap:8px;align-items:flex-end;height:120px;margin:22px 0 26px;border-bottom:1px solid #e1e6ec}.kr-wb{flex:1;height:100%;position:relative;display:flex;flex-direction:column;justify-content:flex-end;align-items:stretch}.kr-wbar{border-radius:5px 5px 0 0;min-height:2px}.kr-wv{position:absolute;left:0;right:0;text-align:center;font-size:11px;font-weight:800}.kr-wt{position:absolute;left:-3px;right:-3px;border-top:2px dashed #b3261e}.kr-wb small{position:absolute;bottom:-18px;left:0;right:0;text-align:center;font-size:10px;color:#7a8494}' +
       '@media(max-width:900px){.kr-2c{grid-template-columns:1fr}}' +
       '@media(max-width:760px){.kr-ts{grid-template-columns:repeat(3,1fr)}.kr-ts>div:first-child{grid-column:1/-1}.kr-rsep{border:0;padding:0}}' +
@@ -182,6 +190,7 @@
     var b = $('krBr'); if(b) b.onchange = function(){ K.branch = this.value; load(); };
     var r = $('krRole'); if(r) r.onchange = function(){ K.role = this.value; load(); };
     var x = $('krXls'); if(x) x.onclick = xls;
+    var d1 = $('krD1'), d2 = $('krD2'); if(d1 && d2){ var dch = function(){ if(d1.value && d2.value) window.__kraRange('pick', d1.value, d2.value); }; d1.onchange = dch; d2.onchange = dch; }   /* v518 */
     var bk = $('krBack'); if(bk) bk.onclick = function(){ K.who = ''; K.person = null; if(K.fromMe){ K.tab = 'all'; K.fromMe = 0; } paint(); };
   }
   function xls(){
@@ -213,12 +222,11 @@
   function loadKp(id, ym, fresh){
     var key = id + '|' + ym; if(K.kpBusy === key) return; K.kpBusy = key;
     clearTimeout(K.kpTo); K.kpTo = setTimeout(function(){ if(K.kpBusy === key && !K.kp[key]){ K.kp[key] = {ok:false, slow:1, error:'The server is taking long to send the activity.'}; if(K.who === id) paint(); } }, 45000);   /* v512 */
-    post({op:'kraPerson', empId:id, month:ym, fresh:!!fresh}).then(function(r){ if(K.kpBusy === key) K.kpBusy = ''; if(K.kp[key] && K.kp[key].slow) delete K.kp[key]; K.kp[key] = r && r.ok ? r : {ok:false, error:(r && r.error) || 'No answer'}; if(K.who === id && curYm() === ym) paint(); },
+    post({op:'kraPerson', empId:id, month:ym, fresh:!!fresh}).then(function(r){ if(K.kpBusy === key) K.kpBusy = ''; if(K.kp[key] && K.kp[key].slow) delete K.kp[key]; K.kp[key] = r && r.ok ? r : {ok:false, error:(r && r.error) || 'No answer'}; if(K.who === id && rgMonths(rgCur()).indexOf(ym) >= 0) paint(); },
       function(e){ if(K.kpBusy === key) K.kpBusy = ''; K.kp[key] = {ok:false, error:'Network: ' + (e && e.message || e)}; if(K.who === id) paint(); });
   }
-  window.__kraPickMonth = function(ym){ K.pm = ym; K.af = 'all'; K.showAll = 0; paint(); if(K.who && !K.kp[K.who + '|' + ym]) loadKp(K.who, ym); };
   function openPerson(id){
-    K.af = 'all'; K.tf = 'all'; K.showAll = 0; loadKp(id, curYm());
+    K.af = 'all'; K.tf = 'all'; K.showAll = 0; K.op = null; rgMonths(rgCur()).forEach(function(m){ loadKp(id, m); });
     K.who = id; K.person = fastPerson(id); paint(); window.scrollTo(0, 0);
     if(K.person && !K.person.__fast){ loadPersons(); return; }                                 /* v483: shown at once from the saved copy */
     if(K.person){ loadPersons(true); return; }
@@ -226,6 +234,88 @@
     post({op:'person', empId:id, period:K.per}).then(function(r){ K.pBusy = false; if(K.who !== id) return; K.person = r && r.ok ? r : {ok:false, error:(r && r.error) || 'No answer'}; paint(); },
       function(e){ K.pBusy = false; K.person = {ok:false, error:'Network: ' + (e && e.message || e)}; paint(); });
   }
+  /* ===== v518: DATE BOX — any dates; the boxes, details, week calendar, report card and lists follow them ===== */
+  var MNs = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function d10(d){ return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function dAdd(s, n){ var d = new Date(s + 'T00:00:00'); d.setDate(d.getDate() + n); return d10(d); }
+  function dDays(a, b){ return Math.round((new Date(b + 'T00:00:00') - new Date(a + 'T00:00:00')) / 864e5) + 1; }
+  function mEnd(ym){ var d = new Date(+ym.slice(0, 4), +ym.slice(5, 7), 0); return d10(d); }
+  function monday(s){ var d = new Date(s + 'T00:00:00'), w = (d.getDay() + 6) % 7; d.setDate(d.getDate() - w); return d10(d); }
+  function dLab(s){ return Number(s.slice(8, 10)) + ' ' + MNs[Number(s.slice(5, 7)) - 1]; }
+  function rLab(a, b){ return a === b ? dLab(a) : (a.slice(5, 7) === b.slice(5, 7) ? Number(a.slice(8, 10)) + ' – ' + dLab(b) : dLab(a) + ' – ' + dLab(b)); }
+  function todayS(){ return (K.pc && K.pc.today) || d10(new Date()); }
+  function rgCur(){
+    if(K.rg) return K.rg;
+    var ym = curYm(); return {from:ym + '-01', to:mEnd(ym), month:true, key:'month'};
+  }
+  function rgMonths(R){ var o = [], m = R.from.slice(0, 7); while(m <= R.to.slice(0, 7)){ o.push(m); var y = +m.slice(0, 4), mm = +m.slice(5, 7) + 1; if(mm > 12){ y++; mm = 1; } m = y + '-' + ('0' + mm).slice(-2); } return o; }
+  window.__kraRange = function(key, a, b){
+    var t = todayS(), R = null;
+    if(key === 'today') R = {from:t, to:t};
+    else if(key === 'week'){ var m1 = monday(t); R = {from:m1, to:dAdd(m1, 6)}; }
+    else if(key === 'lastweek'){ var m2 = dAdd(monday(t), -7); R = {from:m2, to:dAdd(m2, 6)}; }
+    else if(key === 'month'){ K.rg = null; K.pm = t.slice(0, 7); }
+    else if(key === 'lastmonth'){ var d = new Date(t + 'T00:00:00'); d.setDate(1); d.setMonth(d.getMonth() - 1); K.rg = null; K.pm = d10(d).slice(0, 7); }
+    else if(key === 'ym'){ K.rg = null; K.pm = a; }
+    else if(key === 'pick'){ if(!a || !b) return; if(b < a){ var z = a; a = b; b = z; } R = {from:a, to:b}; }
+    if(R){ R.key = key; R.month = (R.from.slice(8) === '01' && R.to === mEnd(R.from.slice(0, 7))); if(R.month){ K.rg = null; K.pm = R.from.slice(0, 7); } else { K.rg = R; K.pm = R.from.slice(0, 7); } }
+    K.af = 'all'; K.tf = 'all'; K.showAll = 0; K.op = K.op;
+    var Rc = rgCur(); rgMonths(Rc).forEach(function(m){ if(K.who && !K.kp[K.who + '|' + m]) loadKp(K.who, m); });
+    paint();
+  };
+  window.__kraPickMonth = function(ym){ if(ym) window.__kraRange('ym', ym); };
+  window.__kraOpenPart = function(i){ K.op = K.op === i ? null : i; K.df = 'all'; K.dAll = 0; paint(); };
+  window.__kraDf = function(f){ K.df = f; paint(); };
+  window.__kraDAll = function(){ K.dAll = 1; paint(); };
+  /* the months of the dates, merged into one */
+  function kpMerge(R){
+    var ms = rgMonths(R), L = ms.map(function(m){ return K.kp[K.who + '|' + m]; });
+    if(L.some(function(x){ return !x; })) return L.filter(Boolean).length && L[L.length - 1] ? null : null;
+    var bad = L.filter(function(x){ return !x.ok; })[0]; if(bad) return bad;
+    if(L.length === 1) return L[0];
+    var o = Object.assign({}, L[L.length - 1]); o.tasks = []; o.activity = []; o.attendance = {}; o.attTimes = {};
+    var pc = null;
+    L.forEach(function(x){ o.tasks = o.tasks.concat(x.tasks || []); o.activity = o.activity.concat(x.activity || []); Object.assign(o.attendance, x.attendance || {}); Object.assign(o.attTimes, x.attTimes || {});
+      var p = x.appExtra && x.appExtra.pc; if(p){ if(!pc) pc = {weeks:[], target:p.target, waiting:0, waitingN:0}; (p.weeks || []).forEach(function(w){ if(!pc.weeks.some(function(z){ return z.from === w.from; })) pc.weeks.push(w); else pc.weeks.forEach(function(z){ if(z.from === w.from) z.amt = Math.max(z.amt, w.amt); }); }); pc.waiting += p.waiting || 0; pc.waitingN += p.waitingN || 0; } });
+    o.appExtra = Object.assign({}, o.appExtra || {}); if(pc) o.appExtra.pc = pc;
+    o.activity.sort(function(a, b){ return String(b.at).localeCompare(String(a.at)); });
+    return o;
+  }
+  function shortN(n){ return String(n || '').split(' (')[0]; }
+  function srcsOfP(x){ return (x.srcs && x.srcs.length ? x.srcs : [x.src]).map(function(s){ return String(s || ''); }); }
+  function isAttP(x){ return srcsOfP(x).some(function(s){ return s === 'mis.att'; }); }
+  function isPcMoney(x){ return srcsOfP(x).some(function(s){ return /^pc\./.test(s); }) && !x.work; }
+  function payLines(M, from, to){ return ((M && M.activity) || []).filter(function(a){ var d = String(a.at).slice(0, 10); return a.app === 'pc' && /^Payment /.test(a.title || '') && d >= from && d <= to; })
+    .map(function(a){ var am = /₹([\d,]+)/.exec(a.sub || ''), st = /^Payment approved/.test(a.title) ? 'approved' : /^Payment waiting/.test(a.title) ? 'waiting' : 'rejected';
+      var who = String(a.title).replace(/^Payment [a-z ]+ — /, ''), sv = / · (Digipath|Pathoflex)$/.exec(who); return {d:String(a.at).slice(0, 10), client:sv ? who.slice(0, sv.index) : who, service:sv ? sv[1] : '', amt:am ? Number(am[1].replace(/,/g, '')) : 0, st:st, sub:a.sub || ''}; }); }
+  /* one part for any dates — same rules as the server (on time 1 · late = the part's late value · not done 0 · not due yet not counted) */
+  function partRange(x, M, from, to, t){
+    var y = Object.assign({}, x), to2 = to > t ? t : to, H = ((M && M.attRule) || {}).half; H = H == null ? 0.5 : H;
+    if(y.na || y.team) { y.monthOnly = !!y.team; return y; }
+    if(x.work){
+      var q = ((M && M.tasks) || []).filter(function(z){ var dd = String(z.due).slice(0, 10); return z.part === shortN(x.name) && dd >= from && dd <= to && z.st !== 'not due yet'; });
+      var o = 0, lt = 0, nd = 0; q.forEach(function(z){ if(z.st === 'on time') o++; else if(z.st === 'late') lt++; else nd++; });
+      var L = x.work.L == null ? 0.5 : x.work.L, g = q.length;
+      y.work = {g:g, d:o + lt, o:o, late:lt, nd:nd, L:L}; y.val = o + lt; y.tgt = g; y.pct = g ? Math.max(0, Math.min(100, (o + lt * L) * 100 / g)) : null; y.why = g ? '' : 'nothing was due';
+    } else if(isAttP(x)){
+      var f = 0, h = 0, a = 0; Object.keys((M && M.attendance) || {}).forEach(function(d){ if(d < from || d > to2) return; var s = M.attendance[d]; if(s === 'present') f++; else if(s === 'half' || s === 'halfLate') h++; else if(s === 'absent') a++; });
+      var wd = f + h + a; y.attR = {full:f, half:h, ab:a, wd:wd, H:H}; y.pct = wd ? (f + h * H) * 100 / wd : null; y.val = f + h * H; y.tgt = wd; y.why = wd ? '' : 'no working day';
+    } else if(isPcMoney(x) && M && M.appExtra && M.appExtra.pc){
+      var v = 0; payLines(M, from, to).forEach(function(p){ if(p.st === 'approved') v += p.amt; });
+      var wk = M.appExtra.pc.target || 0, tg = wk ? Math.round(wk / 7 * Math.max(0, dDays(from, to2))) : 0;
+      y.val = v; y.tgt = tg; y.pct = tg ? Math.min(100, v * 100 / tg) : null; y.why = tg ? '' : 'no weekly target in PathConnect'; y.wkTarget = wk;
+    } else y.monthOnly = true;
+    return y;
+  }
+  function partsRange(parts, M, from, to, t){
+    var out = parts.map(function(x){ return partRange(x, M, from, to, t); }), tw = 0, sc = 0;
+    out.forEach(function(x){ if(!x.na) tw += x.w; }); tw = tw || 100;
+    out.forEach(function(x){ x.pts = x.na ? null : Math.round((x.pct || 0) * x.w / tw * 10) / 10; if(!x.na) sc += (x.pct || 0) * x.w / tw; });
+    return {parts:out, score:Math.round(sc)};
+  }
+  function csvDl(name, rows){ var csv = rows.map(function(r){ return r.map(function(c){ c = String(c == null ? '' : c); return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(','); }).join('\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['﻿' + csv], {type:'text/csv'})); a.download = name; document.body.appendChild(a); a.click(); setTimeout(function(){ a.remove(); }, 500); }
+  window.__kraDCsv = function(){ if(K.dCsv) csvDl(K.dCsv[0], K.dCsv[1]); };
   function dmon(s){ if(!s) return ''; var M = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']; return Number(s.slice(8, 10)) + ' ' + M[Number(s.slice(5, 7)) - 1]; }
   function paintPerson(p){
     var x = K.person, back = '<span class="kr-c" id="krBack">← Back to KRA &amp; KPI</span>';
@@ -238,19 +328,20 @@
     var h = '<div class="kr-wrap"><div style="margin-bottom:10px">' + back + '</div>';
     h += '<div class="kr-card kr-hero">' + av(r, 88) + '<div style="flex:1"><div style="font-size:22px;font-weight:900">' + E(r.name) + '</div><div class="kr-mut" style="font-size:13px">' + E(r.role) + (r.branch ? ' · ' + E(r.branch) : '') + (x.manager ? ' · reports to ' + E(x.manager) : '') + ((r.team || []).length ? ' · team of ' + r.team.length : '') + '</div>' +
       '<div style="margin-top:8px">' + chips(r) + '</div>' + (ph ? '<div style="margin-top:8px"><a class="kr-c" href="tel:+91' + ph + '" style="text-decoration:none">📞 Call</a> <a class="kr-c" target="_blank" href="https://wa.me/91' + ph + '" style="text-decoration:none;color:#1b6e3a">💬 WhatsApp</a></div>' : '') + '</div>' +
-      '<div style="text-align:center">' + ring(r.final, 100) + '<div class="kr-lb" style="color:' + col(r.final) + ';font-size:13px">' + (lab(r.final) || '—') + (r.rankAll ? ' · #' + r.rankAll + ' of ' + r.ofAll : '') + '</div></div></div>';
+      '%%KRRING%%</div>';
     /* v499: month picker + KRA boxes (from the role's parts in ⚖ KRA weights) — old 6 boxes and the KRA table removed */
-    var ymSel = curYm(), kp = K.kp[K.who + '|' + ymSel], MN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var RG = rgCur(), ymSel = RG.from.slice(0, 7), kp = kpMerge(RG) || K.kp[K.who + '|' + ymSel], MN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+    var kpOne = K.kp[K.who + '|' + ymSel];
     var mList = (kp && kp.months) || (function(){ var o = [], d = new Date(); for(var i = 0; i < 12; i++){ var z = new Date(d.getFullYear(), d.getMonth() - i, 1); o.push(z.getFullYear() + '-' + ('0' + (z.getMonth() + 1)).slice(-2)); } return o; })();
     var mLab = function(m){ return MN[Number(m.slice(5, 7)) - 1] + (m.slice(0, 4) !== mList[0].slice(0, 4) || m === mList[0] ? ' ' + m.slice(0, 4) : ''); };
-    var monthBar = '<div class="kr-mon"><span class="kr-mut" style="font-weight:800">Month:</span>' + mList.slice(0, 3).reverse().map(function(m){ return '<span class="kr-c' + (m === ymSel ? ' on' : '') + '" onclick="__kraPickMonth(\'' + m + '\')">' + mLab(m) + '</span>'; }).join('') +
-      '<select class="kr-sel" onchange="__kraPickMonth(this.value)"><option value="">▾ other</option>' + mList.slice(3).map(function(m){ return '<option value="' + m + '"' + (m === ymSel ? ' selected' : '') + '>' + mLab(m) + '</option>'; }).join('') + '</select>' +
-      (!kp || K.kpBusy === K.who + '|' + ymSel ? '<span class="kr-mut">loading ' + mLab(ymSel) + '…</span>' : '') + '</div>';
-    h = h.replace('<div style="margin-top:8px">' + chips(r) + '</div>', '<div style="margin-top:8px">' + chips(r) + '</div>' + monthBar);
-    var R2 = (kp && kp.ok && kp.person) ? kp.person : r;
-    if(kp && kp.ok && kp.person && ymSel !== ((K.pc && K.pc.today) || '').slice(0, 7)){   /* another month → its own score in the ring */
-      h = h.replace(ring(r.final, 100), ring(R2.final, 100)).replace((lab(r.final) || '—') + (r.rankAll ? ' · #' + r.rankAll + ' of ' + r.ofAll : ''), (lab(R2.final) || '—') + (R2.rankAll ? ' · #' + R2.rankAll + ' of ' + R2.ofAll : '') + ' · ' + mLab(ymSel));
-    }
+    var loadingTxt = rgMonths(RG).some(function(m){ return !K.kp[K.who + '|' + m] || K.kpBusy === K.who + '|' + m; }) ? '<span class="kr-mut">loading…</span>' : '';
+    var curKey = K.rg ? K.rg.key : (ymSel === t.slice(0, 7) ? 'month' : (function(){ var d = new Date(t + 'T00:00:00'); d.setDate(1); d.setMonth(d.getMonth() - 1); return d10(d).slice(0, 7) === ymSel ? 'lastmonth' : 'ym'; })());
+    var dateBox = '<div class="kr-card kr-date"><b style="font-size:15px">📅 Dates</b><input type="date" id="krD1" value="' + RG.from + '"> → <input type="date" id="krD2" value="' + RG.to + '"><span class="kr-mut">' + dDays(RG.from, RG.to) + ' day' + (RG.from === RG.to ? '' : 's') + '</span>' +
+      [['today','Today'],['week','This week'],['lastweek','Last week'],['month','This month'],['lastmonth','Last month']].map(function(c){ return '<span class="kr-c' + (curKey === c[0] ? ' on' : '') + '" onclick="__kraRange(\'' + c[0] + '\')">' + c[1] + '</span>'; }).join('') +
+      '<select class="kr-sel" onchange="__kraPickMonth(this.value)"><option value="">▾ month</option>' + mList.map(function(m){ return '<option value="' + m + '"' + (!K.rg && m === ymSel ? ' selected' : '') + '>' + mLab(m) + '</option>'; }).join('') + '</select>' + loadingTxt +
+      '<span class="kr-dsc" id="krDsc"></span></div>';
+    var R2 = (kpOne && kpOne.ok && kpOne.person) ? kpOne.person : r;
+    h += dateBox;
     var parts = (R2.kra && R2.kra.parts && R2.kra.parts.length) ? R2.kra.parts : (function(){ var g = R2.given || 0, o = [];   /* no KRA saved yet → the old formula as boxes */
       if(g){ o.push({name:'Work done', w:40, val:R2.done, tgt:g, pct:pct(R2.done, g)}); o.push({name:'Work on time', w:40, val:R2.onTime, tgt:g, pct:pct(R2.onTime, g)}); }
       o.push({name:'Attendance', src:'mis.att', w:g ? 20 : 100, val:R2.att == null ? null : R2.att + '%', tgt:null, pct:R2.att, why:R2.att == null ? 'no attendance part' : ''});
@@ -259,26 +350,35 @@
     var isAtt = function(x){ return (x.srcs && x.srcs.length ? x.srcs : [x.src]).some(function(s){ return s === 'mis.att'; }); };
     var isMoney = function(x){ if(x.work || x.team || isAtt(x)) return false; return /amount|resell|₹|amt|revenue|collection/i.test(String(x.name || '')) || (x.srcs || [x.src]).some(function(s){ return /\.(campAmt|amount|resell|amt|revenue)$/i.test(String(s || '')); }); };   /* v506: visits are never ₹ */
     var half = function(v){ return v === 0.5 ? '½' : v === 0.25 ? '¼' : String(v); };
+    var parts0 = parts, RR = null;                                                /* v518: the dates in the date box */
+    if(!RG.month && kp && kp.ok){ RR = partsRange(parts0, kp, RG.from, RG.to, t); parts = RR.parts; }
+    var scR = RR ? RR.score : R2.own, rgL = RG.month ? mLab(ymSel) : rLab(RG.from, RG.to);
     var PC = ['#2f6fdb', '#5b8def', '#7a9ff2', '#98b4f5', '#b6c9f8', '#c9d6fa'], tw = 0; parts.forEach(function(x){ if(!x.na) tw += x.w; }); tw = tw || 100;
     var AR = (kp && kp.attRule) || (R2.kra && R2.kra.att && R2.kra.att.rule) || {grace:15, half:0.5};
     var lostLate = function(x){ if(x.work && x.work.g && x.work.late && x.work.L < 1) return Math.round(x.w / tw * 100 * x.work.late * (1 - x.work.L) / x.work.g * 10) / 10;
+      if(isAtt(x) && x.attR){ return x.attR.wd && x.attR.half ? Math.round(x.w / tw * 100 * x.attR.half * (1 - x.attR.H) / x.attR.wd * 10) / 10 : 0; }
       if(isAtt(x) && R2.attDays && R2.attDays[1]){ var hd = (R2.attLate || 0) + (R2.attHalf || 0); return hd ? Math.round(x.w / tw * 100 * hd * (1 - AR.half) / R2.attDays[1] * 10) / 10 : 0; } return 0; };
-    var sc = R2.own, segs = '', leg = '', ci = 0;
+    var sc = scR, segs = '', leg = '', ci = 0;
     parts.forEach(function(x){ if(x.na) return; var p2 = x.pts || 0, s2 = String(x.name || '').split(' (')[0], ll = lostLate(x), cc = isAtt(x) ? '#1a7f37' : PC[ci++ % PC.length];
       if(p2 > 0) segs += '<div style="width:' + p2 + '%;background:' + cc + '" title="' + E(s2) + ' ' + p2 + '">' + (p2 >= 6 ? E(s2.split(' ')[0]) + ' ' + p2 : '') + '</div>';
       leg += '<span>' + E(s2) + ' <b>' + (x.pts == null ? '—' : x.pts) + '</b> / ' + Math.round(x.w / tw * 1000) / 10 + (ll ? ' <b style="color:#8a4b00">(−' + ll + (isAtt(x) ? ' for half days' : ' for late') + ')</b>' : '') + (x.pct == null && !x.team ? ' <span style="color:#b3261e">· ' + E(x.why || 'no number') + '</span>' : '') + '</span>'; });
     var lost = Math.max(0, Math.round((100 - parts.reduce(function(a, x){ return a + (x.pts || 0); }, 0)) * 10) / 10);
     if(lost > 0.05) segs += '<div style="flex:1;background:#f3f4f6;color:#9aa0a6">' + lost + ' points lost</div>';
-    h += '<div class="kr-card"><div class="kr-lbx">How the ' + (sc == null ? '—' : sc) + ' is made — points earned from each part (100 max)</div><div class="kr-sb">' + segs + '</div><div class="kr-lg">' + leg + '</div>' +
+    h = h.replace('%%KRRING%%', '<div style="text-align:center"><div class="kr-lbx" style="margin:0 0 4px">Total score · ' + E(rgL) + '</div>' + ring(sc, 100) + '<div class="kr-lb" style="color:' + col(sc) + ';font-size:13px">' + (lab(sc) || '—') + '</div>' +
+      '<div class="kr-mut" style="font-size:11.5px">' + (RR ? 'month (' + mLab(ymSel) + '): ' + (R2.final == null ? '—' : R2.final) + (R2.rankAll ? ' · #' + R2.rankAll + ' of ' + R2.ofAll : '') : (R2.rankAll ? '#' + R2.rankAll + ' of ' + R2.ofAll : '')) + '</div></div>');
+    h = h.replace('<span class="kr-dsc" id="krDsc"></span>', '<span class="kr-dsc">Score for these dates: <b style="color:' + col(sc) + '">' + (sc == null ? '—' : sc) + ' · ' + E(lab(sc) || '—') + '</b></span>');
+    h += '<div class="kr-card"><div class="kr-lbx">How the ' + (sc == null ? '—' : sc) + ' is made — points earned from each part (100 max) · ' + E(rgL) + '</div><div class="kr-sb">' + segs + '</div><div class="kr-lg">' + leg + '</div>' +
       (R2.kra ? '' : '<div class="kr-mut" style="margin-top:6px">No KRA weights saved for this month — old formula.</div>') + '</div>';
     h += '<div class="kr-rule"><b class="kr-lbx" style="margin:0">Rules</b><span><span class="kr-tg ok">On time</span>= 1</span><span><span class="kr-tg late">Late</span>= ' + half(((parts.filter(function(x){ return x.work; })[0] || {}).work || {L:0.5}).L) + '</span><span><span class="kr-tg bad">Not done</span>= 0</span><span><span class="kr-tg no">Not due yet</span>= not counted</span>' +
       '<span class="kr-rsep"><b>Attendance:</b> in after duty start + ' + (AR.grace == null ? 15 : AR.grace) + ' min, or early out = <span class="kr-tg late">Half day</span> ' + half(AR.half == null ? 0.5 : AR.half) + ' · absent = 0 · leave / week off = not counted</span></div>';
-    h += '<div class="kr-kt" style="grid-template-columns:repeat(auto-fit,minmax(' + (parts.length > 4 ? 190 : 220) + 'px,1fr))">' + parts.map(function(x){
+    h += '<div class="kr-kt" style="grid-template-columns:repeat(auto-fit,minmax(' + (parts.length > 4 ? 190 : 220) + 'px,1fr))">' + parts.map(function(x, xi){
       var grey = x.pct == null, c = grey ? '#9aa0a6' : col(x.pct), m = isMoney(x), short = String(x.name || '').split(' (')[0], W2 = x.work, big = '', sub = '', ch = '', calc = '';
       if(x.na) return '';
       if(W2 && W2.g){ big = fmn(W2.d) + ' <span class="kr-of">of ' + fmn(W2.g) + ' due</span>'; ch = '<span class="kr-tg ok">' + W2.o + ' on time</span><span class="kr-tg late">' + W2.late + ' late</span><span class="kr-tg bad">' + W2.nd + ' not done</span>';
         calc = '(' + W2.o + (W2.late ? ' + ' + W2.late + '×' + half(W2.L) : '') + ') ÷ ' + W2.g + ' = ' + Math.round(x.pct) + '%'; }
-      else if(W2){ big = '—'; sub = 'nothing was due'; }
+      else if(W2){ big = '0 <span class="kr-of">of 0 due</span>'; ch = '<span class="kr-tg ok">0 on time</span><span class="kr-tg late">0 late</span><span class="kr-tg bad">0 not done</span>'; calc = 'nothing was due → 0 points'; }   /* v518: 0, never blank */
+      else if(isAtt(x) && x.attR){ var AA = x.attR; big = String(Math.round((AA.full + AA.half * AA.H) * 10) / 10).replace('.5', '½') + ' <span class="kr-of">of ' + AA.wd + ' days</span>'; ch = '<span class="kr-tg ok">' + AA.full + ' full</span><span class="kr-tg late">' + AA.half + ' half day</span><span class="kr-tg bad">' + AA.ab + ' absent</span>';
+        calc = AA.wd ? '(' + AA.full + (AA.half ? ' + ' + AA.half + '×' + half(AA.H) : '') + ') ÷ ' + AA.wd + ' = ' + Math.round(x.pct) + '%' : 'no working day → 0 points'; }
       else if(isAtt(x) && R2.attDays){ var hd = (R2.attLate || 0) + (R2.attHalf || 0), full = Math.max(0, Math.round((R2.attDays[0] - hd * (AR.half == null ? 0.5 : AR.half)) * 10) / 10), ab = Math.max(0, Math.round((R2.attDays[1] - R2.attDays[0] - hd * (1 - (AR.half == null ? 0.5 : AR.half))) * 10) / 10);
         if(kp && kp.ok && kp.attendance){ var cf = 0, ch = 0, ca = 0; Object.keys(kp.attendance).forEach(function(d4){ if(d4 > t) return; var s4 = kp.attendance[d4]; if(s4 === 'present') cf++; else if(s4 === 'half' || s4 === 'halfLate') ch++; else if(s4 === 'absent') ca++; }); full = cf; hd = ch; ab = ca; }   /* v514: real days from the calendar (full + half + absent add up) */
         big = String(R2.attDays[0]).replace('.5', '½') + ' <span class="kr-of">of ' + R2.attDays[1] + ' days</span>'; ch = '<span class="kr-tg ok">' + full + ' full</span><span class="kr-tg late">' + hd + ' half day</span><span class="kr-tg bad">' + ab + ' absent</span>';
@@ -286,36 +386,159 @@
       else if(x.team){ big = x.pct == null ? '—' : Math.round(x.pct) + ' <span class="kr-of">team average</span>'; sub = (x.teamN || 0) + ' people scored · not-scored people left out'; }
       else if(m){ big = fmn(typeof x.val === 'number' ? x.val : 0, true) + (x.tgt ? ' <span class="kr-of">of ' + fmn(x.tgt, true) + '</span>' : ''); sub = grey ? E(x.why || '') : Math.round(x.pct) + '% of target';
         var PX = kp && kp.ok && kp.appExtra && kp.appExtra.pc, isPc = (x.srcs && x.srcs.length ? x.srcs : [x.src]).some(function(s3){ return /^pc\./.test(String(s3 || '')); });
-        if(PX && isPc){ var cw = (PX.weeks || []).filter(function(w3){ return t >= w3.from && t <= w3.to; })[0]; if(cw) sub += '<br>this week ' + fmn(cw.amt, true) + (cw.target ? ' of ' + fmn(cw.target, true) : ''); } }
+        if(RR && x.wkTarget) sub = (x.pct == null ? E(x.why || '') : Math.round(x.pct) + '% of the target for these dates') + '<br>weekly target ' + fmn(x.wkTarget, true);
+        if(PX && isPc && !RR){ var cw = (PX.weeks || []).filter(function(w3){ return t >= w3.from && t <= w3.to; })[0]; if(cw) sub += '<br>this week ' + fmn(cw.amt, true) + (cw.target ? ' of ' + fmn(cw.target, true) : ''); } }
       else { big = typeof x.val === 'number' && x.tgt ? fmn(x.val) + ' <span class="kr-of">of ' + fmn(x.tgt) + '</span>' : fmn(x.val); sub = grey ? E(x.why || '') : (x.tgt ? Math.round(x.pct) + '% of target' : ''); }
       var from = (x.srcs && x.srcs.length ? x.srcs : [x.src]).map(function(s){ var a = String(s || '').split('.'); return a[0] === 'mis' ? (a[1] === 'w' ? ({sales:'Nakoda Sales', crm:'Nakoda CRM', pc:'PathConnect', mkt:'Marketing', acc:'Accounts', phlebo:'Phlebo app', cnt:'Content'}[a[2]] || 'MIS') : 'MIS') : (APPC[a[0]] ? APPC[a[0]][0] : a[0]); }).filter(function(v, i, z){ return z.indexOf(v) === i; }).join(' + ');
-      return '<div class="kr-kb' + (grey && !x.team ? ' grey' : '') + '"><span class="kr-w">' + x.w + '%</span><small>' + E(short.toUpperCase()) + (m ? ' · ' + MN[Number(ymSel.slice(5, 7)) - 1].toUpperCase() : '') + '</small><b>' + big + '</b>' +
+      if(x.monthOnly && RR) sub = (sub ? sub + '<br>' : '') + '<span style="color:#8a4b00">month total — this app sends no day-by-day list</span>';
+      return '<div class="kr-kb' + (K.op === xi ? ' kr-sel' : '') + '"><span class="kr-w">' + x.w + '%</span><small>' + E(short.toUpperCase()) + (m ? ' · ' + E((RR && !x.monthOnly ? rgL : MN[Number(ymSel.slice(5, 7)) - 1]).toUpperCase()) : '') + '</small><b>' + big + '</b>' +
         (ch ? '<div class="kr-chs">' + ch + '</div>' : '<span class="kr-mut">' + sub + '</span>') + (calc ? '<div class="kr-calc">' + calc + '</div>' : '') +
         '<div class="kr-bar" style="margin:8px 0 6px"><i style="width:' + (grey ? 0 : x.pct) + '%;background:' + (isAtt(x) ? '#1a7f37' : '#2f6fdb') + '"></i></div><div class="kr-pt"><span>Points</span><span style="color:' + (x.pts ? '#1e7a45' : '#b3261e') + ';font-size:16px">' + (x.pts == null ? '0' : x.pts) + ' <span class="kr-of">/ ' + Math.round(x.w / tw * 1000) / 10 + '</span></span></div>' +
-        '<span class="kr-from">from ' + E(from || 'MIS') + '</span></div>';
+        '<span class="kr-from">from ' + E(from || 'MIS') + '</span><span class="kr-tap" onclick="__kraOpenPart(' + xi + ')">' + (K.op === xi ? '▲ details open' : 'tap for details') + '</span></div>';
     }).join('') + '</div>';
-    /* v512: PathConnect target week by week + approved payments (approved image 3) */
-    var PX2 = kp && kp.ok && kp.appExtra && kp.appExtra.pc;
-    if(PX2 && (PX2.weeks || []).length){
-      var mx = 1; PX2.weeks.forEach(function(w3){ mx = Math.max(mx, w3.amt, w3.target || 0); });
-      var bars = PX2.weeks.map(function(w3){ var hit = w3.target && w3.amt >= w3.target, fut = w3.from > t;
-        var hp = Math.round(w3.amt * 100 / mx);
-        return '<div class="kr-wb"><span class="kr-wv" style="bottom:calc(' + hp + '% + 4px)">' + (fut ? '' : '₹' + (w3.amt >= 1000 ? Math.round(w3.amt / 1000) + 'k' : w3.amt)) + '</span><div class="kr-wbar" style="height:' + (w3.amt > 0 ? Math.max(3, hp) : 0) + '%;background:' + (fut ? '#eef0f3' : hit ? '#1a7f37' : '#2f6fdb') + '"></div>' + (w3.target ? '<div class="kr-wt" style="bottom:' + Math.round(w3.target * 100 / mx) + '%"></div>' : '') + '<small>' + E(dmon(w3.from)) + '</small></div>'; }).join('');
-      var pays = ((kp.activity || []).filter(function(a){ return a.app === 'pc' && /^Payment approved/.test(a.title || ''); }));
-      h += '<div class="kr-2c"><div class="kr-card"><div class="kr-h"><b>Target week by week · PathConnect</b><span class="kr-mut">' + (PX2.target ? 'target ' + fmn(PX2.target, true) + ' / week' : '<span style="color:#b3261e">no weekly target set in PathConnect</span>') + '</span></div><div class="kr-wk">' + bars + '</div><div class="kr-mut" style="margin-top:6px">dashed line = weekly target · green = target met · approved payments only</div></div>' +
-        '<div class="kr-card"><div class="kr-h"><b>Approved payments · ' + MN[Number(ymSel.slice(5, 7)) - 1] + '</b><span class="kr-mut">' + pays.length + '</span></div>' + (pays.length ? '<table class="kr-t"><tr><th>Date</th><th>Client</th><th style="text-align:right">₹</th></tr>' + pays.slice(0, K.showPays ? 200 : 8).map(function(a){ var am = /₹([\d,]+)/.exec(a.sub || ''); return '<tr><td style="white-space:nowrap">' + E(dmon(String(a.at).slice(0, 10))) + '</td><td>' + E(String(a.title).replace(/^Payment approved — /, '')) + '</td><td style="text-align:right;font-weight:800">' + E(am ? am[1] : '') + '</td></tr>'; }).join('') + '</table>' + (pays.length > 8 && !K.showPays ? '<div style="text-align:center;margin-top:6px"><span class="kr-c" onclick="__kraPays()">Show all ' + pays.length + '</span></div>' : '') : '<div class="kr-mut">No approved payment this month yet.</div>') +
-        (PX2.waitingN ? '<div class="kr-mut" style="margin-top:6px">+ ' + PX2.waitingN + ' waiting approval (' + fmn(PX2.waiting, true) + ') — not counted yet</div>' : '') + '</div></div>';
+    h += detailsHtml();
+    /* ===== v518: tap a box → its full list (any part, any KRA) ===== */
+    function detailsHtml(){
+      var x = parts[K.op]; if(K.op == null || !x) return '';
+      var M = kp && kp.ok ? kp : null, nm = shortN(x.name), from = RG.from, to = RG.to, f = K.df || 'all', top = '', tab = '', fl = '', csv = [], note = '';
+      var close = '<span class="kr-c" onclick="__kraOpenPart(' + K.op + ')" style="margin-left:auto">✕ close</span>';
+      if(!M) return '<div class="kr-card kr-det"><div class="kr-h"><b>' + E(nm) + '</b>' + close + '</div><div class="kr-mut">Loading…</div></div>';
+      var chipsF = function(list){ return '<div class="kr-fl">' + list.map(function(c){ return '<span class="kr-c' + (f === c[0] ? ' on' : '') + '" onclick="__kraDf(\'' + c[0] + '\')">' + E(c[1]) + ' ' + c[2] + '</span>'; }).join('') + '<span class="kr-c" style="margin-left:auto" onclick="__kraDCsv()">⬇ Excel</span></div>'; };
+      var more = function(n){ return n > 60 && !K.dAll ? '<div style="text-align:center;margin-top:8px"><span class="kr-c" onclick="__kraDAll()">Show all ' + n + '</span></div>' : ''; };
+      var cut = function(L){ return K.dAll ? L : L.slice(0, 60); };
+      var k4 = function(L){ return '<div class="kr-k4">' + L.map(function(z){ return '<div><small>' + E(z[0]) + '</small><b style="color:' + (z[2] || '#16202c') + '">' + z[1] + '</b>' + (z[3] ? ' <span class="kr-mut">' + z[3] + '</span>' : '') + '</div>'; }).join('') + '</div>'; };
+      var stC = {'on time':'ok', 'late':'late', 'not done':'bad', 'not due yet':'no'}, crd = function(v){ return v == null ? '—' : v === 1 ? '1' : v === 0 ? '0' : half(v); };
+      if(x.work){
+        var L = (M.tasks || []).filter(function(z){ var dd = String(z.due).slice(0, 10); return z.part === nm && dd >= from && dd <= to; }).sort(function(a, b){ return String(b.due).localeCompare(String(a.due)); });
+        var c = {}; L.forEach(function(z){ c[z.st] = (c[z.st] || 0) + 1; });
+        var W2 = x.work || {g:0, o:0, late:0, nd:0, L:0.5};
+        top = k4([['DUE', W2.g], ['ON TIME', W2.o, '#1e6b3f'], ['LATE', W2.late, '#8a4b00', 'count ' + half(W2.L)], ['NOT DONE', W2.nd, '#b3261e'], ['NOT DUE YET', c['not due yet'] || 0, '#7a8494']]);
+        fl = chipsF([['all', 'All', L.length]].concat(['on time', 'late', 'not done', 'not due yet'].filter(function(k){ return c[k]; }).map(function(k){ return [k, k.charAt(0).toUpperCase() + k.slice(1), c[k]]; })));
+        var S = L.filter(function(z){ return f === 'all' || z.st === f; });
+        csv = [['Due', 'Type', 'Job', 'Done at', 'Status', 'Counts']].concat(S.map(function(z){ return [z.due, z.typeName || z.type, z.title, z.done || '', z.st, z.credit == null ? '' : z.credit]; }));
+        tab = S.length ? '<table class="kr-t"><tr><th>Due</th><th>Job</th><th>Done at</th><th>Status</th><th style="text-align:right">Counts</th></tr>' + cut(S).map(function(z){ var dd = String(z.due);
+          return '<tr><td style="white-space:nowrap">' + E(dLab(dd.slice(0, 10)) + (dd.length > 10 ? ' ' + dd.slice(11, 16) : '')) + '</td><td><span class="kr-tg no">' + E(z.typeName || z.type) + '</span> <b>' + E(z.title) + '</b></td><td style="white-space:nowrap">' + (z.done ? E(dLab(z.done.slice(0, 10)) + ' ' + z.done.slice(11, 16)) : '—') + '</td><td><span class="kr-tg ' + (stC[z.st] || 'no') + '">' + E(z.st) + '</span></td><td style="text-align:right;font-weight:800">' + crd(z.credit) + '</td></tr>'; }).join('') + '</table>' + more(S.length)
+          : '<div class="kr-mut" style="padding:10px 0">Nothing was due for ' + E(nm) + ' in these dates → 0 points.</div>';
+        note = 'On time = 1 · late = ' + half(W2.L) + ' · not done = 0 · not due yet = not counted.';
+      } else if(isAtt(x)){
+        var t2 = to > t ? t : to, ds = [], dsS = M.dutyStart || '', G = (M.attRule || {}).grace, H = ((M.attRule || {}).half); G = G == null ? 15 : G; H = H == null ? 0.5 : H;
+        var mm = function(s){ var q = /^(\d\d):(\d\d)/.exec(s || ''); return q ? (+q[1]) * 60 + (+q[2]) : null; }, hm = function(n){ return ('0' + Math.floor(n / 60)).slice(-2) + ':' + ('0' + (n % 60)).slice(-2); };
+        for(var d = from; d <= to; d = dAdd(d, 1)) ds.push(d);
+        var cnt = {present:0, half:0, absent:0, leave:0, off:0};
+        var RW = ds.map(function(d){ var st = (M.attendance || {})[d] || '', tm = String((M.attTimes || {})[d] || ''), ii = tm.slice(0, 5), oo = (tm.split('–')[1] || '').slice(0, 5), sun = new Date(d + 'T00:00:00').getDay() === 0;
+          var k = st === 'present' ? 'full' : (st === 'half' || st === 'halfLate') ? 'half' : st === 'absent' ? 'absent' : st === 'leave' ? 'leave' : (d > t2 ? 'future' : (sun ? 'off' : (st ? st : 'nopunch')));
+          if(k === 'full') cnt.present++; else if(k === 'half') cnt.half++; else if(k === 'absent') cnt.absent++; else if(k === 'leave') cnt.leave++; else if(k === 'off') cnt.off++;
+          var why = '', mi = mm(ii), ds0 = mm(dsS);
+          if(st === 'halfLate' && mi != null && ds0 != null) why = 'in ' + (mi - ds0 - G) + ' min after ' + hm(ds0 + G); else if(st === 'halfLate') why = 'late in'; else if(st === 'half') why = 'half day (early out / marked)'; else if(k === 'full') why = 'on time';
+          var hrs = (mi != null && mm(oo) != null) ? Math.floor((mm(oo) - mi) / 60) + ' h ' + ((mm(oo) - mi) % 60) + ' m' : (ii && !oo && d === t ? 'still in' : '');
+          var cv = k === 'full' ? '1' : k === 'half' ? half(H) : k === 'absent' ? '0' : (k === 'leave' || k === 'off') ? 'not counted' : '—';
+          return {d:d, k:k, ii:ii, oo:oo, hrs:hrs, why:why, cv:cv}; });
+        var AA = x.attR || {full:cnt.present, half:cnt.half, ab:cnt.absent, wd:cnt.present + cnt.half + cnt.absent, H:H};
+        top = k4([['WORKING DAYS', AA.wd], ['FULL DAYS', AA.full, '#1e6b3f'], ['HALF DAYS', AA.half, '#8a4b00', 'late in / early out'], ['ABSENT', AA.ab, '#b3261e'], ['LEAVE / WEEK OFF', cnt.leave + ' / ' + cnt.off]]);
+        var KL = {full:'Full day', half:'Half day', absent:'Absent', leave:'Leave', off:'Week off', future:'not yet', nopunch:'no punch'}, KC = {full:'ok', half:'late', absent:'bad', leave:'no', off:'no', future:'no', nopunch:'no'};
+        fl = chipsF([['all', 'All', RW.length], ['full', 'Full', cnt.present], ['half', 'Half day', cnt.half], ['absent', 'Absent', cnt.absent], ['leave', 'Leave', cnt.leave], ['off', 'Week off', cnt.off]].filter(function(z){ return z[0] === 'all' || z[2]; }));
+        var S2 = RW.filter(function(z){ return f === 'all' || z.k === f; });
+        csv = [['Date', 'In', 'Out', 'Hours', 'Status', 'Why', 'Counts']].concat(S2.map(function(z){ return [z.d, z.ii, z.oo, z.hrs, KL[z.k] || z.k, z.why, z.cv]; }));
+        tab = '<table class="kr-t"><tr><th>Date</th><th>Day</th><th>In</th><th>Out</th><th>Hours</th><th>Status</th><th>Why</th><th style="text-align:right">Counts</th></tr>' + cut(S2).map(function(z){
+          return '<tr><td>' + E(dLab(z.d)) + '</td><td>' + ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(z.d + 'T00:00:00').getDay()] + '</td><td>' + E(z.ii || '—') + '</td><td>' + E(z.oo || '—') + '</td><td class="kr-mut">' + E(z.hrs) + '</td><td><span class="kr-tg ' + (KC[z.k] || 'no') + '">' + E(KL[z.k] || z.k) + '</span></td><td class="kr-mut">' + E(z.why) + '</td><td style="text-align:right;font-weight:800">' + E(z.cv) + '</td></tr>'; }).join('') +
+          (AA.wd ? '<tr><td colspan="8"><b>(' + AA.full + (AA.half ? ' + ' + AA.half + ' × ' + half(AA.H) : '') + ') ÷ ' + AA.wd + ' = ' + Math.round(x.pct || 0) + '%</b> → ' + Math.round(x.pct || 0) + '% × ' + x.w + ' = <b style="color:#1e7a45">' + (x.pts == null ? 0 : x.pts) + ' points</b></td></tr>' : '') + '</table>' + more(S2.length);
+        note = 'Duty ' + (dsS || '—') + ' · in after ' + G + ' min = ' + half(H) + ' day · approved leave / week off = not counted.';
+      } else if(isPcMoney(x) && M.appExtra && M.appExtra.pc){
+        var P3 = payLines(M, from, to), ap = 0, wt = 0, wtn = 0; P3.forEach(function(p3){ if(p3.st === 'approved') ap += p3.amt; else if(p3.st === 'waiting'){ wt += p3.amt; wtn++; } });
+        var wk = M.appExtra.pc.target || 0, tg = typeof x.tgt === 'number' ? x.tgt : 0;
+        top = k4([['APPROVED', fmn(ap, true), '#1e7a45', P3.filter(function(p3){ return p3.st === 'approved'; }).length + ' payments'], ['WEEKLY TARGET', wk ? fmn(wk, true) : '—', null, 'PathConnect'], ['STILL TO GO', fmn(Math.max(0, tg - ap), true), '#b3261e', 'for these dates'], ['WAITING APPROVAL', fmn(wt, true), '#8a4b00', wtn + ' · not counted']]);
+        var WK = (M.appExtra.pc.weeks || []).filter(function(w){ return w.to >= from && w.from <= to; }).sort(function(a, b){ return a.from.localeCompare(b.from); });
+        var wtab = '<table class="kr-t"><tr><th>Week</th><th style="text-align:right">Target</th><th style="text-align:right">Approved</th><th style="text-align:right">%</th></tr>' + WK.map(function(w){ var fut = w.from > t, cur = t >= w.from && t <= w.to;
+          return '<tr' + (cur ? ' style="background:#fffbea"' : '') + '><td>' + E(rLab(w.from, w.to)) + '</td><td style="text-align:right">' + (w.target ? fmn(w.target, true) : '—') + '</td><td style="text-align:right">' + (fut ? '—' : fmn(w.amt, true)) + '</td><td style="text-align:right;font-weight:800;color:' + (w.target && w.amt >= w.target ? '#1e7a45' : '#8a4b00') + '">' + (fut || !w.target ? '' : Math.round(w.amt * 100 / w.target) + '%') + '</td></tr>'; }).join('') + '</table>';
+        var cP = {}; P3.forEach(function(p3){ cP[p3.st] = (cP[p3.st] || 0) + 1; });
+        fl = chipsF([['all', 'All', P3.length]].concat(['approved', 'waiting', 'rejected'].filter(function(k){ return cP[k]; }).map(function(k){ return [k, k.charAt(0).toUpperCase() + k.slice(1), cP[k]]; })));
+        var S3 = P3.filter(function(p3){ return f === 'all' || p3.st === f; });
+        csv = [['Paid on', 'Client', 'Service', 'Amount', 'Status', 'Details']].concat(S3.map(function(p3){ return [p3.d, p3.client, p3.service, p3.amt, p3.st, p3.sub]; }));
+        var ptab = S3.length ? '<table class="kr-t"><tr><th>Paid on</th><th>Client</th><th>Service</th><th style="text-align:right">Amount</th><th>Status</th></tr>' + cut(S3).map(function(p3){
+          return '<tr><td>' + E(dLab(p3.d)) + '</td><td><b>' + E(p3.client) + '</b></td><td>' + (p3.service ? '<span class="kr-tg ' + (p3.service === 'Digipath' ? 'att' : 'amt') + '">' + E(p3.service) + '</span>' : '') + '</td><td style="text-align:right;font-weight:800">' + fmn(p3.amt, true) + '</td><td><span class="kr-tg ' + (p3.st === 'approved' ? 'ok' : p3.st === 'waiting' ? 'late' : 'bad') + '">' + (p3.st === 'approved' ? '✓ approved' : p3.st === 'waiting' ? '⏳ waiting' : '✕ rejected') + '</span> <span class="kr-mut">' + E(p3.sub.replace(/^₹[\d,]+( · )?/, '')) + '</span></td></tr>'; }).join('') +
+          '<tr><td colspan="3"><b>Counted (approved)</b></td><td style="text-align:right"><b>' + fmn(ap, true) + '</b></td><td></td></tr></table>' + more(S3.length) : '<div class="kr-mut" style="padding:10px 0">No payment in these dates.</div>';
+        tab = '<div class="kr-2d"><div><div class="kr-h5">Week by week (Mon–Sun)</div>' + wtab + '</div><div><div class="kr-h5">Payments in these dates</div>' + fl + ptab + '</div></div>'; fl = '';
+        note = 'From PathConnect — counted only after the accountant approves, by payment date. Target = the person\'s ₹ / week in PathConnect ▸ Team & Settings.';
+      } else if(x.team){
+        var TL = ((R2.kra && R2.kra.team) || []).slice().sort(function(a, b){ return (b.score == null ? -1 : b.score) - (a.score == null ? -1 : a.score); });
+        csv = [['Person', 'Role', 'Score']].concat(TL.map(function(m3){ return [m3.name, m3.role, m3.score == null ? '' : m3.score]; }));
+        tab = '<div class="kr-fl"><span class="kr-c" style="margin-left:auto" onclick="__kraDCsv()">⬇ Excel</span></div><table class="kr-t"><tr><th>Person</th><th>Role</th><th style="text-align:right">Score</th></tr>' + TL.map(function(m3){ return '<tr style="cursor:pointer" onclick="openKraPerson(\'' + E(m3.empId) + '\')"><td><b>' + E(m3.name) + '</b></td><td class="kr-mut">' + E(m3.role || '') + '</td><td style="text-align:right;font-weight:800;color:' + col(m3.score) + '">' + (m3.score == null ? '— not scored' : m3.score + ' · ' + E(lab(m3.score))) + '</td></tr>'; }).join('') + '</table>';
+        note = 'Team average = the month score of the people who report to ' + E(String(r.name || '').split(' ')[0]) + ' (not-scored people left out).';
+      } else {
+        var SS = srcsOfP(x), LA = (M.activity || []).filter(function(a){ var dd = String(a.at).slice(0, 10); return dd >= from && dd <= to && (a.tags || []).some(function(t3){ return (t3.src && SS.indexOf(t3.src) >= 0) || String(t3.t || '').indexOf('→ ' + nm) >= 0; }); });
+        csv = [['When', 'What', 'Details', 'Counted in']].concat(LA.map(function(a){ return [a.at, a.title, a.sub || '', (a.tags || []).map(function(t3){ return t3.t; }).join(' | ')]; }));
+        tab = '<div class="kr-fl"><span class="kr-mut">' + LA.length + ' lines</span><span class="kr-c" style="margin-left:auto" onclick="__kraDCsv()">⬇ Excel</span></div>' + (LA.length ? '<table class="kr-t"><tr><th>Date</th><th>What</th><th>Counted in</th></tr>' + cut(LA).map(function(a){ return '<tr><td style="white-space:nowrap">' + E(dLab(String(a.at).slice(0, 10))) + '</td><td><b>' + E(a.title) + '</b>' + (a.sub ? '<div class="kr-mut">' + E(a.sub) + '</div>' : '') + '</td><td>' + (a.tags || []).map(function(t3){ return '<span class="kr-tg ' + (t3.k === 'amt' ? 'amt' : 'ok') + '">' + E(t3.t) + '</span>'; }).join('') + '</td></tr>'; }).join('') + '</table>' + more(LA.length)
+          : '<div class="kr-mut" style="padding:10px 0">' + ((M.appMsg && Object.keys(M.appMsg).length) ? E(Object.keys(M.appMsg).map(function(k){ return M.appMsg[k]; }).join(' · ')) : 'This app sends no line-by-line list yet — the box shows its total.') + '</div>');
+        note = x.monthOnly && RR ? 'The box shows the month total — this app does not send day-by-day numbers.' : '';
+      }
+      K.dCsv = [E(String(r.name || 'person').replace(/\s+/g, '-')) + '-' + nm.replace(/\s+/g, '-') + '-' + from + '_' + to + '.csv', csv];
+      return '<div class="kr-card kr-det"><div class="kr-h"><b style="font-size:16px">' + E(nm) + ' — every line · ' + E(rgL) + '</b>' + close + '</div>' + top + fl + tab + (note ? '<div class="kr-mut" style="margin-top:8px">' + note + '</div>' : '') + '</div>';
     }
+    /* ===== v518: calendar by week + report card ===== */
+    function weekCal(){
+      var M1 = kpOne && kpOne.ok ? kpOne : null; if(!M1) return '<div class="kr-mut">Loading…</div>';
+      var mFrom = ymSel + '-01', mTo = mEnd(ymSel), w0 = monday(mFrom), hh = '<div class="kr-wcal"><div class="kr-wh" style="text-align:left">WEEK</div>' + ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(function(d){ return '<div class="kr-wh">' + d + '</div>'; }).join('') + '<div class="kr-wh" style="text-align:left">WEEK RESULT</div>';
+      var pcP = parts0.filter(function(z){ return isPcMoney(z); })[0], n = 0;
+      for(var ws = w0; ws <= mTo; ws = dAdd(ws, 7)){
+        n++; var we = dAdd(ws, 6), a = ws < mFrom ? mFrom : ws, b = we > mTo ? mTo : we, inR = !RG.month && RG.from === a && RG.to === b;
+        hh += '<div class="kr-wl' + (inR ? ' kr-wsel' : '') + '" onclick="__kraRange(\'pick\',\'' + a + '\',\'' + b + '\')">Week ' + n + '<span>' + E(rLab(a, b)) + '</span></div>';
+        for(var i = 0; i < 7; i++){
+          var d = dAdd(ws, i);
+          if(d < mFrom || d > mTo){ hh += '<div class="kr-wd" style="background:none"></div>'; continue; }
+          var J = (M1.tasks || []).filter(function(z){ return String(z.due).slice(0, 10) === d && z.st !== 'not due yet'; }), o2 = J.filter(function(z){ return z.st === 'on time'; }).length;
+          var st = (M1.attendance || {})[d] || '', sun = new Date(d + 'T00:00:00').getDay() === 0, fut = d > t, pc2 = J.length ? Math.round(o2 * 100 / J.length) : null;
+          var bg = fut ? ['#f6f7f9', '#b0b6be'] : pc2 == null ? (st === 'present' ? ['#eef8f1', '#1e6b3f'] : (st === 'half' || st === 'halfLate') ? ['#fff6e3', '#8a4b00'] : st === 'absent' ? ['#fde8e8', '#b3261e'] : ['#eef0f3', '#7a8494']) : pc2 >= 80 ? ['#e2f4e8', '#1e6b3f'] : pc2 >= 50 ? ['#ffe7b8', '#8a4b00'] : ['#fddcdc', '#b3261e'];
+          var sm = fut ? '' : pc2 != null ? pc2 + '%' : (st === 'present' ? 'in' : (st === 'half' || st === 'halfLate') ? '½ day' : st === 'absent' ? 'absent' : st === 'leave' ? 'leave' : sun ? 'off' : '');
+          hh += '<div class="kr-wd' + (!RG.month && d >= RG.from && d <= RG.to ? ' kr-win' : '') + '" style="background:' + bg[0] + ';color:' + bg[1] + '" title="' + E(dLab(d) + (J.length ? ' · ' + o2 + ' of ' + J.length + ' jobs on time' : '') + (st ? ' · ' + st : '')) + '" onclick="__kraRange(\'pick\',\'' + d + '\',\'' + d + '\')">' + Number(d.slice(8)) + '<small>' + sm + '</small></div>';
+        }
+        if(a > t){ hh += '<div class="kr-ws kr-mut">not started</div>'; continue; }
+        var WR = partsRange(parts0, M1, a, b, t), wp = pcP ? WR.parts.filter(function(z){ return isPcMoney(z); })[0] : null;
+        var wkJ = (M1.tasks || []).filter(function(z){ var dd = String(z.due).slice(0, 10); return dd >= a && dd <= b && z.st !== 'not due yet'; }), wkO = wkJ.filter(function(z){ return z.st === 'on time'; }).length;
+        hh += '<div class="kr-ws' + (inR ? ' kr-wsel' : '') + '" onclick="__kraRange(\'pick\',\'' + a + '\',\'' + b + '\')"><b style="font-size:16px;color:' + col(WR.score) + '">' + WR.score + '</b> ' + E(lab(WR.score) || '') +
+          (wp ? '<br>' + fmn(wp.val || 0, true) + (wp.wkTarget ? ' / ' + fmn(wp.wkTarget, true) + ' wk' : '') : '') + '<br><span class="kr-mut">jobs on time ' + wkO + '/' + wkJ.length + '</span></div>';
+      }
+      return hh + '</div>';
+    }
+    function reportCard(){
+      if(!(kp && kp.ok)) return '<div class="kr-mut">Loading…</div>';
+      var tw2 = 0; parts.forEach(function(z){ if(!z.na) tw2 += z.w; }); tw2 = tw2 || 100;
+      var prev = null;
+      if(!RG.month){ var len = dDays(RG.from, RG.to), pf = dAdd(RG.from, -len), pt = dAdd(RG.from, -1), Mp = kpMerge({from:pf, to:pt}); if(Mp && Mp.ok) prev = partsRange(parts0, Mp, pf, pt, t).score; }
+      var bits = [];
+      parts.forEach(function(z){ var n2 = shortN(z.name);
+        if(z.na) return;
+        if(z.work){ var W = z.work; if(!W.g) bits.push(n2 + ': nothing due'); else bits.push(n2 + ': ' + W.d + ' of ' + W.g + ' done' + (W.late ? ' (' + W.late + ' late)' : '') + (W.nd ? ', ' + W.nd + ' not done' : '')); }
+        else if(isAtt(z)){ var AA = z.attR; if(AA) bits.push('came ' + (AA.full + AA.half) + ' of ' + AA.wd + ' days' + (AA.half ? ', ' + AA.half + ' half day' + (AA.half > 1 ? 's' : '') : '')); else if(R2.attDays) bits.push('attendance ' + Math.round(z.pct || 0) + '%'); }
+        else if(isMoney(z)) bits.push(fmn(typeof z.val === 'number' ? z.val : 0, true) + (z.tgt ? ' of ' + fmn(z.tgt, true) : '') + ' ' + n2.toLowerCase());
+      });
+      var vb = sc >= 75 ? '#e7f6ec' : sc >= 35 ? '#fff1d6' : '#fdecec';
+      var verdict = '<div class="kr-verd" style="background:' + vb + '"><b>' + E(rgL) + ' · Score ' + (sc == null ? '—' : sc) + ' · ' + E(lab(sc) || '—') + '</b>' + (prev != null ? ' (before: ' + prev + ' ' + (sc >= prev ? '▲ +' + (sc - prev) : '▼ ' + (sc - prev)) + ')' : '') + '. ' + E(bits.join('; ')) + '.</div>';
+      var rows = parts.filter(function(z){ return !z.na; }).map(function(z){ var n2 = shortN(z.name), dn = '', lt = '', ms = '';
+        if(z.work){ dn = z.work.d; lt = z.work.late; ms = z.work.nd; }
+        else if(isAtt(z) && z.attR){ dn = z.attR.full + z.attR.half + ' days'; lt = z.attR.half + ' half'; ms = z.attR.ab; }
+        else if(isAtt(z)){ dn = Math.round(z.pct || 0) + '%'; lt = ''; ms = ''; }
+        else if(isMoney(z)){ dn = fmn(typeof z.val === 'number' ? z.val : 0, true); lt = '—'; ms = z.tgt ? fmn(Math.max(0, z.tgt - (z.val || 0)), true) + ' to go' : '—'; }
+        else if(z.team){ dn = z.pct == null ? '—' : Math.round(z.pct); lt = '—'; ms = '—'; }
+        else { dn = fmn(z.val); lt = '—'; ms = z.tgt ? 'of ' + fmn(z.tgt) : '—'; }
+        return '<tr><td>' + E(n2) + '</td><td style="text-align:right">' + dn + '</td><td style="text-align:right;color:#8a4b00;font-weight:800">' + lt + '</td><td style="text-align:right;color:#b3261e;font-weight:800">' + ms + '</td><td style="text-align:right;font-weight:800;color:' + (z.pts ? '#1e7a45' : '#b3261e') + '">' + (z.pts || 0) + ' / ' + Math.round(z.w / tw2 * 1000) / 10 + '</td></tr>'; }).join('');
+      return verdict + '<table class="kr-t"><tr><th>Part</th><th style="text-align:right">Done</th><th style="text-align:right">Late</th><th style="text-align:right">Missed</th><th style="text-align:right">Points</th></tr>' + rows + '<tr><td><b>Total</b></td><td></td><td></td><td></td><td style="text-align:right"><b>' + (sc == null ? '—' : sc) + ' / 100</b></td></tr></table>';
+    }
+    h += '<div class="kr-card"><div class="kr-h"><b>📅 Calendar by week + report card · ' + E(mLab(ymSel)) + '</b><span class="kr-mut">tap a week or a day → the date box changes</span></div><div class="kr-wr"><div style="overflow-x:auto">' + weekCal() + '</div><div>' + reportCard() + '</div></div>' +
+      '<div class="kr-mut" style="margin-top:8px">Day colour = jobs on time that day (green 80%+ · yellow 50–79% · red below 50%); no jobs → attendance colour. Week result = score for that week with these weights.</div></div>';
     /* v506: every job of the month (MIS tasks, checklists, visits, calls, follow-ups, approvals …) — given · done · on time · late · % not done · % not on time */
-    var bt = (kp && kp.ok && kp.byType) || [], T0 = {g:0, d:0, o:0, late:0, nd:0, nyd:0}; bt.forEach(function(b){ ['g', 'd', 'o', 'late', 'nd', 'nyd'].forEach(function(k4){ T0[k4] += b[k4] || 0; }); });
+    var inRg = function(d){ d = String(d || '').slice(0, 10); return d >= RG.from && d <= RG.to; };   /* v518: lists follow the date box */
+    var tasksR = (kp && kp.ok && kp.tasks || []).filter(function(z){ return inRg(z.due); });
+    var bt = (function(){ if(!(kp && kp.ok)) return []; var by = {}; tasksR.forEach(function(z){ var b = by[z.type] = by[z.type] || {type:z.type, name:z.typeName, part:z.part, g:0, d:0, o:0, late:0, nd:0, nyd:0};
+      if(z.st === 'not due yet'){ b.nyd++; return; } b.g++; if(z.st === 'on time'){ b.d++; b.o++; } else if(z.st === 'late'){ b.d++; b.late++; } else b.nd++; });
+      return Object.keys(by).map(function(k){ return by[k]; }).sort(function(a, b){ return b.g - a.g; }); })(), T0 = {g:0, d:0, o:0, late:0, nd:0, nyd:0}; bt.forEach(function(b){ ['g', 'd', 'o', 'late', 'nd', 'nyd'].forEach(function(k4){ T0[k4] += b[k4] || 0; }); });
     var pp = function(a, b){ return b ? Math.round(a * 100 / b) + '%' : '—'; };
     if(!(kp && kp.ok)){ T0 = {g:'…', d:'…', o:'…', late:'…', nd:0, nyd:0}; pp = function(){ return '…'; }; }   /* v512: still loading — not 0 */
-    h += '<div class="kr-card kr-ts"><div><small>ALL WORK · ' + MN[Number(ymSel.slice(5, 7)) - 1].toUpperCase() + '</small><span class="kr-mut">tasks, visits, calls, follow-ups, approvals — every app</span></div><div><small>DUE</small><b>' + T0.g + '</b></div><div><small>DONE</small><b>' + T0.d + '</b></div><div><small>ON TIME</small><b style="color:#1e6b3f">' + T0.o + '</b></div><div><small>LATE</small><b style="color:#8a4b00">' + T0.late + '</b></div><div><small>% NOT DONE</small><b style="color:' + (T0.nd ? '#b3261e' : '#1e6b3f') + '">' + pp(T0.nd, T0.g) + '</b></div><div><small>% NOT ON TIME</small><b style="color:' + (T0.nd + T0.late ? '#b3261e' : '#1e6b3f') + '">' + pp(T0.nd + T0.late, T0.g) + '</b></div></div>';
+    h += '<div class="kr-card kr-ts"><div><small>ALL WORK · ' + E(rgL.toUpperCase()) + '</small><span class="kr-mut">tasks, visits, calls, follow-ups, approvals — every app</span></div><div><small>DUE</small><b>' + T0.g + '</b></div><div><small>DONE</small><b>' + T0.d + '</b></div><div><small>ON TIME</small><b style="color:#1e6b3f">' + T0.o + '</b></div><div><small>LATE</small><b style="color:#8a4b00">' + T0.late + '</b></div><div><small>% NOT DONE</small><b style="color:' + (T0.nd ? '#b3261e' : '#1e6b3f') + '">' + pp(T0.nd, T0.g) + '</b></div><div><small>% NOT ON TIME</small><b style="color:' + (T0.nd + T0.late ? '#b3261e' : '#1e6b3f') + '">' + pp(T0.nd + T0.late, T0.g) + '</b></div></div>';
     if(bt.length) h += '<div class="kr-card"><table class="kr-t"><tr><th>Work type</th><th>Counts in</th><th>Due</th><th>Done</th><th>On time</th><th>Late</th><th>Not done</th><th>% not done</th><th>% not on time</th><th>Not due yet</th></tr>' + bt.map(function(b){
       return '<tr style="cursor:pointer" onclick="__kraAf(\'t:' + E(b.type) + '\')"><td><b>' + E(b.name) + '</b></td><td>' + (b.part ? '<span class="kr-tg ok">' + E(b.part) + '</span>' : '<span class="kr-tg no">info only</span>') + '</td><td>' + b.g + '</td><td>' + b.d + '</td><td>' + b.o + '</td><td>' + b.late + '</td><td>' + b.nd + '</td><td style="color:' + (b.nd ? '#b3261e' : '#1e6b3f') + ';font-weight:800">' + pp(b.nd, b.g) + '</td><td style="color:' + (b.nd + b.late ? '#b3261e' : '#1e6b3f') + ';font-weight:800">' + pp(b.nd + b.late, b.g) + '</td><td class="kr-mut">' + b.nyd + '</td></tr>'; }).join('') +
       '</table><div class="kr-mut" style="margin-top:6px">Tap a row → its jobs below. % not done = not done ÷ due · % not on time = (late + not done) ÷ due · 0% is best.</div></div>';
     /* activity with status + credit */
-    var acts = (kp && kp.ok && kp.activity) || [], typeOfAct = function(a){ var m2 = /^([^—]+) — /.exec(a.title || ''); return a.f === 'mis.att' ? 'att' : a.f === 'work' ? (m2 ? m2[1].trim() : 'Work') : 'other'; };
+    var acts = ((kp && kp.ok && kp.activity) || []).filter(function(a){ return inRg(a.at); }), typeOfAct = function(a){ var m2 = /^([^—]+) — /.exec(a.title || ''); return a.f === 'mis.att' ? 'att' : a.f === 'work' ? (m2 ? m2[1].trim() : 'Work') : 'other'; };
     var tyN = {}; (kp && kp.ok && kp.tasks || []).forEach(function(tk2){ tyN[tk2.type] = tk2.typeName; });
     var fl = [['all', 'All', acts.length]];
     bt.forEach(function(b){ var n = acts.filter(function(a){ return a.f === 'work' && String(a.title || '').indexOf(b.name + ' — ') === 0; }).length; if(n) fl.push(['t:' + b.type, b.name, n]); });
@@ -328,7 +551,7 @@
     var TC = {ok:'kr-tg ok', amt:'kr-tg amt', att:'kr-tg att', bad:'kr-tg bad', no:'kr-tg no', late:'kr-tg late'};
     var stTag = function(a){ var s = a.st; if(!s) return ''; var c3 = s === 'on time' || s === 'full' ? 'ok' : s === 'late' || s === 'half' ? 'late' : s === 'not done' ? 'bad' : 'no'; return '<span class="kr-tg ' + c3 + '">' + E(s === 'full' ? 'Full day' : s === 'half' ? 'Half day' : s.charAt(0).toUpperCase() + s.slice(1)) + '</span>'; };
     var crd = function(v){ return v == null ? '—' : v === 1 ? '1' : v === 0 ? '0' : half(v); };
-    var ac = '<div class="kr-card"><div class="kr-h"><b>All activity — ' + mLab(ymSel) + '</b><span class="kr-mut">' + acts.length + ' lines · <span class="kr-c" id="krCsv" style="padding:3px 9px">⬇ Excel</span></span></div>' +
+    var ac = '<div class="kr-card"><div class="kr-h"><b>All activity — ' + E(rgL) + '</b><span class="kr-mut">' + acts.length + ' lines · <span class="kr-c" id="krCsv" style="padding:3px 9px">⬇ Excel</span></span></div>' +
       (kp && kp.ok ? '<div class="kr-fl">' + fl.map(function(f){ return '<span class="kr-c' + (K.af === f[0] ? ' on' : '') + '" onclick="__kraAf(\'' + E(f[0]) + '\')">' + E(f[1]) + ' ' + f[2] + '</span>'; }).join('') + '</div>' +
         (shown.length ? '<div style="overflow-x:auto"><table class="kr-t kr-at"><tr><th style="width:84px">Date</th><th>What</th><th>Status</th><th>Counted in</th><th style="text-align:right">Credit</th></tr>' + shown.slice(0, K.showAll ? 800 : 40).map(function(a){
           return '<tr><td style="white-space:nowrap;color:#777">' + E(dmon(String(a.at).slice(0, 10)) + ' ' + String(a.at).slice(11, 16)) + '</td><td><b>' + E(a.title) + '</b>' + (a.sub ? '<div class="kr-mut">' + E(a.sub) + '</div>' : '') + '</td><td>' + stTag(a) + '</td><td>' + (a.tags || []).map(function(t2){ return '<span class="' + (TC[t2.k] || TC.no) + '">' + E(t2.t) + '</span>'; }).join('') + '</td><td style="text-align:right;font-weight:800">' + crd(a.credit) + '</td></tr>'; }).join('') + '</table></div>' +
@@ -336,10 +559,10 @@
         (kp.appMsg && Object.keys(kp.appMsg).length ? '<div class="kr-mut" style="margin-top:8px">ⓘ ' + Object.keys(kp.appMsg).map(function(k2){ return E(kp.appMsg[k2]); }).join(' · ') + '</div>' : '')
       : (kp && !kp.ok ? '<div class="kr-mut" style="color:#DA1017">' + E(kp.error) + ' <span class="kr-c" onclick="__kraRetry()" style="color:#16202c">↻ Try again</span></div>' : '<div class="kr-mut" style="margin-top:6px">Loading the activity of ' + mLab(ymSel) + '…</div>')) + '</div>';
     /* every job of the month with the part it counts in */
-    var tl = (kp && kp.ok && kp.tasks) || [], TS = {'on time':'ok', 'late':'late', 'not done':'bad', 'not due yet':'no'};
+    var tl = tasksR, TS = {'on time':'ok', 'late':'late', 'not done':'bad', 'not due yet':'no'};
     var tc = {}; tl.forEach(function(q){ tc[q.st] = (tc[q.st] || 0) + 1; });
     var tshown = tl.filter(function(q){ return K.tf === 'all' || q.st === K.tf; });
-    var tk = '<div class="kr-card"><div class="kr-h"><b>All work — ' + mLab(ymSel) + '</b><span class="kr-mut">' + tl.length + ' jobs</span></div>' +
+    var tk = '<div class="kr-card"><div class="kr-h"><b>All work — ' + E(rgL) + '</b><span class="kr-mut">' + tl.length + ' jobs</span></div>' +
       (kp && kp.ok ? '<div class="kr-fl">' + [['all', 'All', tl.length]].concat(['on time', 'late', 'not done', 'not due yet'].filter(function(k3){ return tc[k3]; }).map(function(k3){ return [k3, k3.charAt(0).toUpperCase() + k3.slice(1), tc[k3]]; })).map(function(f){ return '<span class="kr-c' + (K.tf === f[0] ? ' on' : '') + '" onclick="__kraTf(\'' + f[0] + '\')">' + f[1] + ' ' + f[2] + '</span>'; }).join('') + '</div>' +
         (tshown.length ? '<table class="kr-t"><tr><th>Job</th><th>Due</th><th>Status</th><th>Counts in</th><th style="text-align:right">Credit</th></tr>' + tshown.slice(0, K.showAllT ? 600 : 40).map(function(q){
           return '<tr><td><span class="kr-tg no" style="margin-bottom:2px">' + E(q.typeName || q.type) + '</span><br><b>' + E(q.title) + '</b>' + (q.done ? '<div class="kr-mut">done ' + E(dmon(q.done.slice(0, 10)) + ' ' + q.done.slice(11, 16)) + '</div>' : '') + '</td><td style="white-space:nowrap">' + E(String(q.due).length > 10 ? dmon(q.due.slice(0, 10)) + ' ' + q.due.slice(11, 16) : dmon(q.due)) + '</td><td><span class="kr-tg ' + (TS[q.st] || 'no') + '">' + E(q.st) + '</span></td><td>' + (q.part ? '<b>' + E(q.part) + '</b>' : '<span class="kr-mut">info only</span>') + '</td><td style="text-align:right;font-weight:800">' + crd(q.credit) + '</td></tr>'; }).join('') + '</table>' +
