@@ -155,6 +155,7 @@ REQUIRED_FIXES = [
     ("data-act=\"askApps\"",           "v513 KRA weights: Ask the apps again — kraw.js"),
     ("id=\"krQ\"",                     "v514 KRA & KPI name search — kra.js"),
     ("window.__cntOpen",               "v516 Nakoda Content in the MIS — cntlink.js"),
+    ("kr-click",                       "v520 KRA click a box = details below — kra.js"),
     ("window.__kraRange",              "v518 KRA date box + tap-a-box details + week calendar — kra.js"),
     ("function tmode(x)",              "v512 target from the app / one number — kraw.js"),
     ("function createOwn()",           "v508 KRA by person name (own KRA + people in a KRA) — kraw.js"),
