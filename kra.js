@@ -1,3 +1,4 @@
+/* ==== kra.js ============================================================== */
 /* ============================================================================================
  *  Nakoda MIS — KRA & KPI page (menu tab, like Leave / Training)                    kra.js   v499 (person page: month, KRA boxes, all activity with counted-in, tasks, attendance) · v498 (role KRA weights + grades from ⚖ KRA weights; v481)
  *  · Every person — profile cards: photo (or initials), score ring, Excellent / Good / Average / Poor, system chip.
@@ -284,6 +285,42 @@
   function shortN(n){ return String(n || '').split(' (')[0]; }
   function srcsOfP(x){ return (x.srcs && x.srcs.length ? x.srcs : [x.src]).map(function(s){ return String(s || ''); }); }
   function isAttP(x){ return srcsOfP(x).some(function(s){ return s === 'mis.att'; }); }
+  function isCnt(x){ return srcsOfP(x).some(function(s){ return /^cnt\./.test(s); }) && !x.work; }   /* v521 */
+  function cntRange(x, M, from, to){
+    var CT = (M && M.appExtra && M.appExtra.cnt && M.appExtra.cnt.target) || {reels:3, posts:3}, ss = srcsOfP(x), hR = ss.indexOf('cnt.reels') >= 0, hP = ss.indexOf('cnt.posts') >= 0, r = 0, p = 0;
+    ((M && M.activity) || []).forEach(function(a){ var d = String(a.at).slice(0, 10); if(a.app !== 'cnt' || d < from || d > to) return; (a.tags || []).forEach(function(g){ if(g.k !== 'ok') return; if(g.src === 'cnt.reels' && hR) r++; if(g.src === 'cnt.posts' && hP) p++; }); });
+    var dd = Math.max(0, dDays(from, to)), rt = hR ? Math.round((Number(CT.reels) || 0) / 7 * dd) : 0, pt = hP ? Math.round((Number(CT.posts) || 0) / 7 * dd) : 0;
+    return {r:r, p:p, rt:rt, pt:pt, hR:hR, hP:hP, wr:Number(CT.reels) || 0, wp:Number(CT.posts) || 0};
+  }
+  /* v531 — any app that sends day-by-day lines (Phlebo Visit, …): count its numbers for ANY dates from those lines */
+  function appSrcs(x){ return srcsOfP(x).filter(function(s){ return s && !/^(mis|pc|cnt)\./.test(s); }); }
+  function appTally(M, S, from, to){
+    var T = {ok:0, bad:0, no:0, amt:0, n:0, day:{}};
+    ((M && M.activity) || []).forEach(function(a){ var d = String(a.at || '').slice(0, 10); if(d < from || d > to) return;
+      (a.tags || []).forEach(function(g){ if(!g || S.indexOf(g.src) < 0) return; var D = T.day[d] || (T.day[d] = {ok:0, bad:0, no:0, amt:0}); T.n++;
+        if(g.k === 'amt'){ var m = /₹([\d,]+)/.exec(g.t || ''), v = m ? Number(m[1].replace(/,/g, '')) : 0; T.amt += v; D.amt += v; }
+        else if(g.k === 'ok'){ T.ok++; D.ok++; } else if(g.k === 'bad'){ T.bad++; D.bad++; } else if(g.k === 'no'){ T.no++; D.no++; } }); });
+    return T;
+  }
+  function appRange(x, M, from, to){
+    var S = appSrcs(x); if(!S.length) return null;
+    var ym = from.slice(0, 7), Mo = appTally(M, S, ym + '-01', mEnd(ym)), R = appTally(M, S, from, to);
+    if(!Mo.n && !R.n) return null;                                                   /* the app sends no lines → month total as before */
+    var money = Mo.amt > 0 || R.amt > 0 || /amount|resell|₹|amt|revenue|collection/i.test(String(x.name || '')) || S.some(function(s){ return /\.(amount|resell|amt|revenue|campAmt)$/i.test(s); });
+    var mt = Number(x.tgt) || 0, near = function(a, b){ return Math.abs(a - b) <= Math.max(1, b * 0.03); };
+    var kind = money ? 'money' : (/on ?time|%/i.test(String(x.name || '')) || S.some(function(s){ return /ontime|pct|rate/i.test(s); }) || (mt && near(mt, Mo.ok + Mo.bad) && Mo.bad)) ? 'ratio' : (mt && near(mt, Mo.ok + Mo.no)) ? 'given' : 'own';
+    var dm = dDays(ym + '-01', mEnd(ym)), dd = Math.max(0, dDays(from, to)), y = {val:0, tgt:0, kind:kind};
+    if(kind === 'money'){ y.val = R.amt; y.tgt = mt ? Math.round(mt * dd / dm) : 0; }
+    else if(kind === 'ratio'){ y.val = R.ok; y.tgt = R.ok + R.bad; y.late = R.bad; }
+    else if(kind === 'given'){ y.val = R.ok; y.tgt = R.ok + R.no; }
+    else { y.val = R.ok; y.tgt = mt ? Math.round(mt * dd / dm * 10) / 10 : 0; }
+    y.pct = y.tgt > 0 ? Math.max(0, Math.min(100, y.val * 100 / y.tgt)) : null;
+    y.why = y.tgt > 0 ? '' : (kind === 'ratio' || kind === 'given' ? 'nothing in these dates' : 'no target set');
+    y.monthTgt = mt;
+    if(dd <= 31){ y.days = []; for(var d = from; d <= to; d = dAdd(d, 1)){ var D = R.day[d] || {ok:0, bad:0, no:0, amt:0};
+      y.days.push({d:d, v:kind === 'money' ? D.amt : kind === 'ratio' ? (D.ok + D.bad ? Math.round(D.ok * 100 / (D.ok + D.bad)) : null) : D.ok, sub:kind === 'ratio' ? D.ok + ' of ' + (D.ok + D.bad) + ' on time' : ''}); } }
+    return y;
+  }
   function isPcMoney(x){ return srcsOfP(x).some(function(s){ return /^pc\./.test(s); }) && !x.work; }
   function payLines(M, from, to){ return ((M && M.activity) || []).filter(function(a){ var d = String(a.at).slice(0, 10); return a.app === 'pc' && /^Payment /.test(a.title || '') && d >= from && d <= to; })
     .map(function(a){ var am = /₹([\d,]+)/.exec(a.sub || ''), st = /^Payment approved/.test(a.title) ? 'approved' : /^Payment waiting/.test(a.title) ? 'waiting' : 'rejected';
@@ -304,7 +341,11 @@
       var v = 0; payLines(M, from, to).forEach(function(p){ if(p.st === 'approved') v += p.amt; });
       var wk = M.appExtra.pc.target || 0, tg = wk ? Math.round(wk / 7 * Math.max(0, dDays(from, to))) : 0;   /* v519: target for ALL the picked dates (full week = weekly target), not cut at today */
       y.val = v; y.tgt = tg; y.pct = tg ? Math.min(100, v * 100 / tg) : null; y.why = tg ? '' : 'no weekly target in PathConnect'; y.wkTarget = wk;
-    } else y.monthOnly = true;
+    } else if(isCnt(x) && M && M.appExtra && M.appExtra.cnt){                     /* v521: Nakoda Content reels / posts for these dates */
+      var CS = cntRange(x, M, from, to); y.cntS = CS; y.val = CS.r + CS.p; y.tgt = CS.rt + CS.pt;
+      y.pct = y.tgt ? Math.min(100, y.val * 100 / y.tgt) : null; y.why = y.tgt ? '' : 'no weekly target in Nakoda Content';
+    } else { var AP = appRange(x, M, from, to);                                     /* v531: Phlebo Visit & co. — counted for these dates from the app's lines */
+      if(AP){ y.val = AP.val; y.tgt = AP.tgt; y.pct = AP.pct; y.why = AP.why; y.days = AP.days; y.akind = AP.kind; y.aLate = AP.late; y.monthTgt = AP.monthTgt; } else y.monthOnly = true; }
     return y;
   }
   function partsRange(parts, M, from, to, t){
@@ -352,6 +393,8 @@
     var half = function(v){ return v === 0.5 ? '½' : v === 0.25 ? '¼' : String(v); };
     var parts0 = parts, RR = null;                                                /* v518: the dates in the date box */
     if(!RG.month && kp && kp.ok){ RR = partsRange(parts0, kp, RG.from, RG.to, t); parts = RR.parts; }
+    else if(kp && kp.ok && kp.appExtra && kp.appExtra.cnt) parts = parts.map(function(x){ if(!isCnt(x)) return x; var z = Object.assign({}, x); z.cntS = cntRange(x, kp, RG.from, RG.to > t ? t : RG.to); return z; });   /* v521: whole month — split the server number into reels / posts */
+    if(!RR && kp && kp.ok) parts = parts.map(function(x){ if(x.work || x.na || x.team || isAttP(x) || isPcMoney(x) || isCnt(x)) return x; var AP = appRange(x, kp, RG.from, RG.to); if(!AP || !AP.days) return x; var z = Object.assign({}, x); z.days = AP.days; z.akind = AP.kind; return z; });   /* v531: month — day bars too */
     var scR = RR ? RR.score : R2.own, rgL = RG.month ? mLab(ymSel) : rLab(RG.from, RG.to);
     var PC = ['#2f6fdb', '#5b8def', '#7a9ff2', '#98b4f5', '#b6c9f8', '#c9d6fa'], tw = 0; parts.forEach(function(x){ if(!x.na) tw += x.w; }); tw = tw || 100;
     var AR = (kp && kp.attRule) || (R2.kra && R2.kra.att && R2.kra.att.rule) || {grace:15, half:0.5};
@@ -380,6 +423,9 @@
         if(kp && kp.ok && kp.attendance){ var cf = 0, ch = 0, ca = 0; Object.keys(kp.attendance).forEach(function(d4){ if(d4 > t) return; var s4 = kp.attendance[d4]; if(s4 === 'present') cf++; else if(s4 === 'half' || s4 === 'halfLate') ch++; else if(s4 === 'absent') ca++; }); full = cf; hd = ch; ab = ca; }   /* v514: real days from the calendar (full + half + absent add up) */
         big = String(R2.attDays[0]).replace('.5', '½') + ' <span class="kr-of">of ' + R2.attDays[1] + ' days</span>'; ch = '<span class="kr-tg ok">' + full + ' full</span><span class="kr-tg late">' + hd + ' half day</span><span class="kr-tg bad">' + ab + ' absent</span>';
         if(R2.attDays[1]) calc = '(' + full + (hd ? ' + ' + hd + '×' + half(AR.half == null ? 0.5 : AR.half) : '') + ') ÷ ' + R2.attDays[1] + ' = ' + (x.pct == null ? '—' : Math.round(x.pct)) + '%'; }
+      else if(x.cntS){ var CS = x.cntS; big = fmn(typeof x.val === 'number' ? x.val : 0) + ' <span class="kr-of">of ' + fmn(x.tgt || 0) + '</span>';   /* v521 */
+        ch = (CS.hR ? '<span class="kr-tg ' + (CS.r >= CS.rt && CS.rt ? 'ok' : 'late') + '">🎬 ' + CS.r + ' / ' + CS.rt + ' reels</span>' : '') + (CS.hP ? '<span class="kr-tg ' + (CS.p >= CS.pt && CS.pt ? 'ok' : 'late') + '">🖼 ' + CS.p + ' / ' + CS.pt + ' posts</span>' : '');
+        calc = 'target ' + [CS.hR ? CS.wr + ' reels' : '', CS.hP ? CS.wp + ' posts' : ''].filter(String).join(' + ') + ' a week' + (x.pct == null ? '' : ' → ' + Math.round(x.pct) + '%'); }
       else if(x.team){ big = x.pct == null ? '—' : Math.round(x.pct) + ' <span class="kr-of">team average</span>'; sub = (x.teamN || 0) + ' people scored · not-scored people left out'; }
       else if(m){ big = fmn(typeof x.val === 'number' ? x.val : 0, true) + (x.tgt ? ' <span class="kr-of">of ' + fmn(x.tgt, true) + '</span>' : ''); sub = grey ? E(x.why || '') : Math.round(x.pct) + '% of target';
         var PX = kp && kp.ok && kp.appExtra && kp.appExtra.pc, isPc = (x.srcs && x.srcs.length ? x.srcs : [x.src]).some(function(s3){ return /^pc\./.test(String(s3 || '')); });
@@ -388,8 +434,19 @@
       else { big = typeof x.val === 'number' && x.tgt ? fmn(x.val) + ' <span class="kr-of">of ' + fmn(x.tgt) + '</span>' : fmn(x.val); sub = grey ? E(x.why || '') : (x.tgt ? Math.round(x.pct) + '% of target' : ''); }
       var from = (x.srcs && x.srcs.length ? x.srcs : [x.src]).map(function(s){ var a = String(s || '').split('.'); return a[0] === 'mis' ? (a[1] === 'w' ? ({sales:'Nakoda Sales', crm:'Nakoda CRM', pc:'PathConnect', mkt:'Marketing', acc:'Accounts', phlebo:'Phlebo app', cnt:'Content'}[a[2]] || 'MIS') : 'MIS') : (APPC[a[0]] ? APPC[a[0]][0] : a[0]); }).filter(function(v, i, z){ return z.indexOf(v) === i; }).join(' + ');
       if(x.monthOnly && RR) sub = (sub ? sub + '<br>' : '') + '<span style="color:#8a4b00">month total — this app sends no day-by-day list</span>';
+      if(RR && x.akind && !x.monthOnly){   /* v531 */
+        if(x.akind === 'ratio') sub = x.pct == null ? E(x.why || '') : Math.round(x.pct) + '% on time · ' + (x.aLate || 0) + ' late';
+        else if(x.pct != null) sub = Math.round(x.pct) + '% of the target for these dates' + (x.monthTgt && (x.akind === 'money' || x.akind === 'own') ? '<br><span class="kr-mut">month target ' + fmn(x.monthTgt, x.akind === 'money') + ' cut to ' + dDays(RG.from, RG.to) + ' days</span>' : '');
+      }
+      var bars = '';
+      if(x.days && x.days.length > 1 && x.days.length <= 31){   /* v531: one bar per day — tap a bar → that day */
+        var mx = 0; x.days.forEach(function(q){ if(q.v != null && q.v > mx) mx = q.v; }); if(x.akind === 'ratio') mx = 100;
+        bars = '<div style="display:flex;gap:2px;align-items:flex-end;height:38px;margin-top:8px">' + x.days.map(function(q){ var hp = q.v == null || !mx ? 4 : Math.max(6, Math.round(q.v * 100 / mx)), fut = q.d > t;
+          return '<div onclick="event.stopPropagation();__kraRange(\'pick\',\'' + q.d + '\',\'' + q.d + '\')" title="' + E(dLab(q.d) + ' · ' + (q.v == null ? '—' : (x.akind === 'money' ? fmn(q.v, true) : x.akind === 'ratio' ? q.v + '% · ' + q.sub : q.v))) + '" style="flex:1;cursor:pointer;height:' + hp + '%;border-radius:3px 3px 0 0;background:' + (fut || q.v == null || !q.v ? '#e5e7eb' : '#93b4f0') + '"></div>'; }).join('') + '</div>' +
+          (x.days.length <= 7 ? '<div style="display:flex;gap:2px;font-size:10px;color:#8a919c">' + x.days.map(function(q){ return '<span style="flex:1;text-align:center">' + ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(q.d + 'T00:00:00').getDay()] + '</span>'; }).join('') + '</div>' : '<div style="display:flex;justify-content:space-between;font-size:10px;color:#8a919c"><span>' + E(dLab(x.days[0].d)) + '</span><span>' + E(dLab(x.days[x.days.length - 1].d)) + '</span></div>');
+      }
       return '<div class="kr-kb kr-click' + (K.op === xi ? ' kr-sel' : '') + '" onclick="__kraOpenPart(' + xi + ')" title="Click for every line"><span class="kr-w">' + x.w + '%</span><small>' + E(short.toUpperCase()) + (m ? ' · ' + E((RR && !x.monthOnly ? rgL : MN[Number(ymSel.slice(5, 7)) - 1]).toUpperCase()) : '') + '</small><b>' + big + '</b>' +
-        (ch ? '<div class="kr-chs">' + ch + '</div>' : '<span class="kr-mut">' + sub + '</span>') + (calc ? '<div class="kr-calc">' + calc + '</div>' : '') +
+        (ch ? '<div class="kr-chs">' + ch + '</div>' : '<span class="kr-mut">' + sub + '</span>') + (calc ? '<div class="kr-calc">' + calc + '</div>' : '') + bars +
         '<div class="kr-bar" style="margin:8px 0 6px"><i style="width:' + (grey ? 0 : x.pct) + '%;background:' + (isAtt(x) ? '#1a7f37' : '#2f6fdb') + '"></i></div><div class="kr-pt"><span>Points</span><span style="color:' + (x.pts ? '#1e7a45' : '#b3261e') + ';font-size:16px">' + (x.pts == null ? '0' : x.pts) + ' <span class="kr-of">/ ' + Math.round(x.w / tw * 1000) / 10 + '</span></span></div>' +
         '<span class="kr-from">from ' + E(from || 'MIS') + '</span></div>';
     }).join('') + '</div>';
@@ -516,12 +573,37 @@
         else if(isAtt(z)){ dn = Math.round(z.pct || 0) + '%'; lt = ''; ms = ''; }
         else if(isMoney(z)){ dn = fmn(typeof z.val === 'number' ? z.val : 0, true); lt = '—'; ms = z.tgt ? fmn(Math.max(0, z.tgt - (z.val || 0)), true) + ' to go' : '—'; }
         else if(z.team){ dn = z.pct == null ? '—' : Math.round(z.pct); lt = '—'; ms = '—'; }
+        else if(z.akind === 'ratio'){ dn = (z.val || 0) + ' on time'; lt = z.aLate || 0; ms = 'of ' + (z.tgt || 0); }   /* v531 */
         else { dn = fmn(z.val); lt = '—'; ms = z.tgt ? 'of ' + fmn(z.tgt) : '—'; }
         return '<tr><td>' + E(n2) + '</td><td style="text-align:right">' + dn + '</td><td style="text-align:right;color:#8a4b00;font-weight:800">' + lt + '</td><td style="text-align:right;color:#b3261e;font-weight:800">' + ms + '</td><td style="text-align:right;font-weight:800;color:' + (z.pts ? '#1e7a45' : '#b3261e') + '">' + (z.pts || 0) + ' / ' + Math.round(z.w / tw2 * 1000) / 10 + '</td></tr>'; }).join('');
       return verdict + '<table class="kr-t"><tr><th>Part</th><th style="text-align:right">Done</th><th style="text-align:right">Late</th><th style="text-align:right">Missed</th><th style="text-align:right">Points</th></tr>' + rows + '<tr><td><b>Total</b></td><td></td><td></td><td></td><td style="text-align:right"><b>' + (sc == null ? '—' : sc) + ' / 100</b></td></tr></table>';
     }
     h += '<div class="kr-card"><div class="kr-h"><b>📅 Calendar by week + report card · ' + E(mLab(ymSel)) + '</b><span class="kr-mut">tap a week or a day → the date box changes</span></div><div class="kr-wr"><div style="overflow-x:auto">' + weekCal() + '</div><div>' + reportCard() + '</div></div>' +
       '<div class="kr-mut" style="margin-top:8px">Day colour = jobs on time that day (green 80%+ · yellow 50–79% · red below 50%); no jobs → attendance colour. Week result = score for that week with these weights.</div></div>';
+    h += weekTable();   /* v531 */
+    function weekTable(){   /* v531 — week by week: every KRA part for each week of the month + score; tap a week → the date box changes */
+      var M1 = kpOne && kpOne.ok ? kpOne : null; if(!M1) return '';
+      var mFrom = ymSel + '-01', mTo = mEnd(ymSel), P0 = parts0.filter(function(z){ return !z.na; }), rows = '', n = 0;
+      var cell = function(z){ if(z.pct == null && z.val == null) return '—';
+        if(z.work) return z.work.d + ' of ' + z.work.g;
+        if(isAttP(z) && z.attR) return String(Math.round((z.attR.full + z.attR.half * z.attR.H) * 10) / 10).replace('.5', '½') + ' / ' + z.attR.wd;
+        if(z.akind === 'ratio') return (z.val || 0) + ' of ' + (z.tgt || 0) + (z.tgt ? ' · ' + Math.round(z.pct) + '%' : '');
+        if(z.monthOnly) return '<span class="kr-mut">month only</span>';
+        if(isMoney(z)) return fmn(typeof z.val === 'number' ? z.val : 0, true);
+        return fmn(z.val) + (z.tgt ? ' <span class="kr-mut">of ' + fmn(z.tgt) + '</span>' : ''); };
+      for(var ws = monday(mFrom); ws <= mTo; ws = dAdd(ws, 7)){
+        n++; var we = dAdd(ws, 6), a = ws < mFrom ? mFrom : ws, b = we > mTo ? mTo : we, on = !RG.month && RG.from === a && RG.to === b;
+        if(a > t){ rows += '<tr style="color:#9aa0a6"><td>Week ' + n + ' · ' + E(rLab(a, b)) + '</td><td colspan="' + (P0.length + 1) + '">not started</td></tr>'; continue; }
+        var WR = partsRange(parts0, M1, a, b, t), WP = WR.parts.filter(function(z){ return !z.na; });
+        rows += '<tr style="cursor:pointer' + (on ? ';background:#eef4ff;font-weight:800' : '') + '" onclick="__kraRange(\'pick\',\'' + a + '\',\'' + b + '\')"><td>Week ' + n + ' · ' + E(rLab(a, b)) + (on ? ' ◀' : '') + '</td>' + WP.map(function(z){ return '<td style="text-align:right">' + cell(z) + '</td>'; }).join('') +
+          '<td style="text-align:right;font-weight:800;color:' + col(WR.score) + '">' + WR.score + ' · ' + E(lab(WR.score) || '') + '</td></tr>';
+      }
+      var MR = partsRange(parts0, M1, mFrom, mTo, t);
+      rows += '<tr style="cursor:pointer;border-top:2px solid #e5e7eb" onclick="__kraPickMonth(\'' + ymSel + '\')"><td><b>' + E(mLab(ymSel)) + '</b></td>' + MR.parts.filter(function(z){ return !z.na; }).map(function(z){ return '<td style="text-align:right"><b>' + cell(z) + '</b></td>'; }).join('') + '<td style="text-align:right"><b>' + MR.score + ' · ' + E(lab(MR.score) || '') + '</b></td></tr>';
+      return '<div class="kr-card"><div class="kr-h"><b>📊 Week by week · ' + E(mLab(ymSel)) + '</b><span class="kr-mut">tap a week → the date box changes</span></div><div style="overflow-x:auto"><table class="kr-t"><tr><th>Week</th>' +
+        P0.map(function(z){ return '<th style="text-align:right">' + E(shortN(z.name)) + '</th>'; }).join('') + '<th style="text-align:right">Score</th></tr>' + rows + '</table></div>' +
+        '<div class="kr-mut" style="margin-top:6px">Each week is counted from the app’s own day-by-day lines; a target per month is cut to the days of the week. “month only” = that app sends no day-by-day list yet.</div></div>';
+    }
     /* v506: every job of the month (MIS tasks, checklists, visits, calls, follow-ups, approvals …) — given · done · on time · late · % not done · % not on time */
     var inRg = function(d){ d = String(d || '').slice(0, 10); return d >= RG.from && d <= RG.to; };   /* v518: lists follow the date box */
     var tasksR = (kp && kp.ok && kp.tasks || []).filter(function(z){ return inRg(z.due); });
@@ -625,3 +707,5 @@
   function page_(){ return page(); }
   setInterval(function(){ if(window.S && S.user) addNav(); }, 1500);
 })();
+
+
