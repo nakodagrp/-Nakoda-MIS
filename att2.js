@@ -139,7 +139,20 @@
   }
   function spinDot(){ var d = $id('a2Spin'); if(d) d.style.opacity = A.spin ? '1' : '0'; }
   /* warm GPS (only if permission is already given — never pops a prompt) so Check in is instant */
+  /* v533 — GPS KEEPER: while the attendance page / Dashboard card is open the phone's GPS keeps a fresh fix (watchPosition,
+     high accuracy = satellites → works with NO internet). The last fix is also kept on the phone (≤ 10 min old is used). */
+  var POS_OK = 600000;
+  function posFresh(){ return A.pos && A.pos.lat && Date.now() - A.posAt < POS_OK; }
+  function keepPos(p){ A.pos = {lat:p.coords.latitude, lng:p.coords.longitude, acc:p.coords.accuracy}; A.posAt = Date.now(); A.locErr = '';
+    try{ localStorage.setItem('att2_pos', JSON.stringify({p:A.pos, at:A.posAt})); }catch(e){} }
+  (function(){ try{ var o = JSON.parse(localStorage.getItem('att2_pos') || 'null'); if(o && o.p && Date.now() - o.at < POS_OK){ A.pos = o.p; A.posAt = o.at; } }catch(e){} })();
+  function watchGps(){
+    if(!navigator.geolocation || A.watchId != null) return;
+    try{ A.watchId = navigator.geolocation.watchPosition(function(p){ var had = posFresh(); keepPos(p); if(!had || A.locErr) paintAll(); }, function(){}, {enableHighAccuracy:true, maximumAge:60000, timeout:60000}); }catch(e){}
+    clearTimeout(A.watchStop); A.watchStop = setTimeout(function(){ try{ navigator.geolocation.clearWatch(A.watchId); }catch(e){} A.watchId = null; }, 15 * 60000);   /* battery: stop after 15 min, starts again on the next open */
+  }
   function warmGps(){
+    try{ navigator.permissions.query({name:'geolocation'}).then(function(s){ if(s.state === 'granted') watchGps(); }, function(){}); }catch(e){}
     if(!navigator.geolocation || Date.now() - A.posAt < 45000 || A.warming) return;
     var go = function(){ A.warming = true;
       navigator.geolocation.getCurrentPosition(function(p){ A.warming = false; A.pos = {lat:p.coords.latitude, lng:p.coords.longitude, acc:p.coords.accuracy}; A.posAt = Date.now(); },
@@ -161,7 +174,7 @@
     });
   }
   function fastPos(){
-    if(A.pos && Date.now() - A.posAt < 120000) return Promise.resolve(A.pos);
+    if(posFresh()) return Promise.resolve(A.pos);
     return getPos().then(function(p){ if(p.lat){ A.pos = p; A.posAt = Date.now(); } return p; });
   }
   function distM(a1, o1, a2, o2){ var R = 6371000, r = Math.PI / 180, dA = (a2 - a1) * r, dO = (o2 - o1) * r;
@@ -215,16 +228,29 @@
   /* v532 — LOCATION IS NEEDED: no location (GPS off / blocked / no fix) → nothing is saved, red box + Try again.
      A fresh warm fix (≤ 2 min) → punch at once (instant); else find it first (≤ 6 s quick, then ≤ 12 s precise). */
   function needPos(){
-    if(A.pos && A.pos.lat && Date.now() - A.posAt < 120000) return Promise.resolve(A.pos);
-    return getPos().then(function(p){ if(p.lat) return p;
-      return new Promise(function(res){ if(!navigator.geolocation) return res(p);
-        navigator.geolocation.getCurrentPosition(function(q){ res({lat:q.coords.latitude, lng:q.coords.longitude, acc:q.coords.accuracy}); }, function(e){ res({why:(e && e.code === 1) ? 'location permission is blocked for this app' : (p.why || 'location not available')}); }, {enableHighAccuracy:true, timeout:12000, maximumAge:0}); }); })
-      .then(function(p){ if(p.lat){ A.pos = p; A.posAt = Date.now(); A.locErr = ''; } return p; });
+    if(posFresh()) return Promise.resolve(A.pos);
+    var geo = navigator.geolocation; if(!geo) return Promise.resolve({why:'this device has no location'});
+    var off = navigator.onLine === false;
+    var hi = function(ms){ return new Promise(function(res){ geo.getCurrentPosition(function(q){ keepPos(q); res(A.pos); },
+      function(e){ res({why:(e && e.code === 1) ? 'location permission is blocked for this app' : off ? 'GPS could not find you without internet — go near a window / outside' : 'location not available'}); }, {enableHighAccuracy:true, timeout:ms, maximumAge:POS_OK}); }); };
+    watchGps();
+    /* no internet → straight to GPS satellites (up to 40 s); internet → quick network fix first, then GPS */
+    return (off ? hi(40000) : getPos().then(function(p){ if(p.lat){ A.pos = p; A.posAt = Date.now(); try{ localStorage.setItem('att2_pos', JSON.stringify({p:p, at:A.posAt})); }catch(e){} return p; } return hi(25000); }))
+      .then(function(p){ if(!p.lat && posFresh()) return A.pos; return p; });
   }
-  function locRetry(){ A.locErr = ''; A.locBusy = true; paintAll(); needPos().then(function(p){ A.locBusy = false; if(!p.lat) A.locErr = p.why || 'location not available'; paintAll(); }); }
+  /* v534 — the button is LOCKED until the location is found: start looking as soon as the card is on screen */
+  function ensureLoc(){
+    if(posFresh() || A.locBusy || A.punching) return;
+    if(A.locErr && Date.now() - (A.locTry || 0) < 20000) return;                  /* after a fail: try again by itself every 20 s */
+    A.locBusy = true; A.locTry = Date.now();
+    needPos().then(function(p){ A.locBusy = false; if(!p.lat) A.locErr = p.why || 'location not available'; else A.locErr = ''; paintAll(); });
+    try{ if(!A.permW) navigator.permissions.query({name:'geolocation'}).then(function(s){ A.permW = 1; s.onchange = function(){ if(s.state === 'denied'){ A.pos = null; A.posAt = 0; A.locErr = 'location permission is blocked for this app'; paintAll(); } else { A.locErr = ''; A.locTry = 0; ensureLoc(); } }; }, function(){}); }catch(e){}
+  }
+  function locLabel(kind){ return '🔒 ' + (kind === 'in' ? 'Check in' : 'Check out') + ' — ' + (A.locErr ? 'turn on location' : 'waiting for location'); }
+  function locRetry(){ A.locErr = ''; A.locBusy = true; A.locTry = Date.now(); paintAll(); needPos().then(function(p){ A.locBusy = false; if(!p.lat) A.locErr = p.why || 'location not available'; paintAll(); }); }
   function punch(kind, wfh){
     if(A.punching) return;
-    if(!(A.pos && A.pos.lat && Date.now() - A.posAt < 120000)){       /* v532: no fresh location → get it first, nothing on screen changes */
+    if(!posFresh()){       /* v532/v533: no fresh location → get it first (GPS works without internet), nothing on screen changes */
       A.punching = true; A.phase = 'loc'; A.locErr = ''; paintAll();
       needPos().then(function(p){ A.punching = false; A.phase = '';
         if(!p.lat){ A.locErr = p.why || 'location not available'; paintAll(); say('No location — attendance not marked. Turn on Location / GPS.', true); return; }
@@ -287,11 +313,14 @@
     var b = A.boot; if(!b) return '<div class="a2-card">' + (A.err ? esc(A.err) : 'Loading attendance…') + '</div>';
     var st = todayState(), row = st.row, sh = b.shift;
     var btn = st.kind === 'done' ? '<button class="a2-big" disabled>✓ Done for today · ' + esc(row.in) + ' – ' + esc(row.out) + '</button>'
+            : (!posFresh() && !A.punching) ? '<button class="a2-big" disabled style="background:#e5e7eb;color:#6b7280;border-color:#e5e7eb;cursor:not-allowed">' + locLabel(st.kind) + '</button>'   /* v534: locked */
             : '<button class="a2-big' + (st.kind === 'in' ? ' in' : '') + '" id="a2Punch" data-k="' + st.kind + '"' + (A.punching ? ' disabled' : '') + '>' +
-              (A.punching ? (A.phase === 'save' ? 'Saving…' : 'Getting your location…') : (st.kind === 'in' ? '⊕ Check in' : '⊖ Check out')) + '</button>';
+              (A.punching ? (A.phase === 'save' ? 'Saving…' : (navigator.onLine === false ? '📡 Getting GPS location (no internet — up to 40 s)…' : 'Getting your location…')) : (st.kind === 'in' ? '⊕ Check in' : '⊖ Check out')) + '</button>';
     var lc = A.locErr ? '<div class="a2-ask" style="background:#fde8e8;border-color:#f5b5b5;color:#b3261e"><b>📍 Location is OFF — attendance can\'t be marked.</b><div style="margin:4px 0 8px;font-size:13px">Turn on Location / GPS and allow it for Nakoda MIS (' + esc(A.locErr) + ').</div><button class="a2-big" id="a2Loc" style="background:#fff;color:#1f2330;border:1px solid #e5e7eb">' + (A.locBusy ? 'Finding your location…' : '↻ Try location again') + '</button></div>'
-           : (st.kind !== 'done' && A.pos && A.pos.lat && Date.now() - A.posAt < 120000 ? '<div class="a2-mut" style="margin-top:6px;color:#1a7f37;font-weight:700">📍 Location ready · ±' + Math.round(A.pos.acc || 0) + ' m</div>' : '');   /* v532 */
-    btn += lc;
+           : (st.kind !== 'done' && !posFresh() ? '<div class="a2-ask" style="background:#fff1d6;border-color:#f5d48a;color:#8a4b00;font-weight:700">📡 Finding your location…' + (navigator.onLine === false ? ' (no internet — phone GPS, up to 40 s)' : '') + '</div>'
+           : st.kind !== 'done' && posFresh() ? '<div class="a2-mut" style="margin-top:6px;color:#1a7f37;font-weight:700">📍 Location ready · ±' + Math.round(A.pos.acc || 0) + ' m</div>' : '');   /* v532 */
+    btn = (st.kind !== 'done' && !posFresh() ? lc + btn : btn + lc);   /* v534: the message sits above a locked button */
+    if(st.kind !== 'done') setTimeout(ensureLoc, 0);
     var q = queue().length;
     var ask = A.ask ? '<div class="a2-ask"><b>You are ' + esc(A.ask.dist) + ' m from ' + esc(A.ask.branch) + '</b><div class="a2-mut" style="margin:4px 0 8px">Are you working from home / on field work? It goes to your manager for approval.</div>' +
               '<button class="a2-btn ok" id="a2Wfh">Yes, punch</button> <button class="a2-btn" id="a2WfhNo">Cancel</button></div>' : '';
@@ -632,7 +661,9 @@
     var b = A.boot, st = todayState(), row = st.row, sh = b.shift, m = dayMap(), wk = '';
     var d0 = new Date(); var dow = (d0.getDay() + 6) % 7; d0.setDate(d0.getDate() - dow);
     for(var i = 0; i < 7; i++){ var d = ymd(d0), r = m[d], k = r ? ({present:'P', half:'H', leave:'L', absent:'A'}[r.status] || 'N') : 'N'; wk += '<span class="d' + k + '">' + 'MTWTFSS'[i] + '</span>'; d0.setDate(d0.getDate() + 1); }
-    var btn = st.kind === 'done' ? '<button class="go" disabled>✓ Done · ' + esc(row.in) + '–' + esc(row.out) + '</button>' : '<button class="go' + (st.kind === 'in' ? ' in' : '') + '" id="a2DashBtn"' + (A.punching ? ' disabled' : '') + '>' + (A.punching ? 'Saving…' : st.kind === 'in' ? '⊕ Check in' : '⊖ Check out') + '</button>';
+    var btn = st.kind === 'done' ? '<button class="go" disabled>✓ Done · ' + esc(row.in) + '–' + esc(row.out) + '</button>' : (!posFresh() && !A.punching ? '<button class="go" disabled style="background:#e5e7eb;color:#6b7280">' + locLabel(st.kind) + '</button>' + (A.locErr ? '<button class="go" id="a2DLoc" style="background:#fff;color:#1f2330;border:1px solid #e5e7eb;margin-top:6px">↻ Try location again</button>' : '')
+      : '<button class="go' + (st.kind === 'in' ? ' in' : '') + '" id="a2DashBtn"' + (A.punching ? ' disabled' : '') + '>' + (A.punching ? 'Saving…' : st.kind === 'in' ? '⊕ Check in' : '⊖ Check out') + '</button>');   /* v534: locked until location */
+    if(st.kind !== 'done') setTimeout(ensureLoc, 0);
     var html = ringHtml(row) + '<div style="flex:1;min-width:220px"><div><span class="t">Attendance</span> ' + statusChip(row) + placeChip(row) + '</div>' +
       '<div class="a2-mut" style="margin-top:4px">' + (row && row.in ? 'In <b style="color:#1d2230">' + esc(row.in) + '</b> · ' : '') + (sh ? 'Shift ' + esc(sh.label) : '') +
       (sh && st.kind === 'out' ? ' · Full day if you leave after <b style="color:#1b8a3c">' + esc(sh.fullAfter) + '</b>' : '') + ' · <a href="#" id="a2DashOpen" style="color:#1d5fd0">Open Attendance</a></div>' +
@@ -640,6 +671,7 @@
       (b.pending ? '<button class="a2-btn ok" id="a2DashAp" style="padding:12px 16px">✓ To approve ' + b.pending + '</button>' : '') + btn;
     if(c._h !== html){ c.innerHTML = html; c._h = html;
       var x = $id('a2DashBtn'); if(x) x.onclick = function(){ punch(st.kind); };
+      var xl = $id('a2DLoc'); if(xl) xl.onclick = function(){ locRetry(); };   /* v534 */
       var o = $id('a2DashOpen'); if(o) o.onclick = function(e){ e.preventDefault(); window.go('att2'); };
       var ap = $id('a2DashAp'); if(ap) ap.onclick = function(){ A.tab = 'me'; window.go('att2'); };
       var w1 = $id('a2DWfh'); if(w1) w1.onclick = function(){ punch(A.ask.kind, true); };
