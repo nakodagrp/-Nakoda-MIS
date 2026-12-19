@@ -1,3 +1,4 @@
+/* ==== tasks2.js =========================================================== */
 /* ============================================================================================
  *  Nakoda MIS — TASK SYSTEM (Checklist + Delegation)                          tasks2.js   v486
  *  v486: popups open + close at once (staff list kept on the phone, saving in the background — the list
@@ -157,6 +158,8 @@
       else if(x.src === 'newdate') acts = '<span class="tk-btn tk-red" data-act="nd-yes" data-rev="' + E(x.id) + '"' + i + '>Approve</span><span class="tk-btn" data-act="nd-no" data-rev="' + E(x.id) + '"' + i + '>Reject</span>';
       else if(x.src === 'mis') acts = '<span class="tk-btn' + (x.overdue ? ' tk-red' : '') + '" data-act="mis"' + i + '>Open</span>';
       else if(x.app === 'cnt' && x.type === 'approval' && window.__cntQuick) acts = '<span class="tk-btn tk-ok" data-act="cnt-yes"' + i + '>✓ Approve</span><span class="tk-btn tk-no" data-act="cnt-no"' + i + '>✕ Reject</span><span class="tk-btn" data-act="cnt-open"' + i + '>' + E(window.__cntLabel ? window.__cntLabel(x) : 'Open ›') + '</span>';   /* v516: Nakoda Content approvals in the row (cntlink.js) */
+      else if(x.app === 'hr' && window.__hrQuick && window.__hrKind && window.__hrKind(x) === 'appr') acts = '<span class="tk-btn tk-ok" data-act="hr-yes"' + i + '>✓ Approve</span><span class="tk-btn tk-no" data-act="hr-no"' + i + '>✕ Reject</span><span class="tk-btn" data-act="hr-open"' + i + '>Open ›</span>';   /* v530: Nakoda HR — approve hiring in the row (hrlink.js) */
+      else if(x.app === 'hr' && window.__hrQuick && window.__hrKind && window.__hrKind(x) === 'info') acts = '<span class="tk-btn tk-ok" data-act="hr-ok"' + i + '>OK</span>';   /* v530: Nakoda HR — "… joins" info for the Branch Manager */
       else if(x.app === 'acc' && window.__accQuick) acts = '<span class="tk-btn tk-ok" data-act="acc-yes"' + i + '>✓ Approve</span><span class="tk-btn tk-no" data-act="acc-no"' + i + '>✕ Reject</span><span class="tk-btn" data-act="app"' + i + '>📄 Review</span>';   /* v490: approve / reject (with note) right in the row */
       else if(x.app) acts = (x.mobile ? '<a class="tk-btn" href="tel:+91' + E(String(x.mobile).replace(/\D/g, '').slice(-10)) + '">📞 Call</a>' : '') + '<span class="tk-btn' + (x.app === 'acc' ? ' tk-red' : '') + '" data-act="app"' + i + '>' + (x.app === 'acc' ? '📄 Review' : 'Open ↗') + '</span>';   /* v489: Nakoda Accounts bill → approval sheet inside the MIS (accappr.js) */
     }
@@ -286,6 +289,10 @@
       var cntGone = function(){ var pre = 'cnt|' + x.ref + '|'; lists().forEach(function(q){ if(q.items) q.items = q.items.filter(function(y){ return String(y.k || '').indexOf(pre) !== 0; }); }); repaint(); setTimeout(function(){ refresh(reload); }, 4000); }, cntBack = function(){ refresh(reload); };
       if(a === 'cnt-open') return window.__cntOpen(x, cntGone, cntBack);
       return window.__cntQuick(x, a === 'cnt-yes' ? 'approve' : 'reject', cntGone, cntBack); }
+    if((a === 'hr-yes' || a === 'hr-no' || a === 'hr-open' || a === 'hr-ok') && window.__hrQuick){   /* v530: Nakoda HR — the row leaves at once */
+      var hrGone = function(){ lists().forEach(function(q){ if(q.items) q.items = q.items.filter(function(y){ return y.k !== x.k; }); }); repaint(); setTimeout(function(){ refresh(reload); }, 4000); }, hrBack = function(){ refresh(reload); };
+      if(a === 'hr-open') return window.__hrOpen(x, hrGone, hrBack);
+      return window.__hrQuick(x, a === 'hr-yes' ? 'approve' : a === 'hr-ok' ? 'ok' : 'reject', hrGone, hrBack); }
     if((a === 'acc-yes' || a === 'acc-no') && window.__accQuick){   /* v490 */
       return window.__accQuick(x, a === 'acc-yes' ? 'approve' : 'reject', function(){ var pre = 'acc|' + x.ref + '|'; lists().forEach(function(q){ if(q.items) q.items = q.items.filter(function(y){ return String(y.k || '').indexOf(pre) !== 0; }); }); repaint(); setTimeout(function(){ refresh(reload); }, 4000); }, function(){ refresh(reload); }); }
     if(a === 'app' && x.app === 'acc' && window.__accOpen){   /* v489: review + approve / send back in the MIS; the row leaves at once */
@@ -679,19 +686,68 @@
       paintCk({ok:true, rows:T.master});
     });
   }
+  /* v532 — Checklist setup DESIGN A: search (name / task / role / branch), filter chips, totals, one colour card per person with every task given. No %. */
+  function ckCss(){ if($id('ckACss')) return; var s = document.createElement('style'); s.id = 'ckACss'; s.textContent =
+    '.ckA{max-width:1400px}.ckA .hd{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}.ckA h1{margin:0;font-size:28px}.ckA .sub{color:#6b7280;margin-top:4px;font-size:14px}' +
+    '.ckA .nb{background:linear-gradient(135deg,#ef233c,#c1121f);color:#fff;border-radius:14px;padding:12px 18px;font-weight:800;cursor:pointer;box-shadow:0 6px 16px rgba(218,16,23,.28);border:0;font-size:15px}' +
+    '.ckA .bar{display:flex;gap:12px;align-items:center;margin-top:16px;flex-wrap:wrap}.ckA .sr{flex:1;min-width:240px;display:flex;align-items:center;gap:10px;border:2px solid #e5e7eb;border-radius:16px;padding:10px 14px;background:#fafafa}.ckA .sr input{border:0;outline:0;background:none;font-size:16px;flex:1;font-family:inherit}' +
+    '.ckA .chs{display:flex;gap:8px;flex-wrap:wrap}.ckA .ch{border:1px solid #e5e7eb;border-radius:22px;padding:8px 14px;font-weight:700;font-size:13.5px;background:#fff;color:#4b5563;cursor:pointer}.ckA .ch.on{background:#1f2330;color:#fff;border-color:#1f2330}' +
+    '.ckA .stat{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.ckA .st{border-radius:18px;padding:14px 16px}.ckA .st b{display:block;font-size:26px}.ckA .st span{font-size:12.5px;font-weight:800;letter-spacing:.3px;opacity:.85}' +
+    '.ckA .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:16px}.ckA .pc{border:1px solid #eceef2;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 4px 14px rgba(20,20,40,.04)}' +
+    '.ckA .ph{display:flex;align-items:center;gap:12px;padding:14px 16px}.ckA .av{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:16px;flex:none}' +
+    '.ckA .ph .n{font-weight:800;font-size:15.5px}.ckA .ph .r{font-size:12.5px;color:#6b7280}.ckA .cnt{margin-left:auto;background:#1f2330;color:#fff;border-radius:12px;padding:4px 10px;font-weight:800;font-size:12.5px;white-space:nowrap}' +
+    '.ckA .tk{padding:11px 16px;border-top:1px solid #f1f2f5;display:flex;gap:10px;align-items:flex-start;cursor:pointer}.ckA .tk:hover{background:#fafbfc}.ckA .ic{width:32px;height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;flex:none}' +
+    '.ckA .tn{font-weight:700;font-size:14px}.ckA .tm{font-size:12px;color:#6b7280;margin-top:3px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}.ckA .pl{border-radius:8px;padding:2px 8px;font-weight:700;font-size:11.5px}' +
+    '.ckA .pD{background:#e8f5ee;color:#15803d}.ckA .pW{background:#e8eefb;color:#1f5fbf}.ckA .pM{background:#efeafd;color:#6b4bd6}.ckA .pP{background:#fff1d6;color:#8a4b00}.ckA .pS{background:#fdecec;color:#c1121f}.ckA .pO{background:#eef0f3;color:#6b7280}' +
+    '.ckA .ed{margin-left:auto;color:#9aa0a6;font-size:16px;padding:0 2px}.ckA .more{padding:10px;text-align:center;color:#1f5fbf;font-weight:800;border-top:1px solid #f1f2f5;cursor:pointer}.ckA mark{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}' +
+    '.ckA .none{padding:30px;text-align:center;color:#6b7280}@media(max-width:760px){.ckA .stat{grid-template-columns:repeat(2,1fr)}.ckA .grid{grid-template-columns:1fr}}';
+    document.head.appendChild(s); }
+  var CKPAL = [['#fde7f1','#b4236a','#fff5fa'],['#e8eefb','#1f5fbf','#f3f7ff'],['#e8f5ee','#15803d','#f1fbf5'],['#fff1ec','#d9480f','#fff8f4'],['#efeafd','#6b4bd6','#f7f4ff'],['#e0f7fa','#0e7490','#f0fcfd']];
+  function ckPal(s){ var h = 0; s = String(s || ''); for(var i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0; return CKPAL[h % CKPAL.length]; }
+  function ckIcon(t){ t = String(t || '').toLowerCase();
+    return /call|phone|feed ?back/.test(t) ? ['📞','#efeafd'] : /mail|email/.test(t) ? ['✉️','#efeafd'] : /whats|message|insta|reply/.test(t) ? ['💬','#e8f5ee'] : /reel|post|video|content|shoot/.test(t) ? ['🎬','#e8eefb'] :
+      /collect|cash|amount|payment|bill|money/.test(t) ? ['💰','#fff1d6'] : /sale|lead|follow/.test(t) ? ['📈','#e8f5ee'] : /report|data|update|excel|sheet/.test(t) ? ['📊','#e8eefb'] : /stock|inventory|kit|reagent/.test(t) ? ['📦','#fff1ec'] : /clean|check|audit|qc/.test(t) ? ['✅','#e8f5ee'] : ['📝','#f3f4f6']; }
+  function ckFreqPill(c){ var f = c.freq, cls = f === 'D' ? 'pD' : f === 'W' ? 'pW' : 'pM', d = String(c.days || '');
+    var tx = f === 'D' ? (!d || /^Mon,Tue,Wed,Thu,Fri,Sat,Sun$/.test(d) ? 'Every day' : /^Mon,Tue,Wed,Thu,Fri,Sat$/.test(d) ? 'Mon–Sat' : d.replace(/,/g, ', ')) : f === 'W' ? 'Weekly · ' + d.replace(/,/g, ', ') :
+      f === 'M' ? 'Monthly · ' + (d === 'L' ? 'last day' : d.replace(/(\d+)/g, function(n){ return n + (n % 10 === 1 && n != 11 ? 'st' : n % 10 === 2 && n != 12 ? 'nd' : n % 10 === 3 && n != 13 ? 'rd' : 'th'); })) : f === 'Q' ? 'Every 3 months · ' + (d === 'L' ? 'last day' : d) : f === 'Y' ? 'Yearly · ' + d : whenText(c);
+    return '<span class="pl ' + cls + '">' + E(tx) + '</span>'; }
+  function ckHi(s, q){ s = E(s); if(!q) return s; var i = s.toLowerCase().indexOf(q.toLowerCase()); return i < 0 ? s : s.slice(0, i) + '<mark>' + s.slice(i, i + q.length) + '</mark>' + s.slice(i + q.length); }
+  function ckWho(c){ var L = T.staff || [], s = L.filter(function(x){ return String(x.empId) === String(c.doerId || c.doer || ''); })[0] || L.filter(function(x){ return x.name === c.doerName; })[0]; return s || {}; }
+  function ckGrid(){
+    var rows = T.master || [], q = String(T.ckQ || '').trim(), ql = q.toLowerCase(), f = T.ckF || 'all', open = T.ckOpen || (T.ckOpen = {});
+    var by = {}, order = [];
+    rows.forEach(function(c){ if(f !== 'all' && !(f === 'D' ? c.freq === 'D' : f === 'W' ? c.freq === 'W' : c.freq === 'M' || c.freq === 'Q' || c.freq === 'Y')) return;
+      var w = ckWho(c), key = c.doerName || '—', hay = [c.task, c.doerName, c.backupName, w.role, w.branch].join(' ').toLowerCase();
+      if(ql && hay.indexOf(ql) < 0) return;
+      if(!by[key]){ by[key] = {name:key, who:w, list:[]}; order.push(key); } by[key].list.push(c); });
+    order.sort(function(a, b){ return by[b].list.length - by[a].list.length || a.localeCompare(b); });
+    if(!order.length) return '<div class="none">' + (rows.length ? 'Nothing matches “' + E(q) + '”.' : 'No checklist tasks yet. Tap “+ New checklist task”.') + '</div>';
+    return '<div class="grid">' + order.map(function(k){ var g = by[k], pal = ckPal(k), ini = String(k).trim().split(/\s+/).map(function(x){ return x[0] || ''; }).join('').slice(0, 2).toUpperCase(), n = g.list.length, all = open[k] || q || n <= 5;
+      var ttl = String(k).toLowerCase().indexOf(ql) >= 0 && ql ? ' style="outline:3px solid #fde68a"' : '';
+      return '<div class="pc"' + ttl + '><div class="ph" style="background:linear-gradient(120deg,' + pal[2] + ',#fff)"><div class="av" style="background:' + pal[0] + ';color:' + pal[1] + '">' + E(ini) + '</div><div><div class="n">' + ckHi(k, q) + '</div><div class="r">' + ckHi([g.who.role, g.who.branch].filter(Boolean).join(' · ') || 'Checklist doer', q) + '</div></div><span class="cnt">' + n + ' task' + (n === 1 ? '' : 's') + '</span></div>' +
+        (all ? g.list : g.list.slice(0, 4)).map(function(c){ var ic = ckIcon(c.task), stp = stepTexts(c.steps).length;
+          return '<div class="tk" data-ck="' + E(c.ckId) + '"' + (c.active === 'N' ? ' style="opacity:.5"' : '') + '><div class="ic" style="background:' + ic[1] + '">' + ic[0] + '</div><div style="min-width:0"><div class="tn">' + ckHi(c.task, q) + (c.active === 'N' ? ' <span class="pl pO">off</span>' : '') + (c._busy ? ' <span class="pl pO">saving…</span>' : '') + '</div>' +
+            '<div class="tm">' + ckFreqPill(c) + '<span>' + E(c.time ? 'by ' + c.time : 'by duty end') + '</span>' + (c.proof && c.proof !== 'none' ? '<span class="pl pP">proof: ' + E(c.proof) + '</span>' : '') + (stp ? '<span class="pl pS">' + stp + ' steps</span>' : '') + (c.backupName ? '<span>backup ' + ckHi(c.backupName, q) + '</span>' : '') + '</div></div><span class="ed">✎</span></div>'; }).join('') +
+        (!all ? '<div class="more" data-ckmore="' + E(k) + '">+ ' + (n - 4) + ' more · Show all</div>' : '') + '</div>'; }).join('') + '</div>';
+  }
+  function ckWire(p){
+    [].forEach.call(p.querySelectorAll('[data-ck]'), function(el){ el.onclick = function(){ ckBox(T.master.filter(function(c){ return c.ckId === el.getAttribute('data-ck'); })[0]); }; });
+    [].forEach.call(p.querySelectorAll('[data-ckmore]'), function(el){ el.onclick = function(){ T.ckOpen[el.getAttribute('data-ckmore')] = 1; var g = $id('ckAGrid'); if(g){ g.innerHTML = ckGrid(); ckWire(p); } }; });
+  }
   function paintCk(r){
-    var p = ckPage(); if(!p) return; {
-      var h = '<div class="tk-card"><div class="tk-h"><h3 style="font-size:24px">Checklist setup</h3><span class="tk-sp"></span><span class="tk-btn tk-red" id="tkCkNew">+ New checklist task</span></div>' +
-        '<div class="tk-hint">Repeating tasks. Every night at 00:30 the system puts them on each doer\'s My Tasks. Holiday / week off → no task. Doer on approved leave → backup. % = done on time, last 30 days.</div>';
-      if(!r.rows.length) h += '<div class="tk-empty">No checklist tasks yet. Tap “+ New checklist task”.</div>';
-      h += r.rows.map(function(c){
-        var pc = c.onTimePct == null ? '' : '<span class="tk-tag" style="background:' + (c.onTimePct >= 90 ? '#E6F4EA;color:#137333' : c.onTimePct >= 70 ? '#FEF0DC;color:#9A5B00' : '#FCE8E6;color:#DA1017') + '">' + c.onTimePct + '%</span>';
-        return '<div class="tk-row"' + (c.active === 'N' ? ' style="opacity:.5"' : '') + '><div class="x"><b>' + E(c.task) + (c.active === 'N' ? ' (off)' : '') + '</b><small>' + E(c.doerName) + (c.backupName ? ' → backup ' + E(c.backupName) : '') + ' · ' + E(whenText(c)) + (c.time ? ' · ' + E(c.time) : ' · by duty end') + (c.proof && c.proof !== 'none' ? ' · proof: ' + E(c.proof) : '') + (stepTexts(c.steps).length ? ' · ' + stepTexts(c.steps).length + ' steps' : '') + '</small></div>' + pc + '<div class="tk-acts"><span class="tk-btn" data-ck="' + E(c.ckId) + '">Edit</span></div></div>';
-      }).join('') + '</div>';
-      p.innerHTML = h;
-      $id('tkCkNew').onclick = function(){ ckBox(null); };
-      [].forEach.call(p.querySelectorAll('[data-ck]'), function(el){ el.onclick = function(){ ckBox(T.master.filter(function(c){ return c.ckId === el.getAttribute('data-ck'); })[0]); }; });
-    }
+    var p = ckPage(); if(!p) return; ckCss(); if(!staffCached()) staffRefresh(function(){ if(!$id('ckAGrid')) return; var g = $id('ckAGrid'); g.innerHTML = ckGrid(); ckWire(p); });
+    var rows = r.rows || [], people = {}, nD = 0, nO = 0; rows.forEach(function(c){ people[c.doerName] = 1; if(c.freq === 'D') nD++; else nO++; });
+    var f = T.ckF || 'all', ch = function(v, l){ return '<span class="ch' + (f === v ? ' on' : '') + '" data-ckf="' + v + '">' + l + '</span>'; };
+    var keepFocus = document.activeElement && document.activeElement.id === 'ckAQ', pos = keepFocus ? document.activeElement.selectionStart : 0;
+    p.innerHTML = '<div class="tk-card ckA"><div class="hd"><div><h1>✅ Checklist setup</h1><div class="sub">Every repeating task given to each person · put on their My Tasks every night at 00:30 · holiday / week off → no task · on leave → backup</div></div><button class="nb" id="tkCkNew">+ New checklist task</button></div>' +
+      '<div class="bar"><div class="sr">🔍<input id="ckAQ" placeholder="Search name, task, role or branch" value="' + E(T.ckQ || '') + '" autocomplete="off"></div><div class="chs">' + ch('all', 'All') + ch('D', 'Daily') + ch('W', 'Weekly') + ch('M', 'Monthly') + '</div></div>' +
+      '<div class="stat"><div class="st" style="background:#fdecec;color:#c1121f"><b>' + rows.length + '</b><span>CHECKLIST TASKS</span></div><div class="st" style="background:#e8eefb;color:#1f5fbf"><b>' + Object.keys(people).length + '</b><span>PEOPLE</span></div><div class="st" style="background:#e8f5ee;color:#15803d"><b>' + nD + '</b><span>DAILY</span></div><div class="st" style="background:#efeafd;color:#6b4bd6"><b>' + nO + '</b><span>WEEKLY / MONTHLY</span></div></div>' +
+      '<div id="ckAGrid">' + ckGrid() + '</div></div>';
+    $id('tkCkNew').onclick = function(){ ckBox(null); };
+    var qi = $id('ckAQ'); qi.oninput = function(){ T.ckQ = qi.value; var g = $id('ckAGrid'); g.innerHTML = ckGrid(); ckWire(p); };
+    if(keepFocus){ qi.focus(); try{ qi.setSelectionRange(pos, pos); }catch(e){} }
+    [].forEach.call(p.querySelectorAll('[data-ckf]'), function(el){ el.onclick = function(){ T.ckF = el.getAttribute('data-ckf'); paintCk({ok:true, rows:T.master || []}); }; });
+    ckWire(p);
   }
   function ckBox(c){
     staff(function(list){
@@ -821,5 +877,7 @@
   }
   window.__tkState = T;   /* for checks */
 })();
+
+
 
 

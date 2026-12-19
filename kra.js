@@ -321,6 +321,11 @@
       y.days.push({d:d, v:kind === 'money' ? D.amt : kind === 'ratio' ? (D.ok + D.bad ? Math.round(D.ok * 100 / (D.ok + D.bad)) : null) : D.ok, sub:kind === 'ratio' ? D.ok + ' of ' + (D.ok + D.bad) + ' on time' : ''}); } }
     return y;
   }
+  /* v532 — Checklist / Delegation with nothing given = full points · Points by slab */
+  function isFreeP(x){ var s = srcsOfP(x); return s.length && s.every(function(v){ return v === 'mis.w.tk.ck' || v === 'mis.w.tk.dl'; }); }
+  function slabOf(slabs, val, f){ var S = (slabs || []).slice().sort(function(a, b){ return a.from - b.from; }), mx = 0, pts = 0, at = -1;
+    S.forEach(function(s, i){ if(s.pts > mx) mx = s.pts; if(val >= s.from * f){ pts = s.pts; at = i; } });
+    return {pts:pts, max:mx, pct:mx ? pts * 100 / mx : 0, from:at >= 0 ? Math.round(S[at].from * f) : 0, next:S[at + 1] ? {from:Math.round(S[at + 1].from * f), pts:S[at + 1].pts} : null, f:f}; }
   function isPcMoney(x){ return srcsOfP(x).some(function(s){ return /^pc\./.test(s); }) && !x.work; }
   function payLines(M, from, to){ return ((M && M.activity) || []).filter(function(a){ var d = String(a.at).slice(0, 10); return a.app === 'pc' && /^Payment /.test(a.title || '') && d >= from && d <= to; })
     .map(function(a){ var am = /₹([\d,]+)/.exec(a.sub || ''), st = /^Payment approved/.test(a.title) ? 'approved' : /^Payment waiting/.test(a.title) ? 'waiting' : 'rejected';
@@ -334,6 +339,7 @@
       var o = 0, lt = 0, nd = 0; q.forEach(function(z){ if(z.st === 'on time') o++; else if(z.st === 'late') lt++; else nd++; });
       var L = x.work.L == null ? 0.5 : x.work.L, g = q.length;
       y.work = {g:g, d:o + lt, o:o, late:lt, nd:nd, L:L}; y.val = o + lt; y.tgt = g; y.pct = g ? Math.max(0, Math.min(100, (o + lt * L) * 100 / g)) : null; y.why = g ? '' : 'nothing was due';
+      if(!g && isFreeP(x)){ y.pct = 100; y.why = 'nothing given → full points'; y.free = true; }   /* v532 */
     } else if(isAttP(x)){
       var f = 0, h = 0, a = 0; Object.keys((M && M.attendance) || {}).forEach(function(d){ if(d < from || d > to2) return; var s = M.attendance[d]; if(s === 'present') f++; else if(s === 'half' || s === 'halfLate') h++; else if(s === 'absent') a++; });
       var wd = f + h + a; y.attR = {full:f, half:h, ab:a, wd:wd, H:H}; y.pct = wd ? (f + h * H) * 100 / wd : null; y.val = f + h * H; y.tgt = wd; y.why = wd ? '' : 'no working day';
@@ -346,6 +352,9 @@
       y.pct = y.tgt ? Math.min(100, y.val * 100 / y.tgt) : null; y.why = y.tgt ? '' : 'no weekly target in Nakoda Content';
     } else { var AP = appRange(x, M, from, to);                                     /* v531: Phlebo Visit & co. — counted for these dates from the app's lines */
       if(AP){ y.val = AP.val; y.tgt = AP.tgt; y.pct = AP.pct; y.why = AP.why; y.days = AP.days; y.akind = AP.kind; y.aLate = AP.late; y.monthTgt = AP.monthTgt; } else y.monthOnly = true; }
+    if(x.mode === 'slab' && x.slabs && x.slabs.length && !y.work && !isAttP(x)){   /* v532: points by slab — ₹ limits are per month, cut to the picked days */
+      var ym2 = from.slice(0, 7), f2 = y.monthOnly ? 1 : Math.max(0.01, Math.min(1, dDays(from, to) / dDays(ym2 + '-01', mEnd(ym2))));
+      y.slab = slabOf(x.slabs, Number(y.val) || 0, f2); y.pct = y.slab.pct; y.why = ''; y.tgt = null; }
     return y;
   }
   function partsRange(parts, M, from, to, t){
@@ -416,7 +425,10 @@
       if(x.na) return '';
       if(W2 && W2.g){ big = fmn(W2.d) + ' <span class="kr-of">of ' + fmn(W2.g) + ' due</span>'; ch = '<span class="kr-tg ok">' + W2.o + ' on time</span><span class="kr-tg late">' + W2.late + ' late</span><span class="kr-tg bad">' + W2.nd + ' not done</span>';
         calc = '(' + W2.o + (W2.late ? ' + ' + W2.late + '×' + half(W2.L) : '') + ') ÷ ' + W2.g + ' = ' + Math.round(x.pct) + '%'; }
-      else if(W2){ big = '0 <span class="kr-of">of 0 due</span>'; ch = '<span class="kr-tg ok">0 on time</span><span class="kr-tg late">0 late</span><span class="kr-tg bad">0 not done</span>'; calc = 'nothing was due → 0 points'; }   /* v518: 0, never blank */
+      else if(W2){ big = '0 <span class="kr-of">of 0 due</span>'; ch = '<span class="kr-tg ok">0 on time</span><span class="kr-tg late">0 late</span><span class="kr-tg bad">0 not done</span>'; calc = (x.free || (x.pct === 100 && isFreeP(x))) ? '<span style="color:#1a7f37;font-weight:800;font-family:inherit">No task was given → full points</span>' : 'nothing was due → 0 points'; }
+      else if(x.slab){ var SB = x.slab; big = fmn(typeof x.val === 'number' ? x.val : 0, m);   /* v532: points by slab */
+        sub = (SB.pts ? 'slab ' + fmn(SB.from, true) + '+ → <span style="font-weight:800;color:#1e7a45">' + SB.pts + ' points</span>' : 'below the first slab → 0 points') + (SB.next ? '<br><span class="kr-mut">next slab at ' + fmn(SB.next.from, true) + ' → ' + SB.next.pts + ' points (' + fmn(Math.max(0, SB.next.from - (Number(x.val) || 0)), true) + ' more)</span>' : '') +
+          (SB.f < 1 ? '<br><span class="kr-mut">month slabs cut to ' + Math.round(SB.f * 100) + '% for these dates</span>' : ''); }   /* v518: 0, never blank */
       else if(isAtt(x) && x.attR){ var AA = x.attR; big = String(Math.round((AA.full + AA.half * AA.H) * 10) / 10).replace('.5', '½') + ' <span class="kr-of">of ' + AA.wd + ' days</span>'; ch = '<span class="kr-tg ok">' + AA.full + ' full</span><span class="kr-tg late">' + AA.half + ' half day</span><span class="kr-tg bad">' + AA.ab + ' absent</span>';
         calc = AA.wd ? '(' + AA.full + (AA.half ? ' + ' + AA.half + '×' + half(AA.H) : '') + ') ÷ ' + AA.wd + ' = ' + Math.round(x.pct) + '%' : 'no working day → 0 points'; }
       else if(isAtt(x) && R2.attDays){ var hd = (R2.attLate || 0) + (R2.attHalf || 0), full = Math.max(0, Math.round((R2.attDays[0] - hd * (AR.half == null ? 0.5 : AR.half)) * 10) / 10), ab = Math.max(0, Math.round((R2.attDays[1] - R2.attDays[0] - hd * (1 - (AR.half == null ? 0.5 : AR.half))) * 10) / 10);
@@ -434,7 +446,7 @@
       else { big = typeof x.val === 'number' && x.tgt ? fmn(x.val) + ' <span class="kr-of">of ' + fmn(x.tgt) + '</span>' : fmn(x.val); sub = grey ? E(x.why || '') : (x.tgt ? Math.round(x.pct) + '% of target' : ''); }
       var from = (x.srcs && x.srcs.length ? x.srcs : [x.src]).map(function(s){ var a = String(s || '').split('.'); return a[0] === 'mis' ? (a[1] === 'w' ? ({sales:'Nakoda Sales', crm:'Nakoda CRM', pc:'PathConnect', mkt:'Marketing', acc:'Accounts', phlebo:'Phlebo app', cnt:'Content'}[a[2]] || 'MIS') : 'MIS') : (APPC[a[0]] ? APPC[a[0]][0] : a[0]); }).filter(function(v, i, z){ return z.indexOf(v) === i; }).join(' + ');
       if(x.monthOnly && RR) sub = (sub ? sub + '<br>' : '') + '<span style="color:#8a4b00">month total — this app sends no day-by-day list</span>';
-      if(RR && x.akind && !x.monthOnly){   /* v531 */
+      if(RR && x.akind && !x.monthOnly && !x.slab){   /* v531 (v532: not for slab parts) */
         if(x.akind === 'ratio') sub = x.pct == null ? E(x.why || '') : Math.round(x.pct) + '% on time · ' + (x.aLate || 0) + ' late';
         else if(x.pct != null) sub = Math.round(x.pct) + '% of the target for these dates' + (x.monthTgt && (x.akind === 'money' || x.akind === 'own') ? '<br><span class="kr-mut">month target ' + fmn(x.monthTgt, x.akind === 'money') + ' cut to ' + dDays(RG.from, RG.to) + ' days</span>' : '');
       }
