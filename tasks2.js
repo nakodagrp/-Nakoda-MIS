@@ -700,6 +700,16 @@
     '.ckA .tn{font-weight:700;font-size:14px}.ckA .tm{font-size:12px;color:#6b7280;margin-top:3px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}.ckA .pl{border-radius:8px;padding:2px 8px;font-weight:700;font-size:11.5px}' +
     '.ckA .pD{background:#e8f5ee;color:#15803d}.ckA .pW{background:#e8eefb;color:#1f5fbf}.ckA .pM{background:#efeafd;color:#6b4bd6}.ckA .pP{background:#fff1d6;color:#8a4b00}.ckA .pS{background:#fdecec;color:#c1121f}.ckA .pO{background:#eef0f3;color:#6b7280}' +
     '.ckA .ed{margin-left:auto;color:#9aa0a6;font-size:16px;padding:0 2px}.ckA .more{padding:10px;text-align:center;color:#1f5fbf;font-weight:800;border-top:1px solid #f1f2f5;cursor:pointer}.ckA mark{background:#fde68a;color:inherit;border-radius:3px;padding:0 1px}' +
+    '.ckA .rw{display:flex;align-items:center;gap:14px;border:1px solid #eceef2;border-radius:16px;padding:12px 16px;margin-bottom:10px;background:#fff;cursor:pointer;transition:box-shadow .15s}.ckA .rw:hover{box-shadow:0 4px 14px rgba(20,20,40,.07)}' +
+    '.ckA .rw.op{border:2px solid #fca5a5;background:#fffafa;border-radius:16px 16px 0 0;margin-bottom:0}.ckA .who{min-width:0}.ckA .who .n{font-weight:800;font-size:15.5px}.ckA .who .r{font-size:12.5px;color:#6b7280}' +
+    '.ckA .cc{margin-left:auto;display:flex;gap:8px;align-items:center;flex:none}.ckA .chs2{display:flex;gap:6px}.ckA .arr{color:#9aa0a6;font-size:15px;width:18px;text-align:center}' +
+    '.ckA .dt{border:2px solid #fca5a5;border-top:0;border-radius:0 0 16px 16px;margin:0 0 10px;background:#fff}.ckA .dt .tk{display:flex;align-items:center;gap:12px;padding:10px 18px 10px 70px;border-top:1px solid #f3f4f6;cursor:pointer}' +
+    '.ckA .ic2{font-size:16px;flex:none}.ckA .dt .tn{flex:1;min-width:0;font-weight:700;font-size:14px}.ckA .bk{display:block;font-weight:500;font-size:12px;color:#6b7280}.ckA .tm2{color:#6b7280;font-size:12.5px;width:100px;flex:none}' +
+    '.ckA .edb{border:1px solid #e5e7eb;border-radius:10px;padding:5px 12px;font-weight:800;font-size:12.5px;flex:none;background:#fff}' +
+    '.ckA .pl{display:inline-block!important;width:auto!important;max-width:none!important;flex:none!important;white-space:nowrap}' +
+    '.ckA span{width:auto!important;max-width:none!important;box-sizing:border-box}.ckA .ch,.ckA .cnt,.ckA .arr,.ckA .edb,.ckA .tm2,.ckA .ic2,.ckA .ed{display:inline-block!important;flex:none!important}' +
+    '.ckA .chs2{display:flex!important;flex:none!important}.ckA .dt .tn{display:block!important;flex:1 1 auto!important;min-width:0!important}.ckA .bk{display:block!important}' +
+    '@media(max-width:760px){.ckA .chs2{display:none}.ckA .dt .tk{flex-wrap:wrap;padding-left:18px}.ckA .dt .tn{flex-basis:100%}}' +
     '.ckA .none{padding:30px;text-align:center;color:#6b7280}@media(max-width:760px){.ckA .stat{grid-template-columns:repeat(2,1fr)}.ckA .grid{grid-template-columns:1fr}}';
     document.head.appendChild(s); }
   var CKPAL = [['#fde7f1','#b4236a','#fff5fa'],['#e8eefb','#1f5fbf','#f3f7ff'],['#e8f5ee','#15803d','#f1fbf5'],['#fff1ec','#d9480f','#fff8f4'],['#efeafd','#6b4bd6','#f7f4ff'],['#e0f7fa','#0e7490','#f0fcfd']];
@@ -713,6 +723,7 @@
     return '<span class="pl ' + cls + '">' + E(tx) + '</span>'; }
   function ckHi(s, q){ s = E(s); if(!q) return s; var i = s.toLowerCase().indexOf(q.toLowerCase()); return i < 0 ? s : s.slice(0, i) + '<mark>' + s.slice(i, i + q.length) + '</mark>' + s.slice(i + q.length); }
   function ckWho(c){ var L = T.staff || [], s = L.filter(function(x){ return String(x.empId) === String(c.doerId || c.doer || ''); })[0] || L.filter(function(x){ return x.name === c.doerName; })[0]; return s || {}; }
+  /* v535 — ONE ROW PER PERSON (name + how many tasks); tap a row → its tasks open below it */
   function ckGrid(){
     var rows = T.master || [], q = String(T.ckQ || '').trim(), ql = q.toLowerCase(), f = T.ckF || 'all', open = T.ckOpen || (T.ckOpen = {});
     var by = {}, order = [];
@@ -722,17 +733,19 @@
       if(!by[key]){ by[key] = {name:key, who:w, list:[]}; order.push(key); } by[key].list.push(c); });
     order.sort(function(a, b){ return by[b].list.length - by[a].list.length || a.localeCompare(b); });
     if(!order.length) return '<div class="none">' + (rows.length ? 'Nothing matches “' + E(q) + '”.' : 'No checklist tasks yet. Tap “+ New checklist task”.') + '</div>';
-    return '<div class="grid">' + order.map(function(k){ var g = by[k], pal = ckPal(k), ini = String(k).trim().split(/\s+/).map(function(x){ return x[0] || ''; }).join('').slice(0, 2).toUpperCase(), n = g.list.length, all = open[k] || q || n <= 5;
-      var ttl = String(k).toLowerCase().indexOf(ql) >= 0 && ql ? ' style="outline:3px solid #fde68a"' : '';
-      return '<div class="pc"' + ttl + '><div class="ph" style="background:linear-gradient(120deg,' + pal[2] + ',#fff)"><div class="av" style="background:' + pal[0] + ';color:' + pal[1] + '">' + E(ini) + '</div><div><div class="n">' + ckHi(k, q) + '</div><div class="r">' + ckHi([g.who.role, g.who.branch].filter(Boolean).join(' · ') || 'Checklist doer', q) + '</div></div><span class="cnt">' + n + ' task' + (n === 1 ? '' : 's') + '</span></div>' +
-        (all ? g.list : g.list.slice(0, 4)).map(function(c){ var ic = ckIcon(c.task), stp = stepTexts(c.steps).length;
-          return '<div class="tk" data-ck="' + E(c.ckId) + '"' + (c.active === 'N' ? ' style="opacity:.5"' : '') + '><div class="ic" style="background:' + ic[1] + '">' + ic[0] + '</div><div style="min-width:0"><div class="tn">' + ckHi(c.task, q) + (c.active === 'N' ? ' <span class="pl pO">off</span>' : '') + (c._busy ? ' <span class="pl pO">saving…</span>' : '') + '</div>' +
-            '<div class="tm">' + ckFreqPill(c) + '<span>' + E(c.time ? 'by ' + c.time : 'by duty end') + '</span>' + (c.proof && c.proof !== 'none' ? '<span class="pl pP">proof: ' + E(c.proof) + '</span>' : '') + (stp ? '<span class="pl pS">' + stp + ' steps</span>' : '') + (c.backupName ? '<span>backup ' + ckHi(c.backupName, q) + '</span>' : '') + '</div></div><span class="ed">✎</span></div>'; }).join('') +
-        (!all ? '<div class="more" data-ckmore="' + E(k) + '">+ ' + (n - 4) + ' more · Show all</div>' : '') + '</div>'; }).join('') + '</div>';
+    return order.map(function(k){ var g = by[k], pal = ckPal(k), ini = String(k).trim().split(/\s+/).map(function(x){ return x[0] || ''; }).join('').slice(0, 2).toUpperCase(), n = g.list.length, isOpen = !!open[k] || !!q;
+      var cnt = {D:0, W:0, M:0}; g.list.forEach(function(c){ cnt[c.freq === 'D' ? 'D' : c.freq === 'W' ? 'W' : 'M']++; });
+      var chips = (cnt.D ? '<span class="pl pD">' + cnt.D + ' daily</span>' : '') + (cnt.W ? '<span class="pl pW">' + cnt.W + ' weekly</span>' : '') + (cnt.M ? '<span class="pl pM">' + cnt.M + ' monthly</span>' : '');
+      return '<div class="rw' + (isOpen ? ' op' : '') + '" data-ckrow="' + E(k) + '"><div class="av" style="background:' + pal[0] + ';color:' + pal[1] + '">' + E(ini) + '</div><div class="who"><div class="n">' + ckHi(k, q) + '</div><div class="r">' + ckHi([g.who.role, g.who.branch].filter(Boolean).join(' · ') || 'Checklist doer', q) + '</div></div>' +
+        '<div class="cc"><span class="chs2">' + chips + '</span><span class="cnt">' + n + ' task' + (n === 1 ? '' : 's') + '</span><span class="arr">' + (isOpen ? '▲' : '▼') + '</span></div></div>' +
+        (isOpen ? '<div class="dt">' + g.list.map(function(c){ var ic = ckIcon(c.task), stp = stepTexts(c.steps).length;
+          return '<div class="tk" data-ck="' + E(c.ckId) + '"' + (c.active === 'N' ? ' style="opacity:.5"' : '') + '><span class="ic2">' + ic[0] + '</span><span class="tn">' + ckHi(c.task, q) + (c.active === 'N' ? ' <span class="pl pO">off</span>' : '') + (c._busy ? ' <span class="pl pO">saving…</span>' : '') + (c.backupName ? '<span class="bk">backup ' + ckHi(c.backupName, q) + '</span>' : '') + '</span>' +
+            ckFreqPill(c) + '<span class="tm2">' + E(c.time ? 'by ' + c.time : 'by duty end') + '</span>' + (c.proof && c.proof !== 'none' ? '<span class="pl pP">proof: ' + E(c.proof) + '</span>' : '<span class="pl" style="visibility:hidden">proof</span>') + (stp ? '<span class="pl pS">' + stp + ' steps</span>' : '') + '<span class="edb">✎ Edit</span></div>'; }).join('') + '</div>' : '');
+    }).join('');
   }
   function ckWire(p){
-    [].forEach.call(p.querySelectorAll('[data-ck]'), function(el){ el.onclick = function(){ ckBox(T.master.filter(function(c){ return c.ckId === el.getAttribute('data-ck'); })[0]); }; });
-    [].forEach.call(p.querySelectorAll('[data-ckmore]'), function(el){ el.onclick = function(){ T.ckOpen[el.getAttribute('data-ckmore')] = 1; var g = $id('ckAGrid'); if(g){ g.innerHTML = ckGrid(); ckWire(p); } }; });
+    [].forEach.call(p.querySelectorAll('[data-ck]'), function(el){ el.onclick = function(ev){ ev.stopPropagation(); ckBox(T.master.filter(function(c){ return c.ckId === el.getAttribute('data-ck'); })[0]); }; });
+    [].forEach.call(p.querySelectorAll('[data-ckrow]'), function(el){ el.onclick = function(){ var k = el.getAttribute('data-ckrow'); T.ckOpen[k] = !T.ckOpen[k]; if(T.ckQ && !T.ckOpen[k]) T.ckOpen[k] = false; var g = $id('ckAGrid'); if(g){ g.innerHTML = ckGrid(); ckWire(p); } }; });
   }
   function paintCk(r){
     var p = ckPage(); if(!p) return; ckCss(); if(!staffCached()) staffRefresh(function(){ if(!$id('ckAGrid')) return; var g = $id('ckAGrid'); g.innerHTML = ckGrid(); ckWire(p); });
