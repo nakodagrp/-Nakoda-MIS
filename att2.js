@@ -141,14 +141,14 @@
   /* warm GPS (only if permission is already given — never pops a prompt) so Check in is instant */
   /* v533 — GPS KEEPER: while the attendance page / Dashboard card is open the phone's GPS keeps a fresh fix (watchPosition,
      high accuracy = satellites → works with NO internet). The last fix is also kept on the phone (≤ 10 min old is used). */
-  var POS_OK = 600000;
+  var POS_OK = 60000;   /* v536: a punch needs a LIVE fix (≤ 60 s old) — an old saved fix no longer counts, so GPS off = locked */
   function posFresh(){ return A.pos && A.pos.lat && Date.now() - A.posAt < POS_OK; }
   function keepPos(p){ A.pos = {lat:p.coords.latitude, lng:p.coords.longitude, acc:p.coords.accuracy}; A.posAt = Date.now(); A.locErr = '';
     try{ localStorage.setItem('att2_pos', JSON.stringify({p:A.pos, at:A.posAt})); }catch(e){} }
-  (function(){ try{ var o = JSON.parse(localStorage.getItem('att2_pos') || 'null'); if(o && o.p && Date.now() - o.at < POS_OK){ A.pos = o.p; A.posAt = o.at; } }catch(e){} })();
+  /* v536: the fix saved on the phone is NOT used for punching any more (it let a punch through with GPS off) */
   function watchGps(){
     if(!navigator.geolocation || A.watchId != null) return;
-    try{ A.watchId = navigator.geolocation.watchPosition(function(p){ var had = posFresh(); keepPos(p); if(!had || A.locErr) paintAll(); }, function(){}, {enableHighAccuracy:true, maximumAge:60000, timeout:60000}); }catch(e){}
+    try{ A.watchId = navigator.geolocation.watchPosition(function(p){ var had = posFresh(); keepPos(p); if(!had || A.locErr) paintAll(); }, function(e){ if(e && (e.code === 1 || e.code === 2)){ A.pos = null; A.posAt = 0; A.locErr = e.code === 1 ? 'location permission is blocked for this app' : 'GPS / Location is turned off'; paintAll(); } }, {enableHighAccuracy:true, maximumAge:10000, timeout:60000});   /* v536: GPS turned off → locked at once */ }catch(e){}
     clearTimeout(A.watchStop); A.watchStop = setTimeout(function(){ try{ navigator.geolocation.clearWatch(A.watchId); }catch(e){} A.watchId = null; }, 15 * 60000);   /* battery: stop after 15 min, starts again on the next open */
   }
   function warmGps(){
@@ -170,7 +170,7 @@
       var done = false, t = setTimeout(function(){ if(!done){ done = true; res(A.pos && Date.now() - A.posAt < 600000 ? A.pos : {why:'location timed out'}); } }, 6000);
       navigator.geolocation.getCurrentPosition(function(p){ if(done) return; done = true; clearTimeout(t); res({lat:p.coords.latitude, lng:p.coords.longitude, acc:p.coords.accuracy}); },
         function(e){ if(done) return; done = true; clearTimeout(t); res({why:(e && e.code === 1) ? 'location permission is blocked for this app' : 'location not available'}); },
-        {enableHighAccuracy:false, timeout:6000, maximumAge:120000});
+        {enableHighAccuracy:false, timeout:6000, maximumAge:15000});   /* v536: no old cached fix */
     });
   }
   function fastPos(){
@@ -232,7 +232,7 @@
     var geo = navigator.geolocation; if(!geo) return Promise.resolve({why:'this device has no location'});
     var off = navigator.onLine === false;
     var hi = function(ms){ return new Promise(function(res){ geo.getCurrentPosition(function(q){ keepPos(q); res(A.pos); },
-      function(e){ res({why:(e && e.code === 1) ? 'location permission is blocked for this app' : off ? 'GPS could not find you without internet — go near a window / outside' : 'location not available'}); }, {enableHighAccuracy:true, timeout:ms, maximumAge:POS_OK}); }); };
+      function(e){ res({why:(e && e.code === 1) ? 'location permission is blocked for this app' : off ? 'GPS could not find you without internet — go near a window / outside' : 'location not available'}); }, {enableHighAccuracy:true, timeout:ms, maximumAge:15000}); }); };
     watchGps();
     /* no internet → straight to GPS satellites (up to 40 s); internet → quick network fix first, then GPS */
     return (off ? hi(40000) : getPos().then(function(p){ if(p.lat){ A.pos = p; A.posAt = Date.now(); try{ localStorage.setItem('att2_pos', JSON.stringify({p:p, at:A.posAt})); }catch(e){} return p; } return hi(25000); }))
@@ -247,6 +247,14 @@
     try{ if(!A.permW) navigator.permissions.query({name:'geolocation'}).then(function(s){ A.permW = 1; s.onchange = function(){ if(s.state === 'denied'){ A.pos = null; A.posAt = 0; A.locErr = 'location permission is blocked for this app'; paintAll(); } else { A.locErr = ''; A.locTry = 0; ensureLoc(); } }; }, function(){}); }catch(e){}
   }
   function locLabel(kind){ return '🔒 ' + (kind === 'in' ? 'Check in' : 'Check out') + ' — ' + (A.locErr ? 'turn on location' : 'waiting for location'); }
+  /* v536: keep the fix LIVE — every 20 s (only while we have one) ask the GPS again; GPS off → locked; fix older than 60 s → locked */
+  setInterval(function(){
+    if(!A.pos || !A.posAt || A.punching || !navigator.geolocation || document.visibilityState === 'hidden') return;
+    var pg = $id('page-att2'), dp = $id('page-dashboard'); if(!((pg && !pg.classList.contains('hidden')) || (dp && !dp.classList.contains('hidden')))) return;   /* only while the card is on screen */
+    if(Date.now() - A.posAt > 25000 && !A.refBusy){ A.refBusy = true;
+      navigator.geolocation.getCurrentPosition(function(p){ A.refBusy = false; keepPos(p); }, function(e){ A.refBusy = false; if(e && (e.code === 1 || e.code === 2)){ A.pos = null; A.posAt = 0; A.locErr = e.code === 1 ? 'location permission is blocked for this app' : 'GPS / Location is turned off'; paintAll(); } }, {enableHighAccuracy:true, timeout:20000, maximumAge:15000}); }
+    if(!posFresh()){ A.pos = null; A.posAt = 0; paintAll(); }
+  }, 5000);
   function locRetry(){ A.locErr = ''; A.locBusy = true; A.locTry = Date.now(); paintAll(); needPos().then(function(p){ A.locBusy = false; if(!p.lat) A.locErr = p.why || 'location not available'; paintAll(); }); }
   function punch(kind, wfh){
     if(A.punching) return;
