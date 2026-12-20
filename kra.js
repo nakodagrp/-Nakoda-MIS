@@ -322,6 +322,10 @@
     return y;
   }
   /* v532 — Checklist / Delegation with nothing given = full points · Points by slab */
+  /* v537 — RESELL RULE (decided 19 Dec): Phlebo Visit "Amount resell" with no target → points by slab, automatically:
+     ₹500 → 5 · ₹1,500 → 10 · ₹3,000 → 15 · ₹15,000 → 25 points (per month; a week cuts the ₹ limits to its days). Points never exceed the part weight. */
+  var RESELL_SLABS = [{from:500, pts:5}, {from:1500, pts:10}, {from:3000, pts:15}, {from:15000, pts:25}];
+  function autoSlab(x){ return x && x.mode !== 'slab' && !(Number(x.tgt) > 0 && !x.slab) && srcsOfP(x).indexOf('phlebo.resell') >= 0; }
   function isFreeP(x){ var s = srcsOfP(x); return s.length && s.every(function(v){ return v === 'mis.w.tk.ck' || v === 'mis.w.tk.dl'; }); }
   function slabOf(slabs, val, f){ var S = (slabs || []).slice().sort(function(a, b){ return a.from - b.from; }), mx = 0, pts = 0, at = -1;
     S.forEach(function(s, i){ if(s.pts > mx) mx = s.pts; if(val >= s.from * f){ pts = s.pts; at = i; } });
@@ -352,9 +356,11 @@
       y.pct = y.tgt ? Math.min(100, y.val * 100 / y.tgt) : null; y.why = y.tgt ? '' : 'no weekly target in Nakoda Content';
     } else { var AP = appRange(x, M, from, to);                                     /* v531: Phlebo Visit & co. — counted for these dates from the app's lines */
       if(AP){ y.val = AP.val; y.tgt = AP.tgt; y.pct = AP.pct; y.why = AP.why; y.days = AP.days; y.akind = AP.kind; y.aLate = AP.late; y.monthTgt = AP.monthTgt; } else y.monthOnly = true; }
-    if(x.mode === 'slab' && x.slabs && x.slabs.length && !y.work && !isAttP(x)){   /* v532: points by slab — ₹ limits are per month, cut to the picked days */
+    var AS = autoSlab(x);
+    if(((x.mode === 'slab' && x.slabs && x.slabs.length) || AS) && !y.work && !isAttP(x)){   /* v532: points by slab — ₹ limits are per month, cut to the picked days · v537: resell automatic */
       var ym2 = from.slice(0, 7), f2 = y.monthOnly ? 1 : Math.max(0.01, Math.min(1, dDays(from, to) / dDays(ym2 + '-01', mEnd(ym2))));
-      y.slab = slabOf(x.slabs, Number(y.val) || 0, f2); y.pct = y.slab.pct; y.why = ''; y.tgt = null; }
+      y.slab = slabOf(AS ? RESELL_SLABS : x.slabs, Number(y.val) || 0, f2); if(AS){ y.slab.pct = Math.min(100, y.slab.pts * 100 / (Number(x.w) || 25)); y.slab.auto = 1; }
+      y.pct = y.slab.pct; y.why = ''; y.tgt = null; }
     return y;
   }
   function partsRange(parts, M, from, to, t){
@@ -403,6 +409,7 @@
     var parts0 = parts, RR = null;                                                /* v518: the dates in the date box */
     if(!RG.month && kp && kp.ok){ RR = partsRange(parts0, kp, RG.from, RG.to, t); parts = RR.parts; }
     else if(kp && kp.ok && kp.appExtra && kp.appExtra.cnt) parts = parts.map(function(x){ if(!isCnt(x)) return x; var z = Object.assign({}, x); z.cntS = cntRange(x, kp, RG.from, RG.to > t ? t : RG.to); return z; });   /* v521: whole month — split the server number into reels / posts */
+    if(!RR) parts = parts.map(function(x){ if(!autoSlab(x) || x.slab) return x; var z = Object.assign({}, x); z.slab = slabOf(RESELL_SLABS, Number(x.val) || 0, 1); z.slab.pct = Math.min(100, z.slab.pts * 100 / (Number(x.w) || 25)); z.slab.auto = 1; z.pct = z.slab.pct; z.pts = Math.round(z.pct * (Number(x.w) || 0)) / 100; z.tgt = null; return z; });   /* v537 */
     if(!RR && kp && kp.ok) parts = parts.map(function(x){ if(x.work || x.na || x.team || isAttP(x) || isPcMoney(x) || isCnt(x)) return x; var AP = appRange(x, kp, RG.from, RG.to); if(!AP || !AP.days) return x; var z = Object.assign({}, x); z.days = AP.days; z.akind = AP.kind; return z; });   /* v531: month — day bars too */
     var scR = RR ? RR.score : R2.own, rgL = RG.month ? mLab(ymSel) : rLab(RG.from, RG.to);
     var PC = ['#2f6fdb', '#5b8def', '#7a9ff2', '#98b4f5', '#b6c9f8', '#c9d6fa'], tw = 0; parts.forEach(function(x){ if(!x.na) tw += x.w; }); tw = tw || 100;
