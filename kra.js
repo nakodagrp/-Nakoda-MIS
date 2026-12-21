@@ -336,6 +336,35 @@
   function slabOf(slabs, val, f){ var S = (slabs || []).slice().sort(function(a, b){ return a.from - b.from; }), mx = 0, pts = 0, at = -1;
     S.forEach(function(s, i){ if(s.pts > mx) mx = s.pts; if(val >= s.from * f){ pts = s.pts; at = i; } });
     return {pts:pts, max:mx, pct:mx ? pts * 100 / mx : 0, from:at >= 0 ? Math.round(S[at].from * f) : 0, next:S[at + 1] ? {from:Math.round(S[at + 1].from * f), pts:S[at + 1].pts} : null, f:f}; }
+  /* v540 — apps with no day-by-day list (Nakoda Sales, CRM, Marketing, HR …): the MIS asks the app itself for EXACTLY the picked dates
+     (op kraPerson + rfrom/rto → each app's kpiFeed for those dates, targets cut to those days). Kept per person+dates (memory + device). */
+  K.rx = K.rx || {}; K.rxQ = K.rxQ || []; K.rxBusy = 0;
+  function rxKey(from, to){ return K.who + '|' + from + '|' + to; }
+  function rxAppsOf(x){ var o = {}; srcsOfP(x).forEach(function(s){ var a = String(s || '').split('.')[0]; if(a && a !== 'mis' && a !== 'pc' && a !== 'cnt') o[a] = 1; }); return Object.keys(o); }
+  function rxGet(from, to){ var k = rxKey(from, to); if(K.rx[k]) return K.rx[k]; try{ var o = JSON.parse(localStorage.getItem('kra_rx_' + k) || 'null'); if(o && o.ok && Date.now() - (o._at || 0) < 6 * 3600e3){ K.rx[k] = o; return o; } }catch(e){} return null; }
+  function rxNeed(from, to, apps){
+    var k = rxKey(from, to), have = K.rx[k]; if(have && (have.ok || have._fail) && apps.every(function(a){ return have.apps && have.apps.indexOf(a) >= 0; })) return;
+    if(K.rxQ.some(function(q){ return q.k === k; })) return;
+    K.rxQ.push({k:k, who:K.who, from:from, to:to, apps:apps}); rxRun();
+  }
+  function rxRun(){
+    if(K.rxBusy >= 2 || !K.rxQ.length) return; var q = K.rxQ.shift(); K.rxBusy++;
+    post({op:'kraPerson', empId:q.who, rfrom:q.from, rto:q.to, apps:q.apps.join(',')}).then(function(r){
+      K.rxBusy--; if(r && r.ok && r.rx){ r.apps = q.apps; r._at = Date.now(); K.rx[q.k] = r; try{ localStorage.setItem('kra_rx_' + q.k, JSON.stringify(r)); }catch(e){} }
+      else K.rx[q.k] = {_fail:1, apps:q.apps, error:(r && r.error) || 'no answer'};
+      if(K.who === q.who) paint(); rxRun();
+    }, function(){ K.rxBusy--; K.rx[q.k] = {_fail:1, apps:q.apps}; rxRun(); });
+  }
+  function rxPart(x, from, to){
+    var apps = rxAppsOf(x); if(!apps.length) return null;
+    var R = rxGet(from, to);
+    if(!R || !R.ok || apps.some(function(a){ return !R.apps || R.apps.indexOf(a) < 0; })){ rxNeed(from, to, apps); return {wait:1}; }
+    var val = 0, tgt = 0, any = 0;
+    srcsOfP(x).forEach(function(s){ var a = String(s).split('.')[0], m = String(s).slice(a.length + 1), v = R.rx[a] && R.rx[a][m]; if(v && v.length){ any = 1; val += Number(v[0]) || 0; tgt += Number(v[1]) || 0; } });
+    if(!any) return {val:0, tgt:0, none:1};
+    if(!tgt && Number(x.tgt) > 0){ var ym = from.slice(0, 7); tgt = Math.round(Number(x.tgt) * Math.max(0, dDays(from, to)) / dDays(ym + '-01', mEnd(ym)) * 10) / 10; }   /* own month target cut to the days */
+    return {val:val, tgt:tgt};
+  }
   function isPcMoney(x){ return srcsOfP(x).some(function(s){ return /^pc\./.test(s); }) && !x.work; }
   function payLines(M, from, to){ return ((M && M.activity) || []).filter(function(a){ var d = String(a.at).slice(0, 10); return a.app === 'pc' && /^Payment /.test(a.title || '') && d >= from && d <= to; })
     .map(function(a){ var am = /₹([\d,]+)/.exec(a.sub || ''), st = /^Payment approved/.test(a.title) ? 'approved' : /^Payment waiting/.test(a.title) ? 'waiting' : 'rejected';
@@ -361,7 +390,11 @@
       var CS = cntRange(x, M, from, to); y.cntS = CS; y.val = CS.r + CS.p; y.tgt = CS.rt + CS.pt;
       y.pct = y.tgt ? Math.min(100, y.val * 100 / y.tgt) : null; y.why = y.tgt ? '' : 'no weekly target in Nakoda Content';
     } else { var AP = appRange(x, M, from, to);                                     /* v531: Phlebo Visit & co. — counted for these dates from the app's lines */
-      if(AP){ y.val = AP.val; y.tgt = AP.tgt; y.pct = AP.pct; y.why = AP.why; y.days = AP.days; y.akind = AP.kind; y.aLate = AP.late; y.monthTgt = AP.monthTgt; } else y.monthOnly = true; }
+      if(AP){ y.val = AP.val; y.tgt = AP.tgt; y.pct = AP.pct; y.why = AP.why; y.days = AP.days; y.akind = AP.kind; y.aLate = AP.late; y.monthTgt = AP.monthTgt; }
+      else { var RX = rxPart(x, from, to);   /* v540: ask the app for exactly these dates */
+        if(RX && RX.wait){ y.monthOnly = true; y.rxWait = 1; }
+        else if(RX){ y.val = RX.val; y.tgt = RX.tgt || null; y.pct = RX.tgt > 0 ? Math.max(0, Math.min(100, RX.val * 100 / RX.tgt)) : null; y.why = RX.tgt > 0 ? '' : 'no target set'; y.rx = 1; }
+        else y.monthOnly = true; } }
     var AS = autoSlab(x);
     if(((x.mode === 'slab' && x.slabs && x.slabs.length) || AS) && !y.work && !isAttP(x)){   /* v532: points by slab — ₹ limits are per month, cut to the picked days · v537: resell automatic */
       var ym2 = from.slice(0, 7), f2 = y.monthOnly ? 1 : Math.max(0.01, Math.min(1, dDays(from, to) / dDays(ym2 + '-01', mEnd(ym2))));
@@ -458,7 +491,8 @@
         if(PX && isPc && !RR){ var cw = (PX.weeks || []).filter(function(w3){ return t >= w3.from && t <= w3.to; })[0]; if(cw) sub += '<br>this week ' + fmn(cw.amt, true) + (cw.target ? ' of ' + fmn(cw.target, true) : ''); } }
       else { big = typeof x.val === 'number' && x.tgt ? fmn(x.val) + ' <span class="kr-of">of ' + fmn(x.tgt) + '</span>' : fmn(x.val); sub = grey ? E(x.why || '') : (x.tgt ? Math.round(x.pct) + '% of target' : ''); }
       var from = (x.srcs && x.srcs.length ? x.srcs : [x.src]).map(function(s){ var a = String(s || '').split('.'); return a[0] === 'mis' ? (a[1] === 'w' ? ({sales:'Nakoda Sales', crm:'Nakoda CRM', pc:'PathConnect', mkt:'Marketing', acc:'Accounts', phlebo:'Phlebo app', cnt:'Content'}[a[2]] || 'MIS') : 'MIS') : (APPC[a[0]] ? APPC[a[0]][0] : a[0]); }).filter(function(v, i, z){ return z.indexOf(v) === i; }).join(' + ');
-      if(x.monthOnly && RR) sub = (sub ? sub + '<br>' : '') + '<span style="color:#8a4b00">month total — this app sends no day-by-day list</span>';
+      if(x.monthOnly && RR) sub = (sub ? sub + '<br>' : '') + (x.rxWait ? '<span class="kr-mut">⏳ counting for these dates…</span>' : '<span style="color:#8a4b00">month total — this app sends no day-by-day list</span>');
+      if(RR && x.rx && !x.slab){ sub = x.pct == null ? '<span class="kr-mut">' + (x.why || 'no target set') + '</span>' : Math.round(x.pct) + '% of the target for these dates'; }   /* v540 */
       if(RR && x.akind && !x.monthOnly && !x.slab){   /* v531 (v532: not for slab parts) */
         if(x.akind === 'ratio') sub = x.pct == null ? E(x.why || '') : Math.round(x.pct) + '% on time · ' + (x.aLate || 0) + ' late';
         else if(x.pct != null) sub = Math.round(x.pct) + '% of the target for these dates' + (x.monthTgt && (x.akind === 'money' || x.akind === 'own') ? '<br><span class="kr-mut">month target ' + fmn(x.monthTgt, x.akind === 'money') + ' cut to ' + dDays(RG.from, RG.to) + ' days</span>' : '');
@@ -473,7 +507,7 @@
       return '<div class="kr-kb kr-click' + (K.op === xi ? ' kr-sel' : '') + '" onclick="__kraOpenPart(' + xi + ')" title="Click for every line"><span class="kr-w">' + x.w + '%</span><small>' + E(short.toUpperCase()) + (m ? ' · ' + E((RR && !x.monthOnly ? rgL : MN[Number(ymSel.slice(5, 7)) - 1]).toUpperCase()) : '') + '</small><b>' + big + '</b>' +
         (ch ? '<div class="kr-chs">' + ch + '</div>' : '<span class="kr-mut">' + sub + '</span>') + (calc ? '<div class="kr-calc">' + calc + '</div>' : '') + bars +
         '<div class="kr-bar" style="margin:8px 0 6px"><i style="width:' + (grey ? 0 : x.pct) + '%;background:' + (isAtt(x) ? '#1a7f37' : '#2f6fdb') + '"></i></div><div class="kr-pt"><span>Points</span><span style="color:' + (x.pts ? '#1e7a45' : '#b3261e') + ';font-size:16px">' + (x.pts == null ? '0' : x.pts) + ' <span class="kr-of">/ ' + Math.round(x.w / tw * 1000) / 10 + '</span></span></div>' +
-        '<span class="kr-from">from ' + E(from || 'MIS') + '</span></div>';
+        '<span class="kr-from">from ' + E(from || 'MIS') + (RR && x.rx ? ' · these dates' : '') + '</span></div>';
     }).join('') + '</div>';
     h += detailsHtml();
     /* ===== v518: tap a box → its full list (any part, any KRA) ===== */
