@@ -361,7 +361,7 @@
     if(r.status === 'leave' && !r.in) return '<div class="a2-day"><b>' + esc(nice(d)) + '</b> <span class="a2-pill a2-b">Leave' + (r.leave && r.leave !== 'full' ? ' · ' + esc(r.leave) : '') + '</span><span style="float:right;cursor:pointer;font-weight:800;color:#999" data-a2x="1">✕</span></div>';
     function pin(cls, label, t, lat, lng, dist, addr){
       return '<div class="a2-pin ' + cls + '"><div class="a2-pt">⬤ ' + label + '</div><div class="a2-tm">' + esc(t || '—') + '</div>' +
-        (lat ? '<div class="a2-mut">📍 ' + (dist != null ? dist + ' m from branch' : 'location saved') + '</div>' + (addr ? '<div class="a2-ad">' + esc(addr) + '</div>' : '') + '<a class="a2-lk" target="_blank" href="' + mapUrl(lat, lng) + '">Open map ↗</a>'
+        (lat ? '<div class="a2-ad">📍 ' + placeTxt(addr, lat, dist) + '</div>' +   /* v538 */ '<a class="a2-lk" target="_blank" href="' + mapUrl(lat, lng) + '">Open map ↗</a>'
              : (t ? '<div class="a2-mut">⚠ no location</div>' : '')) + '</div>';
     }
     var who = r.approvedBy === 'SYSTEM' ? 'System (rule)' : (r.approvedBy === r.empId ? 'automatic' : (r.approvedBy || '—'));
@@ -409,6 +409,13 @@
     var seq = A.lseq = (A.lseq || 0) + 1;
     post('list', {from:A.lf, to:A.lt || A.lf, branch:A.br}).then(function(r){ if(seq !== A.lseq) return; A.list = r && r.ok ? r : {err:(r && r.error) || 'Could not load'}; if(r && r.ok) saveCache(); paintAll(); });
   }
+  /* v538 — place in words (address filled by 62_AttGeocode from the GPS point) + distance (km over 1 km, green inside the branch area) */
+  function fmtD(m){ m = Number(m); return m >= 1000 ? (Math.round(m / 100) / 10) + ' km' : Math.round(m) + ' m'; }
+  function placeTxt(addr, lat, dist, rad){
+    if(!lat) return '';
+    var r = Number(rad) || 150, d = dist != null && dist !== '' ? '<span style="color:' + (Number(dist) <= r ? '#1a7f37' : '#c1121f') + ';font-weight:700">' + fmtD(dist) + ' from branch' + (Number(dist) <= r ? ' ✓' : '') + '</span>' : '';
+    return (addr ? '<b style="color:#1d2230">' + esc(addr) + '</b>' : '<span class="a2-mut">finding place…</span>') + (d ? ' · ' + d : '');
+  }
   function rowHtml(o){
     var pend = o.approval === 'pending', chips = '<span class="a2-pill a2-' + stCls(o.status) + '">' + esc(stLabel(o.status)) + '</span>' +
       (o.late ? '<span class="a2-pill a2-r">late</span>' : '') + (o.wfh ? '<span class="a2-pill a2-w">WFH</span>' : '') + (!o.latIn && o.in ? '<span class="a2-pill a2-r">no GPS</span>' : '');
@@ -424,7 +431,7 @@
     return '<div class="a2-li' + (pend ? ' pend' : '') + '"><div class="a2-av">' + esc(initials(o.name)) + '</div><div style="flex:1;min-width:0;cursor:pointer" data-a2open="' + esc(o.attId) + '">' +
       '<div><b style="font-size:15px">' + esc(o.name) + '</b> ' + chips + (A.lt && A.lt !== A.lf ? ' <span class="a2-mut">' + esc(nice(o.date)) + '</span>' : '') + '</div>' +
       '<div class="a2-mut">In <b style="color:#1d2230">' + esc(o.in || '—') + '</b> · Out <b style="color:#1d2230">' + esc(o.out || '—') + '</b>' + (o.hours !== '' && o.hours != null ? ' · ' + esc(o.hours) + ' h' : '') + '</div>' +
-      (place ? '<div class="a2-addr">📍 ' + esc(place) + '</div>' : '') +
+      (o.latIn ? '<div class="a2-addr">📍 ' + (o.latOut ? 'In: ' : '') + placeTxt(o.addrIn, o.latIn, o.distIn, o.radius) + (o.latOut ? '<br>📍 Out: ' + placeTxt(o.addrOut, o.latOut, o.distOut, o.radius) : '') + '</div>' : (place ? '<div class="a2-addr">📍 ' + esc(place) + '</div>' : '')) +   /* v538 */
       '<div class="a2-mut" style="font-size:12px">ID ' + esc(o.empId) + ' · ' + esc(o.branchId) + (o.duty ? ' · Duty ' + esc(o.duty) : '') + (o.mode ? ' · ' + esc(o.mode) : '') + '</div>' +
       (open ? '<div class="a2-ex">' + (o.notes ? esc(o.notes) + '<br>' : '') +
         (o.latIn ? '⬤ In ' + esc(o.in) + ' — <a target="_blank" href="' + mapUrl(o.latIn, o.lngIn) + '">map ↗</a>' : '') +
