@@ -19,7 +19,7 @@
   function lsPut(k, v){ try{ var o = lsGet() || {tok:localStorage.getItem('nk_tok')}; o[k] = v; var s = JSON.stringify(o); if(s.length < 3000000) localStorage.setItem(LS, s); }catch(e){} }
   function dKey(){ return 'd|' + K.per + '|' + K.branch + '|' + K.role; }
   function isDoc(r){ return /patholog|doctor|radiolog|physician/i.test(String(r.role || '')) || /^dr\.?\s/i.test(String(r.name || '').trim()); }
-  var APPC = {crm:['Nakoda CRM','#DA1017'], pc:['PathConnect','#169873'], mkt:['Marketing','#1f5fbf'], sales:['Nakoda Sales','#F2552B'], mis:['MIS Tasks','#6b4bd6'], phlebo:['Phlebo Visit','#0e7490']};
+  var APPC = {crm:['Nakoda CRM','#DA1017'], pc:['PathConnect','#169873'], mkt:['Marketing','#1f5fbf'], sales:['Nakoda Sales','#F2552B'], mis:['MIS Tasks','#6b4bd6'], phlebo:['Phlebo Visit','#0e7490'], hr:['Nakoda HR','#b4236a'], cnt:['Nakoda Content','#7c3aed'], acc:['Nakoda Accounts','#0f766e']};   /* v539: + HR, Content, Accounts */
   var AV = [['#fdecec','#DA1017'],['#e6f6f0','#169873'],['#e8eefb','#1f5fbf'],['#fff1ec','#F2552B'],['#efeafd','#6b4bd6'],['#e0f7fa','#0e7490']];
   function $(i){ return document.getElementById(i); }
   function E(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
@@ -220,11 +220,17 @@
   }
   /* v499: person page for a month — KRA boxes, every activity line with “counted in”, tasks, attendance (op 'kraPerson') */
   function curYm(){ return K.pm || ((K.pc && K.pc.today) || new Date().toISOString()).slice(0, 7); }
+  /* v539 — INSTANT: the last answer for this person + month is kept on this device and shown at once; the fresh one replaces it quietly */
+  function kpLsGet(key){ try{ var o = JSON.parse(localStorage.getItem('kra_kp_' + key) || 'null'); return o && o.ok ? o : null; }catch(e){ return null; } }
+  function kpLsPut(key, r){ try{ var ix = JSON.parse(localStorage.getItem('kra_kp_ix') || '[]').filter(function(x){ return x !== key; }); ix.unshift(key);
+      ix.slice(12).forEach(function(x){ localStorage.removeItem('kra_kp_' + x); }); ix = ix.slice(0, 12);
+      localStorage.setItem('kra_kp_' + key, JSON.stringify(r)); localStorage.setItem('kra_kp_ix', JSON.stringify(ix)); }catch(e){ try{ localStorage.removeItem('kra_kp_' + key); }catch(x){} } }
   function loadKp(id, ym, fresh){
     var key = id + '|' + ym; if(K.kpBusy === key) return; K.kpBusy = key;
+    if(!K.kp[key] && !fresh){ var old = kpLsGet(key); if(old){ old._stale = 1; old._asked = 1; K.kp[key] = old; if(K.who === id) setTimeout(paint, 0); } }   /* v539 */
     clearTimeout(K.kpTo); K.kpTo = setTimeout(function(){ if(K.kpBusy === key && !K.kp[key]){ K.kp[key] = {ok:false, slow:1, error:'The server is taking long to send the activity.'}; if(K.who === id) paint(); } }, 45000);   /* v512 */
-    post({op:'kraPerson', empId:id, month:ym, fresh:!!fresh}).then(function(r){ if(K.kpBusy === key) K.kpBusy = ''; if(K.kp[key] && K.kp[key].slow) delete K.kp[key]; K.kp[key] = r && r.ok ? r : {ok:false, error:(r && r.error) || 'No answer'}; if(K.who === id && rgMonths(rgCur()).indexOf(ym) >= 0) paint(); },
-      function(e){ if(K.kpBusy === key) K.kpBusy = ''; K.kp[key] = {ok:false, error:'Network: ' + (e && e.message || e)}; if(K.who === id) paint(); });
+    post({op:'kraPerson', empId:id, month:ym, fresh:!!fresh}).then(function(r){ if(K.kpBusy === key) K.kpBusy = ''; if(K.kp[key] && K.kp[key].slow) delete K.kp[key]; if(r && r.ok){ K.kp[key] = r; kpLsPut(key, r); } else if(!(K.kp[key] && K.kp[key]._stale)) K.kp[key] = {ok:false, error:(r && r.error) || 'No answer'}; if(K.who === id && rgMonths(rgCur()).indexOf(ym) >= 0) paint(); },   /* v539: keep the saved copy if the server fails */
+      function(e){ if(K.kpBusy === key) K.kpBusy = ''; if(!(K.kp[key] && K.kp[key]._stale)) K.kp[key] = {ok:false, error:'Network: ' + (e && e.message || e)}; if(K.who === id) paint(); });
   }
   function openPerson(id){
     K.af = 'all'; K.tf = 'all'; K.showAll = 0; K.op = null; rgMonths(rgCur()).forEach(function(m){ loadKp(id, m); });
@@ -261,7 +267,7 @@
     else if(key === 'pick'){ if(!a || !b) return; if(b < a){ var z = a; a = b; b = z; } R = {from:a, to:b}; }
     if(R){ R.key = key; R.month = (R.from.slice(8) === '01' && R.to === mEnd(R.from.slice(0, 7))); if(R.month){ K.rg = null; K.pm = R.from.slice(0, 7); } else { K.rg = R; K.pm = R.from.slice(0, 7); } }
     K.af = 'all'; K.tf = 'all'; K.showAll = 0; K.op = K.op;
-    var Rc = rgCur(); rgMonths(Rc).forEach(function(m){ if(K.who && !K.kp[K.who + '|' + m]) loadKp(K.who, m); });
+    var Rc = rgCur(); rgMonths(Rc).forEach(function(m){ var kk = K.who + '|' + m; if(K.who && (!K.kp[kk] || (K.kp[kk]._stale && !K.kp[kk]._asked))){ if(K.kp[kk]) K.kp[kk]._asked = 1; loadKp(K.who, m); } });
     paint();
   };
   window.__kraPickMonth = function(ym){ if(ym) window.__kraRange('ym', ym); };
@@ -390,7 +396,7 @@
     var kpOne = K.kp[K.who + '|' + ymSel];
     var mList = (kp && kp.months) || (function(){ var o = [], d = new Date(); for(var i = 0; i < 12; i++){ var z = new Date(d.getFullYear(), d.getMonth() - i, 1); o.push(z.getFullYear() + '-' + ('0' + (z.getMonth() + 1)).slice(-2)); } return o; })();
     var mLab = function(m){ return MN[Number(m.slice(5, 7)) - 1] + (m.slice(0, 4) !== mList[0].slice(0, 4) || m === mList[0] ? ' ' + m.slice(0, 4) : ''); };
-    var loadingTxt = rgMonths(RG).some(function(m){ return !K.kp[K.who + '|' + m] || K.kpBusy === K.who + '|' + m; }) ? '<span class="kr-mut">loading…</span>' : '';
+    var loadingTxt = rgMonths(RG).some(function(m){ return !K.kp[K.who + '|' + m]; }) ? '<span class="kr-mut">loading…</span>' : rgMonths(RG).some(function(m){ return K.kpBusy === K.who + '|' + m || (K.kp[K.who + '|' + m] || {})._stale; }) ? '<span class="kr-mut">↻ updating…</span>' : '';
     var curKey = K.rg ? K.rg.key : (ymSel === t.slice(0, 7) ? 'month' : (function(){ var d = new Date(t + 'T00:00:00'); d.setDate(1); d.setMonth(d.getMonth() - 1); return d10(d).slice(0, 7) === ymSel ? 'lastmonth' : 'ym'; })());
     var dateBox = '<div class="kr-card kr-date"><b style="font-size:15px">📅 Dates</b><input type="date" id="krD1" value="' + RG.from + '"> → <input type="date" id="krD2" value="' + RG.to + '"><span class="kr-mut">' + dDays(RG.from, RG.to) + ' day' + (RG.from === RG.to ? '' : 's') + '</span>' +
       [['today','Today'],['week','This week'],['lastweek','Last week'],['month','This month'],['lastmonth','Last month']].map(function(c){ return '<span class="kr-c' + (curKey === c[0] ? ' on' : '') + '" onclick="__kraRange(\'' + c[0] + '\')">' + c[1] + '</span>'; }).join('') +
