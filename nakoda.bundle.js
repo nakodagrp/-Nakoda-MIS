@@ -1685,7 +1685,7 @@ function initInstall(){
    someone their app is stale, which matters a lot here: staff who assumed the mismatch banner was just
    always-on noise had no reliable signal to go tap "Check update" after a real deploy. Bump this to
    match sw.js's CACHE_VERSION on every deploy that changes sw.js — the two must always agree. */
-var APP_BUILD='v544';   /* v544: My target card = money targets only (no calls / meetings boxes; people with only call targets get no card) */  var APP_BUILD_543='v543';   /* v543: 🎯 My target card on the Dashboard above Attendance (own target, Sales = month, PathConnect / Content = week; needs 58_KraExtras kx-v543 + Nakoda Sales v2.7) */  var APP_BUILD_542='v542';   /* v542: KRA & KPI — staff see only their own profile + the top 6 names & scores (not clickable); Operations Manager, Anurag, Sihir, Manoj, Talha, Director, MIS, EA open anyone; Branch Manager own branch */  var APP_BUILD_541='v541';   /* v541: Checklist setup — 🗑 Delete in Edit checklist task (asks first; stops from tomorrow, today's open one removed, history kept; needs 59_AttTaskClean.gs v3; MIS / Director / Admin) + Monthly 'Day of the month' now saves the picked day (was going back to 1). */  /* v540 was: */    /* v540: KRA person page — every box follows the picked dates: apps with no day-by-day list (Nakoda Sales, CRM, Marketing, HR …) are asked for exactly those dates (op kraPerson rfrom/rto → each app's kpiFeed, targets cut to the days); 'counting for these dates…' then kept on the device 6 h. Needs 58_KraExtras kx-v540. */  /* v539 was: */   /* v539: KRA person page INSTANT — the last answer per person + month is kept on the device (12 newest) and shown at once, fresh data replaces it quietly ('↻ updating…'); 'from hr' → 'from Nakoda HR'. */  /* v538 was: */   /* v538: Attendance — punch place in words (full address from the GPS point, filled by 62_AttGeocode every 5 min) + distance from branch (km over 1 km, green inside the area ✓ / red outside), In and Out places; calendar day the same. */  /* v537 was: */   /* v537: KRA — Phlebo 'Amount resell' with no target uses the resell slabs automatically (₹500→5 · ₹1,500→10 · ₹3,000→15 · ₹15,000→25 points; week = limits cut to its days), no KRA-weights setting needed. */  /* v536 was: */   /* v536: Attendance — a punch needs a LIVE GPS fix (≤ 60 s): the fix saved on the phone no longer counts, GPS turned off → button locked at once (watch error), fix refreshed every ~25 s while the card is on screen. Net on or off. */  /* v535 was: */   /* v535: Checklist setup — one row per person (name · role · '2 daily · 6 monthly · 8 tasks'), tap a row → its tasks open below (✎ Edit), labels no longer stretched. Includes v534 attendance: Check in / out locked until the location is found + v533 GPS without internet. */  /* v532 was: */   /* v532: KRA — Points by slab (e.g. resell ₹500/1,500/3,000/15,000 → 5/10/15/25, no target) · Checklist & Delegation with nothing given = full points · KRA weights 'from' app list keeps your pick + Nakoda HR / Content · Attendance: no location = not marked (Try again), instant when GPS is warm · Checklist setup new design (search, one card per person, every task, no %). */  /* v531 was: */   /* v531: KRA person page — Phlebo Visit (and any app that sends day-by-day lines) counted for ANY dates: a week shows that week's resell ₹, visits, visits on time; month target cut to the days; Mon–Sun bars on each box (tap a bar → that day); 📊 Week by week table under the calendar (kra.js only). */  /* v530 was: */   /* v530 = live v529 (attendance att2-v1.7) + 🌸 Nakoda HR in the MIS (hrlink.js: HR icon, Approve hiring ✓ / ✕ / Open, OK on join info) */   /* v521: KRA person page — Nakoda Content reels / posts for ANY dates (a week = 3 reels + 3 posts, from the app's own lines + weekly target); the box shows reels and posts separately. Needs Nakoda Content v2.12 + 56_KraWeights v521. */  /* v520 was: */   /* v520: KRA person page — click anywhere on a box (no 'tap for details' button) → its every line opens at once right below the boxes (blue border + arrow); 'How the score is made' bar + Rules row removed (boxes right after the date box); week calendar + report card beside it under the details. Includes v519 (full week = weekly target ₹80,000). */  /* v519 was: */   /* v519: KRA Target box — target for the whole picked dates (a full week = the weekly target ₹80,000, not cut at today). */  /* v518 was: */   /* v518: KRA PERSON PAGE — total score on top, 📅 date box (Today · This week · Last week · This month · Last month · any dates) drives the boxes, lists and score; tap any box = its full list (jobs / every attendance day with why / PathConnect payments with client + week table / team / app lines) + Excel; calendar by week with week results + report card; a part with nothing due shows 0, never blank. Includes v516 Nakoda Content (cntlink.js). */  /* v514 was: */   /* v514: KRA & KPI — Search a name, role or branch row above the people cards (filters as you type, works with the grade boxes). */  /* v513 was: */   /* v513: KRA weights — ↻ Ask the apps again (fresh numbers, no 20-min wait); wanted numbers like “Amount - Pathconnect” connect by themselves to PathConnect · Amount ₹ (approved payments); FMS = every app job in My Tasks. */  /* v512 was: */   /* v512: KRA BY PERSON — one KRA for many people by name, each with their OWN target from the app (PathConnect approved payments ₹ via MisKraFeed.gs), Delegation / FMS / Checklist as separate parts, ⚖ Everyone-in-this-KRA table (target from app · achieved · score) + Where each target is set; person page: this week, target week by week + approved payments, activity Try again. Includes v510 pcpay.js + v511 per-week target. */  /* v509 was: */   /* v509: KRA weights — Add person / Add a person by name searches the EMPLOYEES list (every employee not left; also everyone scored this month), first + last name in any order (kraw.js; 56_KraWeights kwStaff_). */  /* v508 was: */   /* v508: ⚖ KRA weights BY PERSON NAME — People · own KRA (+ Add person: copy of role KRA / another KRA / empty; changed parts marked 'was N'; ↺ Same as role again; Remove → back to role), add a person by name to any KRA (works with a different MIS role); order own → named → role → Default (kraw.js; 56_KraWeights v508). Includes v507 phone notifications (push.js). */  /* v506 was: */   /* v506: KRA POINTS — every part earns its % × weight (no number = 0, never a false 100); work parts (visits, calls, follow-ups, tasks, approvals) count on time 1 · late ½ · not done 0; late in after duty start + grace = half day; Operation Manager 'Team performance 50%'; person page: how the score is made, rules, part boxes with on time / late / not done, all work by type, activity with status + credit, calendar with punch times; ⚖ KRA weights: Use the new structure, late value per part, attendance grace (kra.js, kraw.js; 56_KraWeights + 52_WorkKra + 45_DashHub v506). Includes v504 Accounts icon (acclink.js) + v505 Ritaben attendance view. */  /* v503 was: */   /* v503: ⚖ KRA weights — COUNTED FROM you can type: searches the numbers of every connected app in your own words (typos ok), several numbers can be added up into one part, a number no app sends yet is saved as WANTED and connects by itself when the app sends it, 'Wanted numbers' card (copy / Excel) (kraw.js; 56_KraWeights resolve + sum). */  /* v502 was: */    /* v502: KRA — less than half of a KRA counted (app sends no numbers) → old formula + clear note (no false 100); ⚖ KRA weights: red NOT SAVED bar, yellow 'MIS role left in Default → + Add' bar, 'Numbers from the apps' line; pages fit a laptop screen (preview / attendance move under, boxes wrap, sideways scroll if needed). */  /* v501 was: */    /* v501: ⚖ KRA weights FINAL LAYOUT — parts as a readable list (full name + counted from + target + weight), tap a part → edit panel beside the list (name, full counted-from list grouped by app, target per month / day, weight − / +, total check, Remove, Done; phone = full screen with ←), wider grade names, preview in 3 columns with a not-counted warning (kraw.js). Includes v500 instant. */  /* v500 was: */    /* v500: ⚖ KRA weights INSTANT — opens from the copy on this device, fast load (no app calls) + preview numbers in the background, Save shows ✓ at once and sends in the background (changes kept on screen if refused), everything fetched quietly after login (kraw.js; 56_KraWeights ops kwGet fast + kwPeople). */  /* v499 was: */    /* v499: KRA & KPI PERSON PAGE — month picker (last 12 months), boxes = the person's KRA parts from ⚖ KRA weights (weight, done / target, %, points; grey = not counted yet), own score sum, ALL ACTIVITY of the month with 'Counted in' tags + filters + Excel, TASKS of the month (on time / late / not done / open), attendance calendar with punch times; old 6 boxes + KRA table removed (kra.js; backend 56_KraWeights op kraPerson + 45_DashHub; Phlebo v1.12 kraLines). */  /* v498 was: */    /* v498: ⚖ KRA WEIGHTS tab (MIS admin only): per role — parts (name, counted from, target, weight %), MIS roles, managers own/team %, starts-from month, grades (Excellent 90+, Good 75+, Average 60+, Below average 35+, Poor below 35); Save only when each role = 100 %; live preview; All roles table + Copy; Change history. KRA & KPI scores each person with their role's weights from the start month, shows their KRA parts (kraw.js, kra.js, dashhub.js; backend 56_KraWeights.gs + 52_WorkKra / 45_DashHub v498). */  /* v497 was: */    /* v497: INVENTORY KITS — Add reagent: 'Inside one kit' bottles (R1 2×27 ml + R2 1×18 ml = 72 ml) and 'Sent to branches as' whole kit / bottle / set + how many in one kit; QC buys in kits, requests / sends / received in the send unit (e.g. buy 1 kit of 4, send 1 bottle), stock shows '1 kit + 3 bottles'; too-much warning (> 3 months of use) — inv2.js; backend 55_Inv2.gs v497. */  /* v496 was: */    /* v496: INVENTORY REQUESTS — branch raises a request (urgent / this week, low items filled in) → QC decides each item: from Udhana stock or buy from a vendor (to the branch or to Udhana) → Udhana 'Packed & sent' → branch ✓ Received (stock updated); the branch sees every step (timeline + Dashboard bell); Udhana = main store; PC + QC see all stock and purchases (PC view only) — inv2.js; backend 55_Inv2.gs v496. */  /* v495 was: */    /* v495: NEW INVENTORY (inv2.js; backend 55_Inv2.gs, router 'inv2'): every reagent counted in TESTS (per test / by ml / per kit / per strip, cost per test, GST, branch price +10%), View stock week by week (red < minimum order, green > 1 month of tests), vendor order → HQ store or direct to branch → weekly 'Send all to branches' → branch Received, Tests done upload (Excel / CSV, names remembered, packages, 2-reagent tests, replace / undo), monthly audit, opening stock; everything instant (saved on the phone, background saving, own popups). Old inventory.js / stockauto.js / purchase.js / invdash.js out of the bundle. */  /* v494 was: */    /* v494: FIX — v493's invdash.js had a missing quote (syntax error) → the whole app stopped at load and Sign in only reloaded the page. Same features as v493. */  /* v493 was: */    /* v493: INVENTORY BACK in the MIS — menu item + screens (inventory.js, stockauto.js, purchase.js back in the bundle; navtrim.js) + NEW Overview tab (invdash.js): Below MIN / Near MIN / Open indents / Waiting on me / Stock value tiles (click = list or tab), Order now (Order → Raise request filled), Indents by step, Stock health by branch. Backend 09_Inventory / 11_StockAuto / 12_Purchase + router lines unchanged. */  /* v492 was: */    /* v492: TASKS — checklist SUB-STEPS: MIS admin adds steps in Checklist setup (Enter to add, drag ⋮⋮ to reorder, ✕ remove, max 15, 'Done only after all steps'); doer ticks steps during the day (each tick saved with its time, op 'step'), row shows '1 of 3 steps', Done unlocks when all ticked; finished rows show '3 of 3 steps ✓' + View steps with times (tasks2.js; backend 53_Tasks v492). */  /* v491 was: */   /* v491: Nakoda Accounts Review / Approve / Reject now call the MIS server (NAKODA_CONFIG.API_URL) — v490 called the page itself → '405 Not Allowed' (accappr.js). */  /* v490 was: */   /* v490: Nakoda Accounts tasks — ✓ Approve / ✕ Reject right in the My tasks row (Reject needs a note), PDF patient lists drawn page by page so they show on phones, clear message if the MIS server sends an error page (accappr.js, tasks2.js). */  /* v489 was: */   /* v489: NAKODA ACCOUNTS bill approval INSIDE the MIS — My tasks ▸ 📄 Review opens the bill, patient list and client history; ✓ Approve / ↩ Send back here, Nakoda Accounts updates by itself, the row leaves at once (accappr.js, tasks2.js, dashhub.js; backend 54_AccBridge.gs + router 'acc'). */  /* v488 was: */   /* v488: TASKS — a finished task (checklist or delegation) no longer comes back as open: lists asked before my last save finished are ignored, and tasks I finished today are kept on this phone so an older list can't show them again; 'Already done' keeps it green (tasks2.js only). */  /* v487 was: */   /* v487: TASKS — doer gets a new task within ~15 s and the giver's row turns light green within ~15 s (tiny 15 s check, op 'stamp'; 🔔 message); rows show who gave it, when, deadline, priority, proof needed + details, NEW until opened, tap a row → full task card; giver sees the photo proof inside the MIS (op 'proof', no Google login); what I finished today stays light green on my Dashboard; Nakoda Payroll removed from the left menu (tasks2.js, dashhub.js, payslip.js; backend 53_Tasks v487). */  /* v486 was: */   /* v486: TASKS — popups open and close at once (staff list kept on the phone, Done / Give / New date / Approve change the list at once and save in the background; a failed save shows a red message and reopens the popup with your text); tasks you gave that the doer finished turn GREEN (My Tasks ▸ Given by me on top, Dashboard "✓ Tasks you gave — finished today" rows + Done by them chip, ✕ hides) — tasks2.js; backend 53_Tasks v486. */  /* v485 was: */   /* v485 (= v484 task system + the v483 changes): branch / month / refresh in the top bar · CRM / Marketing / PathConnect / Sales boxes out of the left menu · Follow-ups + Leave out of the app bar, icons in full colour (homebar.js) · KRA & KPI: level boxes are buttons (tap → lift + only those people), doctors left out, list + every profile instant from the saved copy (kra.js; backend 52_WorkKra / 45_DashHub op 'persons'). */  /* v484 was: */      /* v484: TASK SYSTEM — new My Tasks page (every task in one list: checklist, given tasks, own tasks, leave + attendance approvals, new-date requests, old MIS tasks, app tasks; tabs Today · Overdue · Upcoming · Approvals · Given by me · Done · Team), Dashboard My tasks today = same list, + Give a task / + My own task, New date, Done with photo / note / number proof, Checklist setup page (MIS admin), old Recurring menu hidden once paused (tasks2.js, dashhub.js, leave2.js; backend 53_Tasks.gs + 52_WorkKra.gs). */  /* v482 was: */   /* v482: Home app bar in design H4 — pastel gradient bar, coloured app icons, red KRA trophy (homebar.js, dashhub.js). */  /* v481 was: */      /* v481: HOME redesign (design D) — red app bar with clickable app icons that lift on touch (homebar.js), KRA & KPI one row on the Dashboard → new KRA & KPI tab with profile cards + person dashboard (kra.js; backend 52_WorkKra / 45_DashHub op 'person'). */  /* v480 was: */      /* v480: ACCOUNTS REMOVED COMPLETELY — Dashboard 'By branch · business' block + 'not counted' strip gone, no Accounts calls, accounts.js / finance.js / statementtable.js / bankpreview.js out of the bundle (backend 03_Router v480; 18_Accounts, 19_BankImport, 36_DoctorCot deleted). */  /* v479 was: */      /* v479: ACCOUNTS removed from the menu (navtrim.js). All Accounts data is copied to Google Drive once by ZZ_ExportAccounts.gs (folder per branch + month) for the accountant. */  /* v478 was: */      /* v478: LEAVE — own sheet 'Nakoda Leave — data', Approve / Reject / Apply change the screen at once, no buttons after a decision, 🌴 Leave card on the Dashboard (leave2.js; backend 50_LeaveV2.gs v478, op 'notice'). */  /* v477 was: */      /* v477: KRA & KPI table in its own scroll box — titles fixed on top, # + name fixed on the left; Marketing 'messages failed' task gets ✓ Close (Dashboard + Follow-ups; backend 43_FollowupHub op 'close' — back only if more messages fail). */  /* v476 was: */      /* v476: My tasks + Follow-ups — a task the doer finished in the app disappears at once (fresh read when the MIS comes back on screen); Follow-ups ✓ Done has NO popup (PC check = off your list until tomorrow), doer gets Open ↗; NEW KRA & KPI — work done · on time · not done · late from every system + attendance, manager = 50% own + 50% team, best first, Excellent/Good/Average/Poor (dashhub.js, fuhub.js; backend 43_FollowupHub, 45_DashHub, 52_WorkKra); Executive Assistant = Director (05_Employees, 50_LeaveV2). */  /* v475 was: */      /* v475: Payslip tab shows ONLY the latest payslip (no month list); old / broken rows ignored (payslip.js). */  /* v474 was: */   /* v474: Payslip on phones — the payslip table stays a real table (MIS phone rule turned it into empty cards) and fits the screen (payslip.js). */  /* v473 was: */   /* v473: PAYSLIP tab (payslip.js) — staff see their own payslips (MIS ▸ Payslip, red dot = new, Dashboard card, Download PDF); ₹ Nakoda Payroll button for Accountant / Anurag Shukla. Backend 51_PayBridge.gs (router 'pay'). */  /* v472 was: */   /* v472: Leave — pick ANY days (24, 25, 28…) in one request, each Full / First half / Second half; HR approves everyone incl. MIS, PC, CRM Head, Content Creator, EA (backend 50_LeaveV2.gs v472); 'System Administrator' never an approver. */  /* v471 was: */    /* v471: NEW LEAVE SYSTEM (leave2.js + backend 50_LeaveV2.gs, router 'lv2'): team calendar, monthly report + Excel, Sunday workers, Apply for leave window, Approve / Reject popup with note, first approval wins, FYI to other approvers, cards on My Tasks. Leave back in the menu. */  /* v470 was: */    /* v470: Recurring Tasks back in the menu (recurring.js back in the bundle). Calendar kept. Still removed: Patient CRM, CRM Performance, Sample Collection, Leave, Field Work, Inventory, Payment Request, Payroll, Bulk Message Send, Timely Message. */  /* v469 was: */    /* v469: MENU — Calendar back; Recurring Tasks, Patient CRM, CRM Performance, Sample Collection, Leave, Field Work, Inventory, Payment Request, Payroll, Bulk Message Send, Timely Message removed; their front-end files (messaging, leave, inventory, stockauto, purchase, payreq, recurring, patients, quicklog) no longer in the bundle. */  /* v468 was: */    /* v468: MENU TRIM — Calendar, Patient CRM, CRM Performance, Sample Collection, Leave, Field Work, Inventory, Payment Request, Payroll, Bulk Message Send, Timely Message removed from the menu (navtrim.js; screens only — no backend / data change). */  /* v467 was: */    /* v467: Dashboard My tasks — Open opens THAT app at that lead (CRM patient / cold lead, PathConnect lead, Marketing campaigns) in a new tab, signed in; back on the MIS the list is asked again and a finished task disappears (dashhub.js). Apps: CRM Index v2.19, PathConnect Index v1.11, Marketing Index v1.9. */  /* v466 was: */    /* v466: Dashboard My tasks → Open shows ONLY that lead on the Follow-ups page (banner + Show all). */  /* v465 was: */    /* v465: Follow-ups FMS tab — REAL numbers at every step from each app (fmsFeed: Nakoda CRM, PathConnect, Marketing) + 'N open' under each. Backend 43_FollowupHub.gs v465. */  /* v464 was: */    /* v464: Follow-ups — By person / FMS tabs keep their own chip; every FMS shows its full flow. */  /* v463 was: */    /* v463: FOLLOW-UPS — 5 boxes clickable (instant), By person tables (FMS · Step · Task · Lead · Due · Status), FMS tab, ⏰ Call later, Excel. Backend 43_FollowupHub.gs v463. */  /* v462 was: */    /* v462: NAKODA SALES button — sidebar (under PathConnect CRM) + Dashboard card with your due today / overdue camp-lead follow-ups and visits this week; opens Nakoda Sales already signed in (saleslink.js; backend 42_SalesBridge 'url', no change). */  /* v461 was: */   /* v461: Attendance card on the Dashboard loads first and shows 'Checking…' instead of a wrong Check in until the server answers; reloads when the app is reopened; KRA & KPI / card sending start 4 s later (dashhub.js). */  /* v460 was: */   /* v460: MIS screens back on GitHub (fast open, offline punch queue, background sync) + v458/v459 Dashboard (dashhub.js: My tasks · KRA & KPI · card sending all branches · by-branch business) + v457 view-only attendance kept. */  /* v457 was: */   /* v457: Sihir Mehta can VIEW all staff attendance (Attendance → All staff — view only). Backend 46_AttViewers.gs. */  /* v456 was: */    /* v456: WhatsApp Templates menu also for the CRM Head role (needs 44_WaTplCrmHead.gs). Also rebuilds v455 (Follow-ups filter CSS) from the root files. */  /* v455 was: */    /* v455: Follow-ups — filter row (branch / people / search) no longer stretched full width (fuhub.js CSS). */    /* v454 was: */    /* v454: FOLLOW-UPS — doer name first (like the old PC page) with their phone, Call / WhatsApp to the doer, ✓ Completed; a follow-up appears only 5 min before its time (CRM date-only = 09:00), no next-7-days list (fuhub.js + 43_FollowupHub.gs v454). */    /* v453 was: */    /* v453: FOLLOW-UPS page rebuilt — every follow-up from Nakoda CRM + PathConnect CRM + Nakoda Marketing, one tab per app, ✓ Done saves in the app (fuhub.js; backend 43_FollowupHub.gs). Old overdue tasks / attendance / training items removed from this page. Menu item shown to everyone (own follow-ups; managers see all). */    /* v452 was: */    /* v452: ATTENDANCE — out more than 15 min before shift end = Half day (note text; rule in 41_EarlyOut.gs). Merged with v450 (cards any number, cardbatch in pclink.js) + v451 (CRM no login, crmlink.js), which were missing from the root files. */  /* v451 was: */    /* v451: Open CRM button signs in to the CRM by itself (no CRM login page). */  /* v450 was: */   /* v450: Membership Cards — send any number of cards at once (split in parts of 200 by the page, cardbatch.js). */  /* v449 was: */   /* v449: PathConnect CRM (Digital Pathology + Pathoflex sales CRM) — sidebar button + Dashboard card with your due-today / overdue follow-ups (pclink.js). Backend: 41_PcBridge.gs + 1 line in 03_Router.gs. */    /* v448 was: */    /* v448: Attendance card first on the Dashboard — Check in / Check out there + In / Out time and location. */    /* v447: iPhone Check in safety net (card only rebuilt when it changed) + build-bundle.py refuses a bundle that lost a fix. */    /* v446: MERGE — v445 (Nakoda Marketing button) + v444 iPhone Check in / Check out fix, which the Marketing build had left out (it was built from older files). */    /* v445: Nakoda Marketing button opens Marketing's own Apps Script link (told to the MIS by Marketing itself) — no /mkt/ folder on GitHub. */  /* v444 was: */   /* v444: NAKODA MARKETING button — sidebar (above Bulk Message Send) + Dashboard card; Marketing is a separate app in /mkt/ (mktlink.js). Backend: 37_MktBridge.gs + 03_Router.gs (v444). */  /* v443 was: */   /* v443: DOCTOR COT — Accounts tab (+ ADD: date, branch, amount, photo, note) + Dashboard by-branch column; Cash shown after COT. Needs 36_DoctorCot.gs + 03_Router.gs. */    /* v442: MEMBERSHIP CARDS — click (or touch) and drag down the tick boxes to tick many cards at once. */    /* v441: Nakoda CRM button also for Samira Pathan (by name, crmlink.js). */    /* v440: ATTENDANCE — your day-by-day list shows the real punch location (needs 35_AttMyLoc.gs). */    /* v439: ATTENDANCE — IN / OUT photo boxes removed (Approve screen + your day-by-day list); time + location only. */    /* v438: ATTENDANCE — no selfie; punch = time + location (shown on the card). */  /* v437: Nakoda CRM button only for MIS / Director / Operations Manager / CRM roles (crmlink.js). */  /* v436: */   /* v436: Nakoda CRM "Send card (WhatsApp API)" opens the MIS card popup (crmlink.js #crmcard=). */    /* v435: Open CRM button — Nakoda CRM is a separate app in /crm/ (crmlink.js); MIS backend adds the 'crm' bridge (29_CrmBridge.gs). */  /* v434: */   /* v434: Bulk Message Send / Timely Message — once-only rule: the same template is never sent twice to the same mobile (Skipped), a different template still goes. */  /* v433: */   /* v433: Dashboard cards board — Per day / Issued also count cards SENT by Bulk Message Send (every branch, each person once). Backend v433 (34_CardBulkSent.gs). */  /* v432: */    /* v432: Membership Cards — Issued from / to date filter with a summary (Bulk Message Send cards counted) and an Issued column; Dashboard cards board — Per day shows the number only. */  /* v431: */    /* v431: Attendance — 3h-shift staff no longer Half day for a full shift (limit = shift length − 15 min, max 4h); night duty can punch out after 12 midnight (closes yesterday's shift); the screen no longer wipes a real check-in because of a stale offline copy. Backend v431 (33_AttNight.gs). */  /* v430: */    /* v430: Bulk Message Send — ⚙ Limit per campaign (messages per day, rest stay Pending); Dashboard Membership cards — Per day column + day picker, Issued = 1st → selected day. */  /* v429: Bulk Message Send — Add Leads sends up to 1,000 leads in one trip and the server dedupes by reading 3 columns, not the whole sheet. */  /* v428: */   /* v428: Branches — "Use my current location" no longer fails with "allow location access" when GPS is merely slow: 20 s GPS try + network fallback, real reason shown, accuracy (±m) shown. */  /* v427:   /* v427: Attendance — an older day's saved punch sent today no longer shows as today's check-in (the phantom "In ✓" + Check out button); a refused punch no longer leaves "Done for today" on screen. */  /* v426:   /* v426: release of the v425 attendance fixes (early-out half day, lost punch-out, forgot punch-out = half day, no-location reason). */  /* v425:   /* v425: Attendance — forgot to punch out = Half day even when a manager approved the check-in (31_AttFix.gs attHourlyFix_); the punch card warns when location is blocked / on a computer, and the note now says WHY there was no location. */  /* v424:   /* v424: Attendance — an early check-out (under 4h) stays Half day: setting Full day on such a day now asks for a reason; approvals can no longer wipe a punch-out; a past day with no punch-out says "No punch-out received". Backend v424 (31_AttFix.gs + 03_Router.gs). */  /* v423:   /* v423: Bulk Message Send / Timely Message for CRM staff (own branch only, enforced server-side) + an "Are you sure?" popup on Cancel/Delete campaign. */  /* v422:   /* v422: Membership Cards — branch staff see only their own branch's cards; Operations Manager / MIS / Director see all with a branch filter (30_CardScope.gs). Also carries backend v420–v421. */  /* v419:   /* v419: Bulk Message Send — card templates send each lead THEIR OWN card again (drawn from the real card design, 8 at a time, Drive direct link when WhatsBizAPI refuses); see sw.js's v419 note. */  /* v416:   /* v416: Bulk Message Send — card templates with an image use the previous (18 Sep) method exactly: one image + {{3}}.. filled once; see sw.js's v416 note. */  /* v415:   /* v415: Bulk Message Send — card templates get a "One image for everyone" mode (default): upload one image, fill {{3}}.. once, like the original screen; see sw.js's v415 note. */  /* v414:   /* v414: Bulk Message Send — Card design per template (upload a blank card, drag fields, every lead's card is drawn from it); see sw.js's v414 note. */  /* v413:   /* v413: SYNCED TO sw.js's CACHE_VERSION — Bulk Message Send: drag-and-drop card picture box (remembered per template), "Fix pictures & retry failed" with a what-was-fixed banner and per-row notes, and the top bar now also shows the BACKEND build (Router 'version' → backendBuild); see sw.js's v413 note. */  /* v410:   /* v410: SYNCED TO sw.js's CACHE_VERSION — Bulk Message Send makes its own card pictures + sample card picture fallback; see sw.js's v410 note. app.js itself only changed by this version-number line. */  /* v409: SYNCED TO sw.js's CACHE_VERSION — Bulk Message Send: Add Leads now REPLACES a mismatched card instead of skipping that person forever, and the "preparing card pictures" step no longer re-fetches the whole company's card list — see sw.js's v409 note. app.js itself only changed by this version-number line. */  /* v408: SYNCED TO sw.js's CACHE_VERSION — Bulk Message Send / Timely Message: Patient Delivery gets a "Retry failed (N)" button that resets a campaign's already-failed leads back to Pending in place (no delete + re-upload, which would just be reported as duplicates) so the next automatic send actually retries them — see sw.js's v408 note. app.js itself only changed by this version-number line. */  /* v406: SYNCED TO sw.js's CACHE_VERSION — Bulk Message Send: Gold / Platinum 7 campaigns now create the missing membership cards from the Excel; see sw.js's v406 note. app.js itself only changed by this version-number line. */  /* v405: SYNCED TO sw.js's CACHE_VERSION — Bulk Message Send: "Next batch" note + Change time button on Campaign History, explanation box in Patient Delivery, Total Leads tile fix; see sw.js's v405 note. app.js itself only changed by this version-number line. */  /* v404: SYNCED TO sw.js's CACHE_VERSION — Bulk Message Send: a Delete button on Completed/Failed campaigns (was Cancel only while active); see sw.js's v404 note. app.js itself only changed by this version-number line. */  /* v403: SYNCED TO sw.js's CACHE_VERSION — Bulk Message Send round 3: every active template is listed; card templates (Gold / Platinum / Platinum+ / Diamond / membership_card / Benefits) are filled per recipient from that person's OWN card; see sw.js's v403 note. app.js itself only changed by this one version-number line. */
+var APP_BUILD='v545';   /* v545: NEW TRAINING — My training (continue, courses by topic, quiz opens at 80 % watched, certificates, team + practical sign-off), ⚙ Manage videos (Everyone / roles, quiz, finish within, repeat, practical), Who has done it (4 boxes, by person / by video, 📞, 🔔 Remind, Excel). Needs 10_Training.gs trn-v545. */  var APP_BUILD_544='v544';   /* v544: My target card = money targets only (no calls / meetings boxes; people with only call targets get no card) */  var APP_BUILD_543='v543';   /* v543: 🎯 My target card on the Dashboard above Attendance (own target, Sales = month, PathConnect / Content = week; needs 58_KraExtras kx-v543 + Nakoda Sales v2.7) */  var APP_BUILD_542='v542';   /* v542: KRA & KPI — staff see only their own profile + the top 6 names & scores (not clickable); Operations Manager, Anurag, Sihir, Manoj, Talha, Director, MIS, EA open anyone; Branch Manager own branch */  var APP_BUILD_541='v541';   /* v541: Checklist setup — 🗑 Delete in Edit checklist task (asks first; stops from tomorrow, today's open one removed, history kept; needs 59_AttTaskClean.gs v3; MIS / Director / Admin) + Monthly 'Day of the month' now saves the picked day (was going back to 1). */  /* v540 was: */    /* v540: KRA person page — every box follows the picked dates: apps with no day-by-day list (Nakoda Sales, CRM, Marketing, HR …) are asked for exactly those dates (op kraPerson rfrom/rto → each app's kpiFeed, targets cut to the days); 'counting for these dates…' then kept on the device 6 h. Needs 58_KraExtras kx-v540. */  /* v539 was: */   /* v539: KRA person page INSTANT — the last answer per person + month is kept on the device (12 newest) and shown at once, fresh data replaces it quietly ('↻ updating…'); 'from hr' → 'from Nakoda HR'. */  /* v538 was: */   /* v538: Attendance — punch place in words (full address from the GPS point, filled by 62_AttGeocode every 5 min) + distance from branch (km over 1 km, green inside the area ✓ / red outside), In and Out places; calendar day the same. */  /* v537 was: */   /* v537: KRA — Phlebo 'Amount resell' with no target uses the resell slabs automatically (₹500→5 · ₹1,500→10 · ₹3,000→15 · ₹15,000→25 points; week = limits cut to its days), no KRA-weights setting needed. */  /* v536 was: */   /* v536: Attendance — a punch needs a LIVE GPS fix (≤ 60 s): the fix saved on the phone no longer counts, GPS turned off → button locked at once (watch error), fix refreshed every ~25 s while the card is on screen. Net on or off. */  /* v535 was: */   /* v535: Checklist setup — one row per person (name · role · '2 daily · 6 monthly · 8 tasks'), tap a row → its tasks open below (✎ Edit), labels no longer stretched. Includes v534 attendance: Check in / out locked until the location is found + v533 GPS without internet. */  /* v532 was: */   /* v532: KRA — Points by slab (e.g. resell ₹500/1,500/3,000/15,000 → 5/10/15/25, no target) · Checklist & Delegation with nothing given = full points · KRA weights 'from' app list keeps your pick + Nakoda HR / Content · Attendance: no location = not marked (Try again), instant when GPS is warm · Checklist setup new design (search, one card per person, every task, no %). */  /* v531 was: */   /* v531: KRA person page — Phlebo Visit (and any app that sends day-by-day lines) counted for ANY dates: a week shows that week's resell ₹, visits, visits on time; month target cut to the days; Mon–Sun bars on each box (tap a bar → that day); 📊 Week by week table under the calendar (kra.js only). */  /* v530 was: */   /* v530 = live v529 (attendance att2-v1.7) + 🌸 Nakoda HR in the MIS (hrlink.js: HR icon, Approve hiring ✓ / ✕ / Open, OK on join info) */   /* v521: KRA person page — Nakoda Content reels / posts for ANY dates (a week = 3 reels + 3 posts, from the app's own lines + weekly target); the box shows reels and posts separately. Needs Nakoda Content v2.12 + 56_KraWeights v521. */  /* v520 was: */   /* v520: KRA person page — click anywhere on a box (no 'tap for details' button) → its every line opens at once right below the boxes (blue border + arrow); 'How the score is made' bar + Rules row removed (boxes right after the date box); week calendar + report card beside it under the details. Includes v519 (full week = weekly target ₹80,000). */  /* v519 was: */   /* v519: KRA Target box — target for the whole picked dates (a full week = the weekly target ₹80,000, not cut at today). */  /* v518 was: */   /* v518: KRA PERSON PAGE — total score on top, 📅 date box (Today · This week · Last week · This month · Last month · any dates) drives the boxes, lists and score; tap any box = its full list (jobs / every attendance day with why / PathConnect payments with client + week table / team / app lines) + Excel; calendar by week with week results + report card; a part with nothing due shows 0, never blank. Includes v516 Nakoda Content (cntlink.js). */  /* v514 was: */   /* v514: KRA & KPI — Search a name, role or branch row above the people cards (filters as you type, works with the grade boxes). */  /* v513 was: */   /* v513: KRA weights — ↻ Ask the apps again (fresh numbers, no 20-min wait); wanted numbers like “Amount - Pathconnect” connect by themselves to PathConnect · Amount ₹ (approved payments); FMS = every app job in My Tasks. */  /* v512 was: */   /* v512: KRA BY PERSON — one KRA for many people by name, each with their OWN target from the app (PathConnect approved payments ₹ via MisKraFeed.gs), Delegation / FMS / Checklist as separate parts, ⚖ Everyone-in-this-KRA table (target from app · achieved · score) + Where each target is set; person page: this week, target week by week + approved payments, activity Try again. Includes v510 pcpay.js + v511 per-week target. */  /* v509 was: */   /* v509: KRA weights — Add person / Add a person by name searches the EMPLOYEES list (every employee not left; also everyone scored this month), first + last name in any order (kraw.js; 56_KraWeights kwStaff_). */  /* v508 was: */   /* v508: ⚖ KRA weights BY PERSON NAME — People · own KRA (+ Add person: copy of role KRA / another KRA / empty; changed parts marked 'was N'; ↺ Same as role again; Remove → back to role), add a person by name to any KRA (works with a different MIS role); order own → named → role → Default (kraw.js; 56_KraWeights v508). Includes v507 phone notifications (push.js). */  /* v506 was: */   /* v506: KRA POINTS — every part earns its % × weight (no number = 0, never a false 100); work parts (visits, calls, follow-ups, tasks, approvals) count on time 1 · late ½ · not done 0; late in after duty start + grace = half day; Operation Manager 'Team performance 50%'; person page: how the score is made, rules, part boxes with on time / late / not done, all work by type, activity with status + credit, calendar with punch times; ⚖ KRA weights: Use the new structure, late value per part, attendance grace (kra.js, kraw.js; 56_KraWeights + 52_WorkKra + 45_DashHub v506). Includes v504 Accounts icon (acclink.js) + v505 Ritaben attendance view. */  /* v503 was: */   /* v503: ⚖ KRA weights — COUNTED FROM you can type: searches the numbers of every connected app in your own words (typos ok), several numbers can be added up into one part, a number no app sends yet is saved as WANTED and connects by itself when the app sends it, 'Wanted numbers' card (copy / Excel) (kraw.js; 56_KraWeights resolve + sum). */  /* v502 was: */    /* v502: KRA — less than half of a KRA counted (app sends no numbers) → old formula + clear note (no false 100); ⚖ KRA weights: red NOT SAVED bar, yellow 'MIS role left in Default → + Add' bar, 'Numbers from the apps' line; pages fit a laptop screen (preview / attendance move under, boxes wrap, sideways scroll if needed). */  /* v501 was: */    /* v501: ⚖ KRA weights FINAL LAYOUT — parts as a readable list (full name + counted from + target + weight), tap a part → edit panel beside the list (name, full counted-from list grouped by app, target per month / day, weight − / +, total check, Remove, Done; phone = full screen with ←), wider grade names, preview in 3 columns with a not-counted warning (kraw.js). Includes v500 instant. */  /* v500 was: */    /* v500: ⚖ KRA weights INSTANT — opens from the copy on this device, fast load (no app calls) + preview numbers in the background, Save shows ✓ at once and sends in the background (changes kept on screen if refused), everything fetched quietly after login (kraw.js; 56_KraWeights ops kwGet fast + kwPeople). */  /* v499 was: */    /* v499: KRA & KPI PERSON PAGE — month picker (last 12 months), boxes = the person's KRA parts from ⚖ KRA weights (weight, done / target, %, points; grey = not counted yet), own score sum, ALL ACTIVITY of the month with 'Counted in' tags + filters + Excel, TASKS of the month (on time / late / not done / open), attendance calendar with punch times; old 6 boxes + KRA table removed (kra.js; backend 56_KraWeights op kraPerson + 45_DashHub; Phlebo v1.12 kraLines). */  /* v498 was: */    /* v498: ⚖ KRA WEIGHTS tab (MIS admin only): per role — parts (name, counted from, target, weight %), MIS roles, managers own/team %, starts-from month, grades (Excellent 90+, Good 75+, Average 60+, Below average 35+, Poor below 35); Save only when each role = 100 %; live preview; All roles table + Copy; Change history. KRA & KPI scores each person with their role's weights from the start month, shows their KRA parts (kraw.js, kra.js, dashhub.js; backend 56_KraWeights.gs + 52_WorkKra / 45_DashHub v498). */  /* v497 was: */    /* v497: INVENTORY KITS — Add reagent: 'Inside one kit' bottles (R1 2×27 ml + R2 1×18 ml = 72 ml) and 'Sent to branches as' whole kit / bottle / set + how many in one kit; QC buys in kits, requests / sends / received in the send unit (e.g. buy 1 kit of 4, send 1 bottle), stock shows '1 kit + 3 bottles'; too-much warning (> 3 months of use) — inv2.js; backend 55_Inv2.gs v497. */  /* v496 was: */    /* v496: INVENTORY REQUESTS — branch raises a request (urgent / this week, low items filled in) → QC decides each item: from Udhana stock or buy from a vendor (to the branch or to Udhana) → Udhana 'Packed & sent' → branch ✓ Received (stock updated); the branch sees every step (timeline + Dashboard bell); Udhana = main store; PC + QC see all stock and purchases (PC view only) — inv2.js; backend 55_Inv2.gs v496. */  /* v495 was: */    /* v495: NEW INVENTORY (inv2.js; backend 55_Inv2.gs, router 'inv2'): every reagent counted in TESTS (per test / by ml / per kit / per strip, cost per test, GST, branch price +10%), View stock week by week (red < minimum order, green > 1 month of tests), vendor order → HQ store or direct to branch → weekly 'Send all to branches' → branch Received, Tests done upload (Excel / CSV, names remembered, packages, 2-reagent tests, replace / undo), monthly audit, opening stock; everything instant (saved on the phone, background saving, own popups). Old inventory.js / stockauto.js / purchase.js / invdash.js out of the bundle. */  /* v494 was: */    /* v494: FIX — v493's invdash.js had a missing quote (syntax error) → the whole app stopped at load and Sign in only reloaded the page. Same features as v493. */  /* v493 was: */    /* v493: INVENTORY BACK in the MIS — menu item + screens (inventory.js, stockauto.js, purchase.js back in the bundle; navtrim.js) + NEW Overview tab (invdash.js): Below MIN / Near MIN / Open indents / Waiting on me / Stock value tiles (click = list or tab), Order now (Order → Raise request filled), Indents by step, Stock health by branch. Backend 09_Inventory / 11_StockAuto / 12_Purchase + router lines unchanged. */  /* v492 was: */    /* v492: TASKS — checklist SUB-STEPS: MIS admin adds steps in Checklist setup (Enter to add, drag ⋮⋮ to reorder, ✕ remove, max 15, 'Done only after all steps'); doer ticks steps during the day (each tick saved with its time, op 'step'), row shows '1 of 3 steps', Done unlocks when all ticked; finished rows show '3 of 3 steps ✓' + View steps with times (tasks2.js; backend 53_Tasks v492). */  /* v491 was: */   /* v491: Nakoda Accounts Review / Approve / Reject now call the MIS server (NAKODA_CONFIG.API_URL) — v490 called the page itself → '405 Not Allowed' (accappr.js). */  /* v490 was: */   /* v490: Nakoda Accounts tasks — ✓ Approve / ✕ Reject right in the My tasks row (Reject needs a note), PDF patient lists drawn page by page so they show on phones, clear message if the MIS server sends an error page (accappr.js, tasks2.js). */  /* v489 was: */   /* v489: NAKODA ACCOUNTS bill approval INSIDE the MIS — My tasks ▸ 📄 Review opens the bill, patient list and client history; ✓ Approve / ↩ Send back here, Nakoda Accounts updates by itself, the row leaves at once (accappr.js, tasks2.js, dashhub.js; backend 54_AccBridge.gs + router 'acc'). */  /* v488 was: */   /* v488: TASKS — a finished task (checklist or delegation) no longer comes back as open: lists asked before my last save finished are ignored, and tasks I finished today are kept on this phone so an older list can't show them again; 'Already done' keeps it green (tasks2.js only). */  /* v487 was: */   /* v487: TASKS — doer gets a new task within ~15 s and the giver's row turns light green within ~15 s (tiny 15 s check, op 'stamp'; 🔔 message); rows show who gave it, when, deadline, priority, proof needed + details, NEW until opened, tap a row → full task card; giver sees the photo proof inside the MIS (op 'proof', no Google login); what I finished today stays light green on my Dashboard; Nakoda Payroll removed from the left menu (tasks2.js, dashhub.js, payslip.js; backend 53_Tasks v487). */  /* v486 was: */   /* v486: TASKS — popups open and close at once (staff list kept on the phone, Done / Give / New date / Approve change the list at once and save in the background; a failed save shows a red message and reopens the popup with your text); tasks you gave that the doer finished turn GREEN (My Tasks ▸ Given by me on top, Dashboard "✓ Tasks you gave — finished today" rows + Done by them chip, ✕ hides) — tasks2.js; backend 53_Tasks v486. */  /* v485 was: */   /* v485 (= v484 task system + the v483 changes): branch / month / refresh in the top bar · CRM / Marketing / PathConnect / Sales boxes out of the left menu · Follow-ups + Leave out of the app bar, icons in full colour (homebar.js) · KRA & KPI: level boxes are buttons (tap → lift + only those people), doctors left out, list + every profile instant from the saved copy (kra.js; backend 52_WorkKra / 45_DashHub op 'persons'). */  /* v484 was: */      /* v484: TASK SYSTEM — new My Tasks page (every task in one list: checklist, given tasks, own tasks, leave + attendance approvals, new-date requests, old MIS tasks, app tasks; tabs Today · Overdue · Upcoming · Approvals · Given by me · Done · Team), Dashboard My tasks today = same list, + Give a task / + My own task, New date, Done with photo / note / number proof, Checklist setup page (MIS admin), old Recurring menu hidden once paused (tasks2.js, dashhub.js, leave2.js; backend 53_Tasks.gs + 52_WorkKra.gs). */  /* v482 was: */   /* v482: Home app bar in design H4 — pastel gradient bar, coloured app icons, red KRA trophy (homebar.js, dashhub.js). */  /* v481 was: */      /* v481: HOME redesign (design D) — red app bar with clickable app icons that lift on touch (homebar.js), KRA & KPI one row on the Dashboard → new KRA & KPI tab with profile cards + person dashboard (kra.js; backend 52_WorkKra / 45_DashHub op 'person'). */  /* v480 was: */      /* v480: ACCOUNTS REMOVED COMPLETELY — Dashboard 'By branch · business' block + 'not counted' strip gone, no Accounts calls, accounts.js / finance.js / statementtable.js / bankpreview.js out of the bundle (backend 03_Router v480; 18_Accounts, 19_BankImport, 36_DoctorCot deleted). */  /* v479 was: */      /* v479: ACCOUNTS removed from the menu (navtrim.js). All Accounts data is copied to Google Drive once by ZZ_ExportAccounts.gs (folder per branch + month) for the accountant. */  /* v478 was: */      /* v478: LEAVE — own sheet 'Nakoda Leave — data', Approve / Reject / Apply change the screen at once, no buttons after a decision, 🌴 Leave card on the Dashboard (leave2.js; backend 50_LeaveV2.gs v478, op 'notice'). */  /* v477 was: */      /* v477: KRA & KPI table in its own scroll box — titles fixed on top, # + name fixed on the left; Marketing 'messages failed' task gets ✓ Close (Dashboard + Follow-ups; backend 43_FollowupHub op 'close' — back only if more messages fail). */  /* v476 was: */      /* v476: My tasks + Follow-ups — a task the doer finished in the app disappears at once (fresh read when the MIS comes back on screen); Follow-ups ✓ Done has NO popup (PC check = off your list until tomorrow), doer gets Open ↗; NEW KRA & KPI — work done · on time · not done · late from every system + attendance, manager = 50% own + 50% team, best first, Excellent/Good/Average/Poor (dashhub.js, fuhub.js; backend 43_FollowupHub, 45_DashHub, 52_WorkKra); Executive Assistant = Director (05_Employees, 50_LeaveV2). */  /* v475 was: */      /* v475: Payslip tab shows ONLY the latest payslip (no month list); old / broken rows ignored (payslip.js). */  /* v474 was: */   /* v474: Payslip on phones — the payslip table stays a real table (MIS phone rule turned it into empty cards) and fits the screen (payslip.js). */  /* v473 was: */   /* v473: PAYSLIP tab (payslip.js) — staff see their own payslips (MIS ▸ Payslip, red dot = new, Dashboard card, Download PDF); ₹ Nakoda Payroll button for Accountant / Anurag Shukla. Backend 51_PayBridge.gs (router 'pay'). */  /* v472 was: */   /* v472: Leave — pick ANY days (24, 25, 28…) in one request, each Full / First half / Second half; HR approves everyone incl. MIS, PC, CRM Head, Content Creator, EA (backend 50_LeaveV2.gs v472); 'System Administrator' never an approver. */  /* v471 was: */    /* v471: NEW LEAVE SYSTEM (leave2.js + backend 50_LeaveV2.gs, router 'lv2'): team calendar, monthly report + Excel, Sunday workers, Apply for leave window, Approve / Reject popup with note, first approval wins, FYI to other approvers, cards on My Tasks. Leave back in the menu. */  /* v470 was: */    /* v470: Recurring Tasks back in the menu (recurring.js back in the bundle). Calendar kept. Still removed: Patient CRM, CRM Performance, Sample Collection, Leave, Field Work, Inventory, Payment Request, Payroll, Bulk Message Send, Timely Message. */  /* v469 was: */    /* v469: MENU — Calendar back; Recurring Tasks, Patient CRM, CRM Performance, Sample Collection, Leave, Field Work, Inventory, Payment Request, Payroll, Bulk Message Send, Timely Message removed; their front-end files (messaging, leave, inventory, stockauto, purchase, payreq, recurring, patients, quicklog) no longer in the bundle. */  /* v468 was: */    /* v468: MENU TRIM — Calendar, Patient CRM, CRM Performance, Sample Collection, Leave, Field Work, Inventory, Payment Request, Payroll, Bulk Message Send, Timely Message removed from the menu (navtrim.js; screens only — no backend / data change). */  /* v467 was: */    /* v467: Dashboard My tasks — Open opens THAT app at that lead (CRM patient / cold lead, PathConnect lead, Marketing campaigns) in a new tab, signed in; back on the MIS the list is asked again and a finished task disappears (dashhub.js). Apps: CRM Index v2.19, PathConnect Index v1.11, Marketing Index v1.9. */  /* v466 was: */    /* v466: Dashboard My tasks → Open shows ONLY that lead on the Follow-ups page (banner + Show all). */  /* v465 was: */    /* v465: Follow-ups FMS tab — REAL numbers at every step from each app (fmsFeed: Nakoda CRM, PathConnect, Marketing) + 'N open' under each. Backend 43_FollowupHub.gs v465. */  /* v464 was: */    /* v464: Follow-ups — By person / FMS tabs keep their own chip; every FMS shows its full flow. */  /* v463 was: */    /* v463: FOLLOW-UPS — 5 boxes clickable (instant), By person tables (FMS · Step · Task · Lead · Due · Status), FMS tab, ⏰ Call later, Excel. Backend 43_FollowupHub.gs v463. */  /* v462 was: */    /* v462: NAKODA SALES button — sidebar (under PathConnect CRM) + Dashboard card with your due today / overdue camp-lead follow-ups and visits this week; opens Nakoda Sales already signed in (saleslink.js; backend 42_SalesBridge 'url', no change). */  /* v461 was: */   /* v461: Attendance card on the Dashboard loads first and shows 'Checking…' instead of a wrong Check in until the server answers; reloads when the app is reopened; KRA & KPI / card sending start 4 s later (dashhub.js). */  /* v460 was: */   /* v460: MIS screens back on GitHub (fast open, offline punch queue, background sync) + v458/v459 Dashboard (dashhub.js: My tasks · KRA & KPI · card sending all branches · by-branch business) + v457 view-only attendance kept. */  /* v457 was: */   /* v457: Sihir Mehta can VIEW all staff attendance (Attendance → All staff — view only). Backend 46_AttViewers.gs. */  /* v456 was: */    /* v456: WhatsApp Templates menu also for the CRM Head role (needs 44_WaTplCrmHead.gs). Also rebuilds v455 (Follow-ups filter CSS) from the root files. */  /* v455 was: */    /* v455: Follow-ups — filter row (branch / people / search) no longer stretched full width (fuhub.js CSS). */    /* v454 was: */    /* v454: FOLLOW-UPS — doer name first (like the old PC page) with their phone, Call / WhatsApp to the doer, ✓ Completed; a follow-up appears only 5 min before its time (CRM date-only = 09:00), no next-7-days list (fuhub.js + 43_FollowupHub.gs v454). */    /* v453 was: */    /* v453: FOLLOW-UPS page rebuilt — every follow-up from Nakoda CRM + PathConnect CRM + Nakoda Marketing, one tab per app, ✓ Done saves in the app (fuhub.js; backend 43_FollowupHub.gs). Old overdue tasks / attendance / training items removed from this page. Menu item shown to everyone (own follow-ups; managers see all). */    /* v452 was: */    /* v452: ATTENDANCE — out more than 15 min before shift end = Half day (note text; rule in 41_EarlyOut.gs). Merged with v450 (cards any number, cardbatch in pclink.js) + v451 (CRM no login, crmlink.js), which were missing from the root files. */  /* v451 was: */    /* v451: Open CRM button signs in to the CRM by itself (no CRM login page). */  /* v450 was: */   /* v450: Membership Cards — send any number of cards at once (split in parts of 200 by the page, cardbatch.js). */  /* v449 was: */   /* v449: PathConnect CRM (Digital Pathology + Pathoflex sales CRM) — sidebar button + Dashboard card with your due-today / overdue follow-ups (pclink.js). Backend: 41_PcBridge.gs + 1 line in 03_Router.gs. */    /* v448 was: */    /* v448: Attendance card first on the Dashboard — Check in / Check out there + In / Out time and location. */    /* v447: iPhone Check in safety net (card only rebuilt when it changed) + build-bundle.py refuses a bundle that lost a fix. */    /* v446: MERGE — v445 (Nakoda Marketing button) + v444 iPhone Check in / Check out fix, which the Marketing build had left out (it was built from older files). */    /* v445: Nakoda Marketing button opens Marketing's own Apps Script link (told to the MIS by Marketing itself) — no /mkt/ folder on GitHub. */  /* v444 was: */   /* v444: NAKODA MARKETING button — sidebar (above Bulk Message Send) + Dashboard card; Marketing is a separate app in /mkt/ (mktlink.js). Backend: 37_MktBridge.gs + 03_Router.gs (v444). */  /* v443 was: */   /* v443: DOCTOR COT — Accounts tab (+ ADD: date, branch, amount, photo, note) + Dashboard by-branch column; Cash shown after COT. Needs 36_DoctorCot.gs + 03_Router.gs. */    /* v442: MEMBERSHIP CARDS — click (or touch) and drag down the tick boxes to tick many cards at once. */    /* v441: Nakoda CRM button also for Samira Pathan (by name, crmlink.js). */    /* v440: ATTENDANCE — your day-by-day list shows the real punch location (needs 35_AttMyLoc.gs). */    /* v439: ATTENDANCE — IN / OUT photo boxes removed (Approve screen + your day-by-day list); time + location only. */    /* v438: ATTENDANCE — no selfie; punch = time + location (shown on the card). */  /* v437: Nakoda CRM button only for MIS / Director / Operations Manager / CRM roles (crmlink.js). */  /* v436: */   /* v436: Nakoda CRM "Send card (WhatsApp API)" opens the MIS card popup (crmlink.js #crmcard=). */    /* v435: Open CRM button — Nakoda CRM is a separate app in /crm/ (crmlink.js); MIS backend adds the 'crm' bridge (29_CrmBridge.gs). */  /* v434: */   /* v434: Bulk Message Send / Timely Message — once-only rule: the same template is never sent twice to the same mobile (Skipped), a different template still goes. */  /* v433: */   /* v433: Dashboard cards board — Per day / Issued also count cards SENT by Bulk Message Send (every branch, each person once). Backend v433 (34_CardBulkSent.gs). */  /* v432: */    /* v432: Membership Cards — Issued from / to date filter with a summary (Bulk Message Send cards counted) and an Issued column; Dashboard cards board — Per day shows the number only. */  /* v431: */    /* v431: Attendance — 3h-shift staff no longer Half day for a full shift (limit = shift length − 15 min, max 4h); night duty can punch out after 12 midnight (closes yesterday's shift); the screen no longer wipes a real check-in because of a stale offline copy. Backend v431 (33_AttNight.gs). */  /* v430: */    /* v430: Bulk Message Send — ⚙ Limit per campaign (messages per day, rest stay Pending); Dashboard Membership cards — Per day column + day picker, Issued = 1st → selected day. */  /* v429: Bulk Message Send — Add Leads sends up to 1,000 leads in one trip and the server dedupes by reading 3 columns, not the whole sheet. */  /* v428: */   /* v428: Branches — "Use my current location" no longer fails with "allow location access" when GPS is merely slow: 20 s GPS try + network fallback, real reason shown, accuracy (±m) shown. */  /* v427:   /* v427: Attendance — an older day's saved punch sent today no longer shows as today's check-in (the phantom "In ✓" + Check out button); a refused punch no longer leaves "Done for today" on screen. */  /* v426:   /* v426: release of the v425 attendance fixes (early-out half day, lost punch-out, forgot punch-out = half day, no-location reason). */  /* v425:   /* v425: Attendance — forgot to punch out = Half day even when a manager approved the check-in (31_AttFix.gs attHourlyFix_); the punch card warns when location is blocked / on a computer, and the note now says WHY there was no location. */  /* v424:   /* v424: Attendance — an early check-out (under 4h) stays Half day: setting Full day on such a day now asks for a reason; approvals can no longer wipe a punch-out; a past day with no punch-out says "No punch-out received". Backend v424 (31_AttFix.gs + 03_Router.gs). */  /* v423:   /* v423: Bulk Message Send / Timely Message for CRM staff (own branch only, enforced server-side) + an "Are you sure?" popup on Cancel/Delete campaign. */  /* v422:   /* v422: Membership Cards — branch staff see only their own branch's cards; Operations Manager / MIS / Director see all with a branch filter (30_CardScope.gs). Also carries backend v420–v421. */  /* v419:   /* v419: Bulk Message Send — card templates send each lead THEIR OWN card again (drawn from the real card design, 8 at a time, Drive direct link when WhatsBizAPI refuses); see sw.js's v419 note. */  /* v416:   /* v416: Bulk Message Send — card templates with an image use the previous (18 Sep) method exactly: one image + {{3}}.. filled once; see sw.js's v416 note. */  /* v415:   /* v415: Bulk Message Send — card templates get a "One image for everyone" mode (default): upload one image, fill {{3}}.. once, like the original screen; see sw.js's v415 note. */  /* v414:   /* v414: Bulk Message Send — Card design per template (upload a blank card, drag fields, every lead's card is drawn from it); see sw.js's v414 note. */  /* v413:   /* v413: SYNCED TO sw.js's CACHE_VERSION — Bulk Message Send: drag-and-drop card picture box (remembered per template), "Fix pictures & retry failed" with a what-was-fixed banner and per-row notes, and the top bar now also shows the BACKEND build (Router 'version' → backendBuild); see sw.js's v413 note. */  /* v410:   /* v410: SYNCED TO sw.js's CACHE_VERSION — Bulk Message Send makes its own card pictures + sample card picture fallback; see sw.js's v410 note. app.js itself only changed by this version-number line. */  /* v409: SYNCED TO sw.js's CACHE_VERSION — Bulk Message Send: Add Leads now REPLACES a mismatched card instead of skipping that person forever, and the "preparing card pictures" step no longer re-fetches the whole company's card list — see sw.js's v409 note. app.js itself only changed by this version-number line. */  /* v408: SYNCED TO sw.js's CACHE_VERSION — Bulk Message Send / Timely Message: Patient Delivery gets a "Retry failed (N)" button that resets a campaign's already-failed leads back to Pending in place (no delete + re-upload, which would just be reported as duplicates) so the next automatic send actually retries them — see sw.js's v408 note. app.js itself only changed by this version-number line. */  /* v406: SYNCED TO sw.js's CACHE_VERSION — Bulk Message Send: Gold / Platinum 7 campaigns now create the missing membership cards from the Excel; see sw.js's v406 note. app.js itself only changed by this version-number line. */  /* v405: SYNCED TO sw.js's CACHE_VERSION — Bulk Message Send: "Next batch" note + Change time button on Campaign History, explanation box in Patient Delivery, Total Leads tile fix; see sw.js's v405 note. app.js itself only changed by this version-number line. */  /* v404: SYNCED TO sw.js's CACHE_VERSION — Bulk Message Send: a Delete button on Completed/Failed campaigns (was Cancel only while active); see sw.js's v404 note. app.js itself only changed by this version-number line. */  /* v403: SYNCED TO sw.js's CACHE_VERSION — Bulk Message Send round 3: every active template is listed; card templates (Gold / Platinum / Platinum+ / Diamond / membership_card / Benefits) are filled per recipient from that person's OWN card; see sw.js's v403 note. app.js itself only changed by this one version-number line. */
 /* v402 (superseded by v403): SYNCED TO sw.js's CACHE_VERSION — see that file's v402 note (Bulk
    Message Send / Timely Message can now use "membership_benefits" templates safely, per-recipient
    card lookup). app.js itself only changed by this one version-number line. */
@@ -9730,241 +9730,690 @@ function renderMembershipCards(){
 
 
 /* ==== training.js ========================================================= */
-/* Nakoda MIS — Staff Training (role-tagged YouTube lessons + quiz, 7-day deadline, PC monitor). */
+/* v545 — NEW TRAINING (3 tabs, as approved 23 Dec):
+     🎬 My training      — "Continue where you left" + my courses (topics) with lessons, this month, certificates,
+                           team progress + practical sign-offs (Branch Manager).
+     ⚙ Manage videos     — videos by topic, filter chips, + Topic, + Add video panel (title, YouTube link, topic,
+                           Everyone / roles, quiz, pass mark, finish within, repeat, practical). MIS · Director · EA · HR · Content Creator.
+     Who has done it     — 4 boxes (tap = that list), by person grid / by video, filters, 📞, 🔔 Remind, Excel.
+                           MIS · Director · EA · HR · Operations Manager · Process Coordinator (all) · Branch Manager (own branch).
+   The player counts the part of the video really watched (YouTube player); the quiz opens at 80 %.
+   Backend: 10_Training.gs trn-v545 through action 'saveSection' + data.op (no router change).
+   Opens at once from the copy kept on this device, then refreshes quietly. */
 (function(){
-  function $id(i){ return document.getElementById(i); }
-  function ytId(u){ var m=String(u||'').match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/); return m?m[1]:''; }
-  function lvl(){ return (S.perms&&S.perms.level)||''; }
-  function canManage(){ return lvl()==='SUPER'||lvl()==='HR_ADMIN'||['HR','MIS','Executive Assistant','Content Creator','Director'].indexOf(S.user&&S.user.Role)>=0; }
-  function canMonitor(){ return lvl()==='SUPER'||['Process Coordinator','Operations Manager'].indexOf(S.user&&S.user.Role)>=0; }
+  var CFG = window.NAKODA_CONFIG || {};
+  var T = {tab:'my', my:null, man:null, who:null, wf:{view:'person', br:'', role:'', topic:'', q:'', od:false, box:''}, mf:{chip:'all'}, edit:null, busy:{}};
+  var MN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var KINDS = ['Onboarding','Role skills','Refresher','SOP update','Other'];
+  var KCOL = {'Onboarding':['#e8efff','#2549d6'], 'Role skills':['#e2f4e8','#15803d'], 'Refresher':['#fff3c4','#8a6100'], 'SOP update':['#fde8ea','#c62828'], 'Other':['#f1f1f5','#555']};
+  function $(i){ return document.getElementById(i); }
+  function E(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function tok(){ try{ return localStorage.getItem('nk_tok') || ''; }catch(e){ return ''; } }
+  function me(){ var s = window.S || {}; return (s.user && (s.user.EmpID || s.user.empId)) || ''; }
+  function role(){ var s = window.S || {}; return String((s.user && s.user.Role) || ''); }
+  function lvl(){ var s = window.S || {}; return (s.perms && s.perms.level) || ''; }
+  function guessCan(){
+    var r = role(), l = lvl();
+    return { manage: l==='SUPER' || l==='HR_ADMIN' || ['HR','MIS','Executive Assistant','Content Creator','Director'].indexOf(r)>=0,
+             whoAll: l==='SUPER' || l==='HR_ADMIN' || ['MIS','Director','Executive Assistant','HR','Operations Manager','Process Coordinator'].indexOf(r)>=0,
+             who: l==='SUPER' || l==='HR_ADMIN' || ['MIS','Director','Executive Assistant','HR','Operations Manager','Process Coordinator','Branch Manager'].indexOf(r)>=0 };
+  }
+  function can(){ return (T.my && T.my.can) || guessCan(); }
+  function fd(s){ if(!s) return ''; var p = String(s).split('-'); if(p.length<3) return s; return (+p[2]) + ' ' + MN[(+p[1])-1]; }
+  function ytId(u){ var m = String(u||'').match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/); return m ? m[1] : ''; }
+  function thumb(id){ return id ? 'https://img.youtube.com/vi/' + id + '/mqdefault.jpg' : ''; }
+  function toastT(m, bad){ try{ if(window.toast) return window.toast(m, bad); }catch(e){} }
+  function LK(k){ return 'nk_trn_' + k + '_' + me(); }
+  function lsGet(k){ try{ return JSON.parse(localStorage.getItem(LK(k)) || 'null'); }catch(e){ return null; } }
+  function lsPut(k, v){ try{ localStorage.setItem(LK(k), JSON.stringify(v)); }catch(e){} }
+  function post(op, extra){
+    var data = Object.assign({op:op}, extra || {});
+    if(!CFG.API_URL) return Promise.resolve({ok:false, error:'No server link.'});
+    return fetch(CFG.API_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify({action:'saveSection', token:tok(), data:data}), redirect:'follow'})
+      .then(function(r){ return r.json(); }).catch(function(e){ return {ok:false, error:'No internet — try again.', net:1}; });
+  }
 
+  /* ---------------------------------------------------------------- CSS */
+  function css(){
+    if($('trnCss')) return; var s = document.createElement('style'); s.id = 'trnCss';
+    s.textContent = [
+      '#page-training .trn{max-width:1500px}',
+      '#page-training .trn h1{margin:2px 0 12px;font-size:26px;font-weight:900}',
+      '.trn-tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}.trn-tabs span{border:1px solid #e3e3ea;border-radius:999px;padding:8px 16px;font-weight:700;background:#fff;cursor:pointer;font-size:14.5px}.trn-tabs span.on{background:#1f2330;color:#fff;border-color:#1f2330}',
+      '.trn .card2{background:#fff;border-radius:20px;padding:16px 18px;box-shadow:0 6px 18px rgba(0,0,0,.05);margin-bottom:16px}',
+      '.trn .mut,#trnOv .mut{color:#778;font-size:13px}.trn .k,#trnOv .k{display:inline-block;border-radius:8px;padding:2px 8px;font-size:12px;font-weight:700;margin-right:4px;white-space:nowrap}',
+      '.trn .k.all,#trnOv .k.all{background:#e2f4e8;color:#15803d}.trn .k.role,#trnOv .k.role{background:#e8efff;color:#2549d6}',
+      '.trn .bar,#trnOv .bar{height:8px;background:#eef0f4;border-radius:8px;margin:8px 0}.trn .bar i,#trnOv .bar i{display:block;height:8px;border-radius:8px}',
+      '.trn .btn2,#trnOv .btn2{display:inline-block;border-radius:12px;padding:8px 14px;font-weight:800;border:1px solid #e3e3ea;background:#fff;cursor:pointer;font-size:13.5px;color:#1f2330;white-space:nowrap}.trn .btn2.red,#trnOv .btn2.red{background:#DA1017;color:#fff;border:0}.trn .btn2:disabled,#trnOv .btn2:disabled{opacity:.5}',
+      /* my */
+      '.trn-hero{background:linear-gradient(135deg,#7c3aed,#DA1017);color:#fff;border-radius:24px;padding:20px 24px;display:flex;gap:22px;align-items:center;margin-bottom:16px}',
+      '.trn-hero.done{background:linear-gradient(135deg,#128a63,#22b07d)}',
+      '.trn-ring{width:110px;height:110px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex:none}.trn-ring div{width:86px;height:86px;border-radius:50%;background:#9b2b8f;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900}.trn-hero.done .trn-ring div{background:#1a9d72}',
+      '.trn-hero .go{display:inline-block;border-radius:12px;padding:10px 18px;font-weight:800;background:#fff;color:#c21a4a;cursor:pointer;white-space:nowrap}',
+      '.trn-g{display:grid;grid-template-columns:1.4fr 1fr;gap:16px;align-items:start}',
+      '.trn-course{border:1px solid #eceef2;border-radius:16px;padding:12px 14px;margin-bottom:10px}',
+      '.trn-les{display:flex;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #f2f2f5;font-size:14px}.trn-les.cl{cursor:pointer}.trn-les.cl:hover{background:#fafaff}',
+      '.trn-ic{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex:none}.trn-les .r{margin-left:auto;text-align:right;color:#778;font-size:13px}',
+      '.trn-m4{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.trn-m4>div{border-radius:14px;padding:12px}.trn-m4 b{font-size:26px;font-weight:900;display:block}',
+      /* manage */
+      '.trn-row{display:flex;gap:16px;align-items:flex-start}',
+      '.trn-ch{display:inline-block;border:2px solid #eee;border-radius:999px;padding:5px 12px;font-weight:700;font-size:13px;margin:3px;background:#fff;cursor:pointer}.trn-ch.on{border-color:#DA1017;background:#fff1f1;color:#b30d13}',
+      '.trn-grp{font-weight:900;font-size:15px;margin:14px 0 6px;display:flex;align-items:center;gap:8px}.trn-grp .ed{cursor:pointer;color:#99a;font-weight:600;font-size:13px}',
+      '.trn-v{display:flex;gap:12px;align-items:center;border:1px solid #eceef2;border-radius:14px;padding:10px 12px;margin-bottom:8px;font-size:14px}',
+      '.trn-th{width:84px;height:48px;border-radius:10px;background:linear-gradient(135deg,#333,#666) center/cover;color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;flex:none;position:relative;cursor:pointer}',
+      '.trn-th:after{content:"▶";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.25);border-radius:10px}',
+      '.trn-lab{font-weight:800;font-size:13px;color:#556;margin:12px 0 6px;text-transform:uppercase}',
+      '.trn .in2,#trnOv .in2{border:1px solid #dde;border-radius:12px;padding:9px 12px;font-size:14.5px;width:100%;box-sizing:border-box;background:#fff;font-family:inherit}',
+      '.trn .in2.sm{width:auto !important;display:inline-block !important;min-width:0 !important;margin:0 !important}.trn-f select,.trn-f input{width:auto !important;margin:0 !important}',
+      '.trn-form{position:sticky;top:10px;outline:3px dashed #f59e0b;outline-offset:4px}',
+      '.trn-q{border:1px solid #eceef2;border-radius:12px;padding:10px;margin-bottom:8px;background:#fcfcfe}.trn-q .op{display:flex;gap:6px;align-items:center;margin-top:5px}.trn-q .op input[type=text]{flex:1}',
+      /* who */
+      '.trn-k4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.trn-k4>div{border-radius:18px;padding:14px 16px;cursor:pointer;border:3px solid transparent;transition:transform .1s}.trn-k4>div:hover{transform:translateY(-2px)}.trn-k4>div.on{border-color:#1f2330}.trn-k4 b{font-size:28px;display:block;font-weight:900}',
+      '.trn-f{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;align-items:center}.trn-f select,.trn-f input{border:1px solid #dde;border-radius:12px;padding:8px 10px;font-size:14px;background:#fff;font-family:inherit}',
+      '.trn-seg{display:flex;gap:6px}.trn-seg span{border:1px solid #e3e3ea;border-radius:999px;padding:7px 14px;font-weight:700;font-size:13.5px;background:#fff;cursor:pointer}.trn-seg span.on{background:#1f2330;color:#fff}',
+      '.trn-tw{overflow-x:auto}.trn table{border-collapse:collapse;width:100%;font-size:14px}.trn th{background:#f6f7fa;color:#667;font-weight:700;padding:10px;text-align:left;font-size:12.5px;white-space:normal;min-width:70px}.trn td{padding:10px;border-top:1px solid #f0f0f4;vertical-align:middle}',
+      '.trn-d{display:inline-flex;min-width:30px;height:30px;border-radius:9px;align-items:center;justify-content:center;font-weight:800;font-size:13px;cursor:pointer;padding:0 4px;box-sizing:border-box}',
+      '.trn-d.p{background:#e2f4e8;color:#15803d}.trn-d.x{background:#fff1d6;color:#8a5a00}.trn-d.n{background:#f1f1f5;color:#aaa}.trn-d.o{background:#fde2e2;color:#c62828}.trn-d.w{background:#f1e8ff;color:#7c3aed}.trn-d.s{background:#fff3c4;color:#8a6100}',
+      '.trn-pb{height:8px;background:#eef0f4;border-radius:8px;width:110px;display:inline-block;vertical-align:middle;margin-right:6px}.trn-pb i{display:block;height:8px;border-radius:8px;background:#15803d}',
+      '.trn-vc{border:1px solid #eceef2;border-radius:14px;padding:12px 14px;margin-bottom:10px}.trn-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}.trn-cl{background:#f7f7fa;border-radius:12px;padding:10px;font-size:13px}.trn-cl div{padding:3px 0}',
+      /* overlay */
+      '#trnOv{position:fixed;inset:0;background:rgba(15,18,30,.55);z-index:9000;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:24px 10px}',
+      '#trnOv .box{background:#fff;border-radius:22px;max-width:860px;width:100%;padding:18px 20px;box-shadow:0 20px 60px rgba(0,0,0,.3)}#trnOv .box.sm{max-width:460px}',
+      '#trnOv .hd{display:flex;align-items:center;gap:10px;margin-bottom:10px}#trnOv .hd b{font-size:18px}#trnOv .hd .x{margin-left:auto;cursor:pointer;font-size:22px;color:#889;padding:0 6px}',
+      '.trn-emb{position:relative;width:100%;padding-top:56.25%;background:#000;border-radius:14px;overflow:hidden}.trn-emb>div,.trn-emb iframe{position:absolute;inset:0;width:100%;height:100%;border:0}',
+      '.trn-opt{display:flex;gap:8px;align-items:center;padding:8px 10px;border:1px solid #eceef2;border-radius:10px;margin:5px 0;cursor:pointer;font-size:14px}.trn-opt:hover{background:#fafaff}',
+      '@media(max-width:900px){.trn-g,.trn-row{display:block}.trn-k4{grid-template-columns:1fr 1fr}.trn-hero{flex-wrap:wrap;padding:16px}.trn-ring{width:84px;height:84px}.trn-ring div{width:64px;height:64px;font-size:18px}.trn-form{position:static}.trn-cols{grid-template-columns:1fr}}',
+      '@media(max-width:760px){.trn table, .trn thead, .trn tbody, .trn tr, .trn td, .trn th{display:revert !important}.trn tr{display:table-row !important}.trn td,.trn th{display:table-cell !important}}'
+    ].join('\n');
+    document.head.appendChild(s);
+  }
+
+  /* ---------------------------------------------------------------- SHELL */
   function renderTraining(){
-    var v=$id('page-training');
-    var tabs=[['my','My Training']]; if(canManage()) tabs.push(['manage','Manage']); if(canManage()||canMonitor()) tabs.push(['monitor','Monitor']);
-    v.innerHTML='<div class="page-head"><h1>Staff Training</h1></div>'+
-      (tabs.length>1?'<div class="pm2-tabs" id="trTabs">'+tabs.map(function(t,i){return '<span data-t="'+t[0]+'"'+(i===0?' class="on"':'')+'>'+t[1]+'</span>';}).join('')+'</div>':'')+
-      '<div id="trBody"></div>';
-    v.querySelectorAll('#trTabs span').forEach(function(s){ s.onclick=function(){ v.querySelectorAll('#trTabs span').forEach(function(z){z.classList.remove('on');}); s.classList.add('on'); route(s.getAttribute('data-t')); }; });
-    route('my');
+    css();
+    var v = $('page-training'); if(!v) return;
+    if(!T.my) T.my = lsGet('my');
+    v.innerHTML = '<div class="trn"><h1>🎓 Training</h1><div class="trn-tabs" id="trnTabs"></div><div id="trnBody"></div></div>';
+    tabs(); go(T.tab);
   }
-  function route(t){ var b=$id('trBody'); b.innerHTML='<div class="center-load"><span class="loader dark"></span> Loading…</div>'; if(t==='manage') loadManage(); else if(t==='monitor') loadMonitor(); else loadMy(); }
+  function tabs(){
+    var c = can(), el = $('trnTabs'); if(!el) return;
+    var list = [['my','My training']]; if(c.manage) list.push(['manage','⚙ Manage videos']); if(c.who) list.push(['who','Who has done it']);
+    if(!list.some(function(t){ return t[0]===T.tab; })) T.tab = 'my';
+    el.innerHTML = list.map(function(t){ return '<span data-t="'+t[0]+'"'+(t[0]===T.tab?' class="on"':'')+'>'+t[1]+'</span>'; }).join('');
+    el.querySelectorAll('span').forEach(function(s){ s.onclick = function(){ go(s.getAttribute('data-t')); }; });
+  }
+  function go(t){
+    T.tab = t; var el = $('trnTabs'); if(el) el.querySelectorAll('span').forEach(function(s){ s.classList.toggle('on', s.getAttribute('data-t')===t); });
+    if(t==='manage') loadManage(); else if(t==='who') loadWho(); else loadMy();
+  }
+  function body(){ return $('trnBody'); }
+  function loading(){ return '<div class="card2" style="text-align:center;color:#889">Loading…</div>'; }
+  function failBox(r, again){ return '<div class="card2" style="color:#c62828">'+E((r&&r.error)||'Could not load.')+' <span class="btn2" id="trnAgain">Try again</span></div>'; }
 
-  /* ---- My Training ---- */
+  /* ================================================================ MY TRAINING */
   function loadMy(){
-    API.cachedMyTraining().then(function(r){ if(r) paintMy(r); });
-    API.myTraining().then(function(r){ if(r&&r.ok) paintMy(r); });
-  }
-  function paintMy(r){
-    var box=$id('trBody'); if(!box) return; var secs=r.sections||[], vids=r.videos||[];
-    if(!vids.length){ box.innerHTML='<div class="empty">No training assigned to your role yet.</div>'; return; }
-    var bySec={}; vids.forEach(function(v){ (bySec[v.sectionId]=bySec[v.sectionId]||[]).push(v); });
-    var pend=vids.filter(function(v){return v.status!=='passed';}).length;
-    var html='<div style="font-size:13px;color:#888;margin-bottom:10px">'+pend+' pending · '+(vids.length-pend)+' passed</div>';
-    var order=secs.concat([{sectionId:'',name:'Other'}]);
-    order.forEach(function(s){ var list=bySec[s.sectionId]; if(!list||!list.length) return;
-      html+='<div class="sec-h">'+esc(s.name)+'</div>'+list.map(function(v){
-        var st=v.status==='passed'?'<span class="tv-st passed">✓ Passed '+(v.score?v.score+'%':'')+'</span>':(v.overdue?'<span class="tv-st over">Overdue</span>':'<span class="tv-st due">Due '+esc(v.due)+'</span>');
-        return '<div class="tv-card" data-vid="'+esc(v.videoId)+'"><div class="tv-thumb">▶</div><div class="tv-m"><b>'+esc(v.title)+'</b><div class="tv-d">'+(v.status==='passed'?'completed':'watch + pass quiz ('+v.passMark+'%)')+'</div></div>'+st+'</div>';
-      }).join('');
-    });
-    box.innerHTML=html;
-    box.querySelectorAll('.tv-card').forEach(function(el){ el.onclick=function(){ openVideo(el.getAttribute('data-vid')); }; });
-  }
-  function openVideo(videoId, preview){
-    API.getVideoQuiz(videoId).then(function(r){ if(!r||!r.ok){ toast((r&&r.error)||'Could not open',true); return; }
-      var id=ytId(r.youtubeUrl);
-      var note=preview?'<div class="msg" style="background:#fff7e6;color:#7a5b00">Preview — this is exactly what staff see. Answers are not recorded.</div>':'';
-      var body='<div class="tv-embed">'+(id?'<iframe width="100%" height="100%" src="https://www.youtube.com/embed/'+id+'" frameborder="0" allowfullscreen></iframe>':'<a href="'+esc(r.youtubeUrl)+'" target="_blank">Open video</a>')+'</div>'+note+
-        '<div class="tv-quiz">'+(r.questions||[]).map(function(q,qi){ return '<div class="tv-q"><b>Q'+(qi+1)+'. '+esc(q.q)+'</b>'+(q.options||[]).map(function(o,oi){ return '<label class="tv-opt"><input type="radio" name="q'+qi+'" value="'+oi+'"'+(preview?' disabled':'')+'> '+esc(o)+'</label>'; }).join('')+'</div>'; }).join('')+
-        '<div style="font-size:11px;color:#888">Pass mark '+r.passMark+'% · you can retry.</div><div id="tvMsg"></div></div>';
-      openModal((preview?'Preview · ':'')+r.title, body, preview?'<button class="btn ghost" onclick="closeModal()">Close preview</button>':'<button class="btn" id="tvSubmit">Submit answers</button>');
-      if(preview) return;
-      $id('tvSubmit').onclick=function(){ var ans=(r.questions||[]).map(function(q,qi){ var sel=document.querySelector('input[name="q'+qi+'"]:checked'); return sel?Number(sel.value):-1; });
-        if(ans.indexOf(-1)>=0){ $id('tvMsg').innerHTML='<div class="msg error">Answer all questions.</div>'; return; }
-        this.disabled=true; API.submitQuiz(videoId,ans).then(function(x){ if(x&&x.ok){ if(x.passed){ closeModal(); toast('Passed '+x.score+'% 🎉');
-            /* The quiz can now be opened straight from a My Tasks training card, so the Training page
-               may not be mounted. Refresh whichever screen is actually on-screen. */
-            try{ if(document.getElementById('trBody')) loadMy(); }catch(e){}
-            try{ if(window.renderMyTasks && document.getElementById('page-tasks')) window.renderMyTasks(); }catch(e){}
-          } else { $id('tvMsg').innerHTML='<div class="msg error">Scored '+x.score+'% — need '+x.passMark+'%. Watch again & retry.</div>'; $id('tvSubmit').disabled=false; } } else { $id('tvMsg').innerHTML='<div class="msg error">'+esc((x&&x.error)||'Failed')+'</div>'; $id('tvSubmit').disabled=false; } }); };
+    if(T.my) paintMy(); else body().innerHTML = loading();
+    if(T.busy.my) return; T.busy.my = 1;
+    post('my').then(function(r){ T.busy.my = 0;
+      if(r && r.ok){ T.my = r; lsPut('my', r); tabs(); if(T.tab==='my') paintMy(); }
+      else if(!T.my && T.tab==='my'){ body().innerHTML = failBox(r); var a=$('trnAgain'); if(a) a.onclick = loadMy; }
     });
   }
-  window.previewTrainingVideo=function(vid){ openVideo(vid,true); };
-  /* Opened by a 🎓 Training task in My Tasks — shows the real video + quiz, not a plain Complete box.
-     The task closes itself server-side once the quiz is passed. */
-  window.openTrainingVideo=function(vid){ openVideo(vid,false); };
+  function topicsOf(d){
+    var tps = (d.topics||[]).slice(), has = {};
+    (d.items||[]).forEach(function(i){ has[i.topicId] = 1; });
+    if(has['']) tps.push({id:'', name:'Other videos', kind:''});
+    return tps.filter(function(t){ return has[t.id]; });
+  }
+  function kindOf(t, list){
+    if(t.kind) return t.kind;
+    if(list.some(function(i){ return i.repeatMonths>0; })) return 'Refresher';
+    if(list.every(function(i){ return i.everyone; })) return 'Onboarding';
+    return 'Role skills';
+  }
+  function tag(k){ var c = KCOL[k] || KCOL.Other; return '<span class="k" style="background:'+c[0]+';color:'+c[1]+'">'+E(k)+'</span>'; }
+  function isDone(i){ return i.st==='passed' || i.st==='waiting'; }
+  /* within a topic: a lesson opens after the one before it is done */
+  function withLocks(list){ var open = true; return list.map(function(i){ var o = Object.assign({}, i); o.locked = !open && !isDone(i) && i.st!=='refresh'; if(!isDone(i)) open = false; return o; }); }
+  function nextItem(d){
+    var best = null, rank = function(i){ if(i.locked) return 99; if(i.st==='watching') return 0; if(i.st==='failed') return 1; if(i.od) return 2; if(i.st==='refresh') return 3; if(i.st==='none') return 4; return 99; };
+    topicsOf(d).forEach(function(t){
+      withLocks(d.items.filter(function(i){ return i.topicId===t.id; })).forEach(function(i, n, arr){
+        var r = rank(i); if(r<99 && (!best || r<best.r)) best = {r:r, i:i, t:t, n:n+1, of:arr.length};
+      });
+    });
+    return best;
+  }
+  function paintMy(){
+    var b = body(); if(!b || T.tab!=='my') return; var d = T.my || {items:[]};
+    var items = d.items || [];
+    if(!items.length){
+      b.innerHTML = '<div class="card2" style="text-align:center;padding:30px"><div style="font-size:40px">🎓</div><b style="font-size:18px">No training for you yet</b><div class="mut" style="margin-top:6px">When a video is given to everyone or to your role, it shows here.</div></div>' + sidePanels(d, true);
+      wireSide(); return;
+    }
+    var total = items.length, done = items.filter(function(i){ return i.st==='passed'; }).length, pct = Math.round(done*100/total);
+    var nx = nextItem(d), h = '';
+    if(nx){
+      var i = nx.i;
+      h += '<div class="trn-hero"><div class="trn-ring" style="background:conic-gradient(#fff 0 '+pct+'%,#ffffff40 0)"><div>'+pct+'%</div></div>' +
+        '<div style="flex:1;min-width:220px"><div style="font-size:13px;opacity:.85;font-weight:700">'+(i.st==='watching'?'CONTINUE WHERE YOU LEFT':(i.st==='refresh'?'TIME TO WATCH AGAIN':'NEXT FOR YOU'))+'</div>' +
+        '<div style="font-size:22px;font-weight:900;margin:4px 0">'+E(nx.t.name)+' · '+E(i.title)+'</div>' +
+        '<div style="opacity:.9">Lesson '+nx.n+' of '+nx.of+(i.durationMin?' · '+i.durationMin+' min video':'')+(i.qn?' · quiz '+i.qn+' questions':' · no quiz')+(i.due?' · '+(i.od?'<b>overdue — was due '+fd(i.due)+'</b>':'due '+fd(i.due)):'')+'</div></div>' +
+        '<span class="go" data-open="'+E(i.videoId)+'">▶ '+(i.st==='watching'?'Continue':'Start')+'</span></div>';
+    } else {
+      h += '<div class="trn-hero done"><div class="trn-ring" style="background:conic-gradient(#fff 0 '+pct+'%,#ffffff40 0)"><div>'+pct+'%</div></div><div style="flex:1"><div style="font-size:13px;opacity:.85;font-weight:700">ALL DONE</div><div style="font-size:22px;font-weight:900;margin:4px 0">Well done — nothing pending 🎉</div><div style="opacity:.9">'+(items.some(function(i){return i.st==='waiting';})?'Practical waiting for your Branch Manager to sign.':'New videos for you will show here.')+'</div></div></div>';
+    }
+    h += '<div class="trn-g"><div><div class="card2"><b style="font-size:17px">My courses</b>';
+    topicsOf(d).forEach(function(t){
+      var list = withLocks(items.filter(function(i){ return i.topicId===t.id; })), k = kindOf(t, list);
+      var dn = list.filter(function(i){ return i.st==='passed'; }).length, all = dn===list.length;
+      var sc = list.filter(function(i){ return i.score!=='' && i.score!=null && i.st==='passed'; }), avg = sc.length ? Math.round(sc.reduce(function(a,i){ return a+Number(i.score); },0)/sc.length) : '';
+      var od = list.filter(function(i){ return i.od; }), firstDue = list.filter(function(i){ return !isDone(i) && i.due; }).map(function(i){ return i.due; }).sort()[0];
+      var right = all ? '<span style="color:#15803d;font-weight:800">✓ Done'+(avg!==''?' · '+avg+'%':'')+'</span>'
+        : (od.length ? '<span style="color:#c62828;font-weight:800">due '+fd(od[0].due)+'</span>' : (k==='Refresher' && firstDue ? '<span style="color:#c62828;font-weight:800">due '+fd(firstDue)+'</span>' : '<span style="font-weight:800">'+dn+' / '+list.length+'</span>'));
+      var barC = all ? '#15803d' : (k==='Refresher' ? '#f59e0b' : '#7c3aed');
+      h += '<div class="trn-course"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">'+tag(k)+'<b>'+E(t.name)+'</b><span style="margin-left:auto">'+right+'</span></div>' +
+        '<div class="bar"><i style="width:'+Math.round(dn*100/list.length)+'%;background:'+barC+'"></i></div>';
+      if(all){
+        var hasCert = !!t.id && (d.certs||[]).some(function(c){ return c.topicId===t.id; });
+        h += '<span class="mut">'+list.length+' lesson'+(list.length>1?'s':'')+(hasCert?' · certificate ready':'')+'</span>';
+      } else h += lessons(list);
+      h += '</div>';
+    });
+    h += '</div></div><div>' + sidePanels(d) + '</div></div>';
+    b.innerHTML = h;
+    wireMy();
+  }
+  /* lesson rows — passed ones next to each other are joined (1–6 · …), locked ones too */
+  function lessons(list){
+    var rows = [], h = '';
+    list.forEach(function(i, n){
+      var kind = i.locked ? 'lock' : (i.st==='passed' ? 'ok' : 'other');
+      var last = rows[rows.length-1];
+      if(last && last.kind===kind && kind!=='other') last.list.push({i:i, n:n+1}); else rows.push({kind:kind, list:[{i:i, n:n+1}]});
+    });
+    rows.forEach(function(r){
+      var nums = r.list.length>1 ? r.list[0].n+'–'+r.list[r.list.length-1].n : String(r.list[0].n), names = r.list.map(function(x){ return x.i.title; }).join(', ');
+      if(r.kind==='ok'){ h += '<div class="trn-les'+(r.list.length===1?' cl" data-open="'+E(r.list[0].i.videoId)+'"':'"')+'><span class="trn-ic" style="background:#e2f4e8;color:#15803d">✓</span>'+nums+' · '+E(names)+'<span class="r">passed'+(r.list.length===1 && r.list[0].i.score!==''?' · '+r.list[0].i.score+'%':'')+'</span></div>'; return; }
+      if(r.kind==='lock'){ var prev = r.list[0].n-1; h += '<div class="trn-les"><span class="trn-ic" style="background:#f2f2f5">🔒</span>'+nums+' · '+E(names)+'<span class="r">after lesson '+prev+'</span></div>'; return; }
+      var i = r.list[0].i, n = r.list[0].n, ic, bg, mid = '', right = '';
+      if(i.st==='waiting'){ ic='✋'; bg='#fff3c4'; right='Branch Manager signs off'; }
+      else if(i.st==='failed'){ ic='↻'; bg='#fff1d6'; mid = i.redo ? 'practical — do it again' : 'quiz '+i.score+'% · need '+i.passMark+'%'; right = i.od ? '<b style="color:#c62828">overdue '+i.odd+' day'+(i.odd>1?'s':'')+'</b>' : 'watch again & retry'; }
+      else if(i.st==='refresh'){ ic='🔁'; bg='#fff3c4'; mid = 'every '+i.repeatMonths+' months'; right = '<b style="color:#c62828">due '+fd(i.due)+'</b>'; }
+      else if(i.st==='watching'){ ic='▶'; bg='#f1e8ff'; mid = (i.durationMin?'video '+i.durationMin+' min · ':'')+'watched '+i.watch+'%'; right = (i.qn ? (i.watch>=80?'<b style="color:#7c3aed">quiz is open</b>':'quiz opens at 80%') : 'done at 80%') + (i.od?' · <b style="color:#c62828">overdue</b>':''); }
+      else { ic = i.practical ? '✋' : '▶'; bg = i.od ? '#fde2e2' : '#f1e8ff'; mid = (i.durationMin?'video '+i.durationMin+' min':'')+(i.qn?(i.durationMin?' · ':'')+i.qn+' questions':''); right = i.od ? '<b style="color:#c62828">overdue · was due '+fd(i.due)+'</b>' : 'due '+fd(i.due); }
+      if(i.changed && i.st==='none') mid = 'video changed — watch again';
+      if(i.practical && i.st!=='waiting') mid += (mid?' · ':'')+'✋ practical';
+      h += '<div class="trn-les cl" data-open="'+E(i.videoId)+'"><span class="trn-ic" style="background:'+bg+'">'+ic+'</span><span><b>'+n+' · '+E(i.title)+'</b> <span class="mut">'+E(mid).replace(/&amp;/g,'&')+'</span></span><span class="r">'+right+'</span></div>';
+    });
+    return h;
+  }
+  function sidePanels(d, small){
+    var m = d.month || {}, h = '';
+    if(!small) h += '<div class="card2"><b style="font-size:17px">This month</b><div class="trn-m4">' +
+      '<div style="background:#e2f4e8"><span class="mut">Lessons passed</span><b>'+(m.passed||0)+'</b></div>' +
+      '<div style="background:#fdeeee"><span class="mut">Overdue</span><b style="color:#c62828">'+(m.overdue||0)+'</b></div>' +
+      '<div style="background:#eef3ff"><span class="mut">Avg quiz score</span><b>'+(m.avg?m.avg+'%':'—')+'</b></div>' +
+      '<div style="background:#fff7e0"><span class="mut">Certificates</span><b>🏅 '+(m.certs||0)+'</b></div></div></div>';
+    var certs = (d.certs||[]).filter(function(c){ return c.topicId; });
+    if(certs.length) h += '<div class="card2"><b style="font-size:17px">🏅 Certificates</b>' + certs.map(function(c){
+      return '<div class="trn-les cl" data-cert="'+E(c.topicId)+'"><span class="trn-ic" style="background:#fff7e0">🏅</span>'+E(c.name)+'<span class="r">PDF ⬇</span></div>'; }).join('') + '</div>';
+    if(d.team){
+      h += '<div class="card2"><b style="font-size:17px">Team progress</b> <span class="mut">(Branch Manager)</span><div class="mut" style="margin:6px 0 8px">'+E(d.team.branchName)+' · '+d.team.people.length+' people</div>';
+      d.team.people.slice(0, 8).forEach(function(p){
+        var col = p.pct>=50 ? '#15803d' : (p.overdue && p.pct<25 ? '#c62828' : '#7c3aed');
+        h += '<div class="trn-les"><b style="width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+E(p.name)+'</b><div class="bar" style="flex:1;margin:0"><i style="width:'+Math.max(p.pct, p.overdue?6:0)+'%;background:'+col+'"></i></div>' +
+          (p.overdue ? '<span style="color:#c62828;font-size:13px;font-weight:700;white-space:nowrap">'+p.overdue+' overdue</span>' : '<span class="mut">'+p.pct+'%</span>') + '</div>';
+      });
+      if(d.team.people.length>8) h += '<div class="mut" style="padding-top:6px">+ '+(d.team.people.length-8)+' more — see Who has done it</div>';
+      h += signRow(d) + '</div>';
+    } else if((d.signoffs||[]).length) h += '<div class="card2">' + signRow(d) + '</div>';
+    return h;
+  }
+  function signRow(d){ var n = (d.signoffs||[]).length; if(!n) return ''; return '<div class="trn-les cl" id="trnSignBtn"><span class="trn-ic" style="background:#fff3c4">✋</span>'+n+' practical sign-off'+(n>1?'s':'')+' waiting for you<span class="r">Open ›</span></div>'; }
+  function wireSide(){
+    var b = body(); if(!b) return;
+    b.querySelectorAll('[data-cert]').forEach(function(x){ x.onclick = function(){ cert(x.getAttribute('data-cert')); }; });
+    var sb = $('trnSignBtn'); if(sb) sb.onclick = signoffs;
+  }
+  function wireMy(){
+    var b = body(); if(!b) return;
+    b.querySelectorAll('[data-open]').forEach(function(x){ x.onclick = function(){ openVideo(x.getAttribute('data-open')); }; });
+    wireSide();
+  }
+  function cert(topicId){
+    var d = T.my || {}, c = (d.certs||[]).filter(function(x){ return x.topicId===topicId; })[0]; if(!c) return;
+    var nm = (d.me && d.me.name) || ((window.S||{}).user||{}).FullName || '';
+    var w = window.open('', '_blank'); if(!w){ toastT('Allow pop-ups to download the certificate', true); return; }
+    w.document.write('<html><head><title>Certificate — '+E(c.name)+'</title><style>@page{size:A4 landscape;margin:0}body{margin:0;font-family:Georgia,serif;background:#fff}.c{margin:28px;border:10px solid #DA1017;outline:3px solid #f3c6c8;outline-offset:-22px;height:calc(100vh - 76px);box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px}h1{font-size:48px;margin:0;color:#DA1017;letter-spacing:2px}h2{font-size:34px;margin:14px 0}p{font-size:19px;color:#444;margin:6px}.l{font:900 30px Arial;color:#DA1017;letter-spacing:3px;margin-bottom:18px}.s{margin-top:44px;display:flex;gap:120px;font-size:15px;color:#666}.s div{border-top:1px solid #999;padding-top:6px;min-width:200px}</style></head><body><div class="c"><div class="l">NAKODA</div><h1>CERTIFICATE</h1><p>of completion</p><p style="margin-top:22px">This is to certify that</p><h2>'+E(nm)+'</h2><p>has completed the training</p><h2 style="font-size:28px">'+E(c.name)+'</h2><p>on '+E(fd(c.date))+' '+E(String(c.date).slice(0,4))+'</p><div class="s"><div>HR</div><div>Director</div></div></div><script>setTimeout(function(){window.print()},400)<\/script></body></html>');
+    w.document.close();
+  }
+  function signoffs(){
+    var list = ((T.my||{}).signoffs)||[];
+    var h = list.map(function(s, n){ return '<div class="trn-les" id="trnSo'+n+'"><span class="trn-ic" style="background:#fff3c4">✋</span><span><b>'+E(s.name)+'</b> <span class="mut">'+E(s.branchName)+'</span><br>'+E(s.title)+' <span class="mut">· waiting since '+fd(s.at)+'</span></span><span class="r" style="display:flex;gap:6px"><span class="btn2" data-so="'+n+'" data-ok="0">✕ Not yet</span><span class="btn2 red" data-so="'+n+'" data-ok="1">✓ Sign</span></span></div>'; }).join('');
+    overlay('✋ Practical sign-offs', (h || '<div class="mut">Nothing waiting.</div>') + '<div class="mut" style="margin-top:10px">Sign only after you saw the person do it right.</div>', true);
+    document.querySelectorAll('#trnOv [data-so]').forEach(function(x){ x.onclick = function(){
+      var s = list[+x.getAttribute('data-so')], ok = x.getAttribute('data-ok')==='1', row = $('trnSo'+x.getAttribute('data-so'));
+      if(row) row.innerHTML = '<span class="mut">'+(ok?'✓ Signed — ':'✕ Sent back — ')+E(s.name)+' · '+E(s.title)+'</span>';
+      T.my.signoffs = T.my.signoffs.filter(function(y){ return y!==s; }); lsPut('my', T.my);
+      post('signoff', {empId:s.empId, videoId:s.videoId, ok:ok}).then(function(r){ if(!r || !r.ok){ toastT((r&&r.error)||'Not saved', true); } loadMy(); });
+    }; });
+  }
 
-  /* ---- Manage ---- */
+  /* ================================================================ PLAYER + QUIZ */
+  var P = null;   /* current player state */
+  function overlay(title, html, small){
+    closeOv();
+    var o = document.createElement('div'); o.id = 'trnOv';
+    o.innerHTML = '<div class="box'+(small?' sm':'')+'"><div class="hd"><b>'+E(title)+'</b><span class="x" id="trnX">✕</span></div><div id="trnOvB">'+html+'</div></div>';
+    document.body.appendChild(o);
+    $('trnX').onclick = closeOv; o.onclick = function(e){ if(e.target===o) closeOv(); };
+  }
+  function closeOv(){ if(P){ stopTrack(true); } var o = $('trnOv'); if(o) o.remove(); }
+  function ytApi(){
+    if(window.YT && window.YT.Player) return Promise.resolve();
+    return new Promise(function(res, rej){
+      if(!$('trnYtApi')){ var s = document.createElement('script'); s.id = 'trnYtApi'; s.src = 'https://www.youtube.com/iframe_api'; document.head.appendChild(s); }
+      var prev = window.onYouTubeIframeAPIReady; window.onYouTubeIframeAPIReady = function(){ try{ if(prev) prev(); }catch(e){} res(); };
+      var n = 0, t = setInterval(function(){ n++; if(window.YT && window.YT.Player){ clearInterval(t); res(); } else if(n>40){ clearInterval(t); rej(); } }, 200);
+    });
+  }
+  function openVideo(videoId, preview, local){
+    var pre = local ? Promise.resolve(Object.assign({ok:true}, local)) : post('quizGet', {videoId:videoId});
+    overlay(preview ? 'Preview' : 'Training', '<div class="mut">Opening…</div>');
+    pre.then(function(r){
+      if(!r || !r.ok){ var b = $('trnOvB'); if(b) b.innerHTML = '<div style="color:#c62828">'+E((r&&r.error)||'Could not open')+'</div>'; return; }
+      var id = r.yt || ytId(r.youtubeUrl), qs = r.questions || [];
+      P = {videoId:videoId, preview:!!preview, seen:{}, last:-1, dur:0, base:Number(r.watch)||0, pct:Number(r.watch)||0, sent:Number(r.watch)||0, qn:qs.length, timer:null, saveT:null, player:null, done:(r.st==='passed'||r.st==='waiting'), passMark:r.passMark, practical:r.practical, noApi:false};
+      var hd = document.querySelector('#trnOv .hd b'); if(hd) hd.textContent = (preview?'Preview · ':'') + (r.title || '');
+      var h = '<div class="trn-emb"><div id="trnPl"></div></div>' +
+        (preview ? '<div style="background:#fff7e6;color:#7a5b00;border-radius:10px;padding:8px 10px;margin-top:10px;font-size:13px">Preview — this is what staff see. Nothing is saved.</div>' : '') +
+        '<div style="display:flex;align-items:center;gap:10px;margin:12px 0 4px"><div class="bar" style="flex:1;margin:0;height:10px"><i id="trnWb" style="width:'+P.pct+'%;height:10px;background:linear-gradient(90deg,#7c3aed,#DA1017)"></i></div><b id="trnWp" style="font-size:14px">watched '+P.pct+'%</b></div>' +
+        '<div class="mut" id="trnWn">'+(P.done?'✓ You have finished this video'+(r.st==='waiting'?' — waiting for your Branch Manager to sign the practical.':'.'):(qs.length?'The quiz opens when you have watched 80 % of the video.':'Watching 80 % of the video finishes it.'))+(r.practical&&!P.done?' ✋ Then your Branch Manager signs off the practical.':'')+'</div>' +
+        '<div id="trnQz"></div>';
+      $('trnOvB').innerHTML = h;
+      if(!id){ $('trnPl').innerHTML = '<a href="'+E(r.youtubeUrl)+'" target="_blank" style="color:#fff;display:flex;align-items:center;justify-content:center;height:100%">Open video ↗</a>'; P.noApi = true; quiz(r, qs); return; }
+      ytApi().then(function(){
+        P.player = new YT.Player('trnPl', {videoId:id, playerVars:{rel:0, modestbranding:1, playsinline:1}, events:{onStateChange:function(e){ if(e.data===1) startTrack(); }}});
+        quiz(r, qs);
+      }, function(){   /* YouTube player could not load → plain video, quiz open */
+        $('trnPl').outerHTML = '<iframe src="https://www.youtube.com/embed/'+id+'?rel=0" allowfullscreen></iframe>'; P.noApi = true; quiz(r, qs);
+      });
+    });
+  }
+  function startTrack(){
+    if(!P || P.timer) return;
+    P.timer = setInterval(function(){
+      if(!P || !P.player || !P.player.getCurrentTime) return;
+      try{
+        var st = P.player.getPlayerState(); if(st!==1) return;
+        var t = Math.floor(P.player.getCurrentTime()), d = Math.floor(P.player.getDuration()||0); if(d>0) P.dur = d;
+        if(P.last<0 || (t>=P.last && t<=P.last+3)) for(var k=Math.max(P.last,t-2);k<=t;k++) if(k>=0) P.seen[k] = 1;   /* jumping ahead does not count */
+        P.last = t;
+        if(P.dur){ var own = Math.round(Object.keys(P.seen).length*100/P.dur); P.pct = Math.min(100, Math.max(P.base, own)); }
+        var wb = $('trnWb'), wp = $('trnWp'); if(wb) wb.style.width = P.pct+'%'; if(wp) wp.textContent = 'watched '+P.pct+'%';
+        if(P.pct>=80) unlockQuiz();
+      }catch(e){}
+    }, 1000);
+    P.saveT = setInterval(function(){ sendWatch(false); }, 15000);
+  }
+  function stopTrack(final){ if(!P) return; clearInterval(P.timer); clearInterval(P.saveT); sendWatch(true); try{ if(P.player && P.player.destroy) P.player.destroy(); }catch(e){} P = null; }
+  function sendWatch(final){
+    if(!P || P.preview || P.pct<=P.sent) return;
+    var vid = P.videoId, pct = P.pct; P.sent = pct;
+    /* this phone at once */
+    var it = ((T.my||{}).items||[]).filter(function(x){ return x.videoId===vid; })[0];
+    if(it){ it.watch = Math.max(it.watch||0, pct); if(it.st==='none') it.st = 'watching'; if(!it.qn && pct>=80 && !isDone(it)) it.st = it.practical ? 'waiting' : 'passed'; lsPut('my', T.my); }
+    post('watch', {videoId:vid, pct:pct}).then(function(r){ if(final && T.tab==='my') loadMy(); });
+    if(final && T.tab==='my') paintMy();
+  }
+  function quiz(r, qs){
+    var box = $('trnQz'); if(!box) return;
+    if(!qs.length){ box.innerHTML = ''; return; }
+    var open = P.preview || P.done || P.noApi || P.pct>=80;
+    box.innerHTML = '<div style="margin-top:14px;border-top:1px solid #eee;padding-top:12px"><b style="font-size:16px">Quiz — '+qs.length+' question'+(qs.length>1?'s':'')+'</b> <span class="mut">pass mark '+r.passMark+'%'+(r.att?' · tries so far '+r.att:'')+(r.score!==''&&r.score!=null?' · last score '+r.score+'%':'')+'</span>' +
+      '<div id="trnQzIn" style="'+(open?'':'opacity:.35;pointer-events:none')+'">' +
+      qs.map(function(q, qi){ return '<div style="margin-top:10px"><b>Q'+(qi+1)+'. '+E(q.q)+'</b>'+(q.options||[]).map(function(o, oi){ return '<label class="trn-opt"><input type="radio" name="trnq'+qi+'" value="'+oi+'"'+(P.preview?' disabled':'')+'> '+E(o)+'</label>'; }).join('')+'</div>'; }).join('') +
+      '</div><div id="trnQm" style="margin-top:10px"></div>' +
+      (P.preview ? '' : '<div style="text-align:right;margin-top:8px"><span class="btn2 red" id="trnQs"'+(open?'':' style="opacity:.4"')+'>Submit answers</span></div>') + '</div>';
+    if(!open) $('trnQm').innerHTML = '<div class="mut">🔒 Watch the video first (80 %).</div>';
+    var sb = $('trnQs'); if(sb) sb.onclick = function(){
+      if(!P || (!P.noApi && !P.done && P.pct<80)) return;
+      var ans = qs.map(function(q, qi){ var s = document.querySelector('input[name="trnq'+qi+'"]:checked'); return s ? Number(s.value) : -1; });
+      if(ans.indexOf(-1)>=0){ $('trnQm').innerHTML = '<div style="color:#c62828">Please answer every question.</div>'; return; }
+      sb.style.opacity = .5; sb.textContent = 'Checking…'; sendWatch(false);
+      var vid = P.videoId;
+      post('quiz', {videoId:vid, answers:ans}).then(function(x){
+        sb.style.opacity = 1; sb.textContent = 'Submit answers';
+        if(!x || !x.ok){ $('trnQm').innerHTML = '<div style="color:#c62828">'+E((x&&x.error)||'Not saved — try again')+'</div>'; return; }
+        var it = ((T.my||{}).items||[]).filter(function(y){ return y.videoId===vid; })[0];
+        if(x.passed){
+          if(it){ it.st = x.st || 'passed'; it.score = x.score; it.at = (T.my.today||''); lsPut('my', T.my); }
+          $('trnQm').innerHTML = '<div style="background:#e2f4e8;color:#15803d;border-radius:12px;padding:12px;font-weight:800">🎉 Passed '+x.score+'%'+(x.st==='waiting'?' — now your Branch Manager signs off the practical.':'')+'</div>';
+          sb.remove(); setTimeout(function(){ closeOv(); if(T.tab==='my') loadMy(); try{ if(window.renderMyTasks && $('page-tasks') && !$('page-tasks').classList.contains('hidden')) window.renderMyTasks(); }catch(e){} }, 1600);
+        } else {
+          if(it){ it.st = 'failed'; it.score = x.score; it.att = (it.att||0)+1; lsPut('my', T.my); }
+          $('trnQm').innerHTML = '<div style="background:#fff1d6;color:#8a5a00;border-radius:12px;padding:12px;font-weight:700">Scored '+x.score+'% — you need '+x.passMark+'%. '+x.wrong+' wrong. Watch again and try again.</div>';
+        }
+      });
+    };
+  }
+  function unlockQuiz(){ var q = $('trnQzIn'); if(q && q.style.pointerEvents==='none'){ q.style.opacity = 1; q.style.pointerEvents = 'auto'; var s = $('trnQs'); if(s) s.style.opacity = 1; var m = $('trnQm'); if(m) m.innerHTML = '<div style="color:#15803d;font-weight:700">✓ Quiz is open now.</div>'; }
+    var wn = $('trnWn'); if(wn && P && !P.qn && !P.done){ P.done = true; wn.innerHTML = '<b style="color:#15803d">✓ Done — you watched 80 %.</b>'+(P.practical?' ✋ Your Branch Manager signs off the practical.':''); sendWatch(false); } }
+
+  /* ================================================================ MANAGE VIDEOS */
   function loadManage(){
-    Promise.all([API.trainSections(),API.listVideosManage()]).then(function(a){ var box=$id('trBody'); if(!box) return;
-      var secs=(a[0]&&a[0].ok)?a[0].sections:[], vids=(a[1]&&a[1].ok)?a[1].videos:[];
-      box.innerHTML='<div class="fin-actions"><button class="btn" id="mSec">+ Section</button> <button class="btn" id="mVid">+ Video</button></div>'+
-        '<div class="sec-h">Sections</div>'+(secs.length?secs.map(function(s){return '<div class="hx-row"><div class="hx-mid"><b>'+esc(s.name)+'</b></div><a href="javascript:void(0)" data-es="'+esc(s.sectionId)+'">✎</a> <a href="javascript:void(0)" data-ds="'+esc(s.sectionId)+'" style="color:var(--red)">🗑</a></div>';}).join(''):'<div class="empty">No sections.</div>')+
-        '<div class="sec-h">Videos</div>'+(vids.length?vids.map(function(v){return '<div class="hx-row"><div class="tv-thumb">▶</div><div class="hx-mid"><b>'+esc(v.title)+'</b> <span style="font-size:10px;color:#aaa">v'+v.version+'</span><div class="hx-m">'+esc(v.roles||'')+' · '+(v.questions?v.questions.length:0)+' Q · pass '+v.passMark+'%</div></div><a href="javascript:void(0)" data-pv="'+esc(v.videoId)+'" title="Preview as employee">👁</a> <a href="javascript:void(0)" data-ev="'+esc(v.videoId)+'">✎</a> <a href="javascript:void(0)" data-dv="'+esc(v.videoId)+'" style="color:var(--red)">🗑</a></div>';}).join(''):'<div class="empty">No videos yet.</div>');
-      $id('mSec').onclick=function(){ openSectionForm(null); };
-      $id('mVid').onclick=function(){ openVideoForm(null,secs); };
-      box.querySelectorAll('[data-es]').forEach(function(b){ b.onclick=function(){ openSectionForm(secs.filter(function(x){return x.sectionId===b.getAttribute('data-es');})[0]); }; });
-      box.querySelectorAll('[data-ds]').forEach(function(b){ b.onclick=function(){ if(confirm('Delete section?')) API.deleteSection(b.getAttribute('data-ds')).then(function(){toast('Deleted');loadManage();}); }; });
-      box.querySelectorAll('[data-pv]').forEach(function(b){ b.onclick=function(){ openVideo(b.getAttribute('data-pv'), true); }; });
-      box.querySelectorAll('[data-ev]').forEach(function(b){ b.onclick=function(){ openVideoForm(vids.filter(function(x){return x.videoId===b.getAttribute('data-ev');})[0],secs); }; });
-      box.querySelectorAll('[data-dv]').forEach(function(b){ b.onclick=function(){ if(confirm('Delete video?')) API.deleteVideo(b.getAttribute('data-dv')).then(function(){toast('Deleted');loadManage();}); }; });
+    if(!T.man) T.man = lsGet('man');
+    if(T.man) paintManage(); else body().innerHTML = loading();
+    if(T.busy.man) return; T.busy.man = 1;
+    post('manage').then(function(r){ T.busy.man = 0;
+      if(r && r.ok){ T.man = r; lsPut('man', r); if(T.tab==='manage') paintManage(); }
+      else if(!T.man && T.tab==='manage'){ body().innerHTML = failBox(r); var a=$('trnAgain'); if(a) a.onclick = loadManage; }
     });
   }
-  function openSectionForm(s){ s=s||{};
-    openModal(s.sectionId?'Edit section':'New section','<div class="field full"><label>Section name</label><input id="scName" class="in" value="'+esc(s.name||'')+'"></div><div id="scMsg"></div>','<button class="btn" id="scSave">Save</button>');
-    $id('scSave').onclick=function(){ var n=$id('scName').value.trim(); if(!n){ $id('scMsg').innerHTML='<div class="msg error">Name required.</div>'; return; } API.saveSection({sectionId:s.sectionId,name:n}).then(function(r){ if(r&&r.ok){ closeModal(); loadManage(); } }); };
+  function rolesAll(){
+    var r = ((T.man||{}).roles)||[];
+    if(!r.length) r = (((window.S||{}).meta||{}).roles||[]).map(function(x){ return x.Role||x; }).filter(function(x){ return ['Partner','Consultant'].indexOf(x)<0; });
+    return r;
   }
-  var VQ=[];
-  function openVideoForm(v,secs){ v=v||{}; VQ=(v.questions&&v.questions.length)?v.questions.map(function(q){return {q:q.q,options:(q.options||['','','','']).slice(),answer:Number(q.answer)||0};}):[];
-    /* v276 (task 5): Partner and Consultant are not trained. They are dropped from the picker entirely
-       rather than shown greyed out — a disabled chip invites someone to try. The server strips them
-       again on save and blocks them on read, so an old cached copy of this file cannot get past it. */
-    var TRAIN_NO_ROLES=['Partner','Consultant'];
-    var roles=((S.meta&&S.meta.roles)||[]).filter(function(r){ return TRAIN_NO_ROLES.indexOf(String(r.Role||r))<0; });
-    var vr=String(v.roles||'').split(',').map(function(x){return x.trim();}).filter(function(x){ return TRAIN_NO_ROLES.indexOf(x)<0; });
-    var body='<div class="grid2"><div class="field full"><label>Title</label><input id="vTitle" class="in" value="'+esc(v.title||'')+'"></div>'+
-      '<div class="field"><label>Section</label><select id="vSec" class="in">'+secs.map(function(s){return '<option value="'+esc(s.sectionId)+'"'+(s.sectionId===v.sectionId?' selected':'')+'>'+esc(s.name)+'</option>';}).join('')+'</select></div>'+
-      '<div class="field"><label>Pass mark %</label><input id="vPass" class="in" type="number" value="'+(v.passMark||70)+'"></div>'+
-      '<div class="field full"><label>YouTube unlisted link</label><input id="vUrl" class="in" value="'+esc(v.youtubeUrl||'')+'"></div>'+
-      '<div class="field full"><label style="display:flex;align-items:center;gap:8px">Visible to roles <span id="vRolesAll" style="margin-left:auto;cursor:pointer;font-size:12px;font-weight:500;background:#e6f1fb;color:#185fa5;border:1px solid #85b7eb;border-radius:16px;padding:4px 12px">Select all</span></label><div class="rolechips" id="vRoles">'+roles.map(function(r){var n=r.Role||r;return '<span class="rc'+(vr.indexOf(n)>=0?' on':'')+'" data-r="'+esc(n)+'">'+esc(n)+'</span>';}).join('')+'</div></div>'+
-      '<div class="field full"><label>Quiz questions <span style="font-weight:400;color:#1a7f37">— tap the circle to mark the correct answer</span></label><div id="vQs"></div><button type="button" class="btn ghost sm" id="vAddQ">+ Add question</button></div></div><div id="vMsg"></div>';
-    openModal(v.videoId?'Edit video':'New video', body, '<button class="btn" id="vSave">'+(v.videoId?'Save (new version)':'Publish')+'</button>');
-    document.querySelectorAll('#vRoles .rc').forEach(function(c){ c.onclick=function(){ c.classList.toggle('on'); syncRolesAll(); }; });
-    function syncRolesAll(){ var b=$id('vRolesAll'); if(!b) return; var chips=[].slice.call(document.querySelectorAll('#vRoles .rc')); var allOn=chips.length&&chips.every(function(c){return c.classList.contains('on');}); b.textContent=allOn?'Clear all':'Select all'; }
-    (function(){ var b=$id('vRolesAll'); if(b){ b.onclick=function(){ var chips=[].slice.call(document.querySelectorAll('#vRoles .rc')); var allOn=chips.length&&chips.every(function(c){return c.classList.contains('on');}); chips.forEach(function(c){ c.classList.toggle('on',!allOn); }); syncRolesAll(); }; syncRolesAll(); } })();
-    function paintQ(){ $id('vQs').innerHTML=VQ.map(function(q,i){ return '<div class="vq" data-i="'+i+'"><input class="in vq-q" placeholder="Question" value="'+esc(q.q)+'">'+q.options.map(function(o,oi){ return '<label class="vq-opt"><input type="radio" name="ans'+i+'" '+(q.answer===oi?'checked':'')+' data-a="'+oi+'"><input class="in vq-o" data-o="'+oi+'" placeholder="Option '+(oi+1)+'" value="'+esc(o)+'"><span class="vq-correct">✓ correct</span></label>'; }).join('')+'<button type="button" class="bmini" data-rmq="'+i+'">✕ question</button></div>'; }).join(''); bindQ(); }
-    function readQ(){ $id('vQs').querySelectorAll('.vq').forEach(function(row){ var i=row.getAttribute('data-i'); var opts=[].slice.call(row.querySelectorAll('.vq-o')).map(function(o){return o.value;}); var ans=row.querySelector('input[type=radio]:checked'); VQ[i]={q:row.querySelector('.vq-q').value,options:opts,answer:ans?Number(ans.getAttribute('data-a')):0}; }); }
-    function bindQ(){ $id('vQs').querySelectorAll('[data-rmq]').forEach(function(b){ b.onclick=function(){ readQ(); VQ.splice(+b.getAttribute('data-rmq'),1); paintQ(); }; }); }
-    $id('vAddQ').onclick=function(){ readQ(); VQ.push({q:'',options:['','','',''],answer:0}); paintQ(); }; paintQ();
-    $id('vSave').onclick=function(){ readQ(); var title=$id('vTitle').value.trim(),url=$id('vUrl').value.trim(); if(!title||!url){ $id('vMsg').innerHTML='<div class="msg error">Title & link required.</div>'; return; }
-      var rolesSel=[].slice.call(document.querySelectorAll('#vRoles .rc.on')).map(function(c){return c.getAttribute('data-r');});
-      this.disabled=true; API.saveVideo({videoId:v.videoId,title:title,youtubeUrl:url,sectionId:$id('vSec').value,passMark:$id('vPass').value,roles:rolesSel,questions:VQ.filter(function(q){return q.q;})}).then(function(r){ if(r&&r.ok){ closeModal(); toast('Video published'); loadManage(); } else $id('vMsg').innerHTML='<div class="msg error">'+esc((r&&r.error)||'Failed')+'</div>'; }); };
+  function blankVideo(){ return {videoId:'', title:'', youtubeUrl:'', topicId:'', everyone:true, roles:[], questions:[], passMark:70, finishDays:7, repeatMonths:0, practical:false, durationMin:''}; }
+  function paintManage(){
+    var b = body(); if(!b || T.tab!=='manage') return; var d = T.man || {topics:[], videos:[]};
+    if(!T.edit) T.edit = blankVideo();
+    var vids = d.videos || [], used = {}; vids.forEach(function(v){ (v.roles||[]).forEach(function(r){ used[r] = 1; }); });
+    var chips = [['all','All'],['every','👥 For everyone']].concat(Object.keys(used).sort().map(function(r){ return [r, r]; }));
+    var ch = T.mf.chip, show = vids.filter(function(v){ return ch==='all' || (ch==='every' ? v.everyone : (v.roles||[]).indexOf(ch)>=0); });
+    var tps = (d.topics||[]).slice(); if(vids.some(function(v){ return !v.topicId || !tps.some(function(t){ return t.id===v.topicId; }); })) tps.push({id:'', name:'No topic', kind:''});
+    var h = '<div class="trn-row"><div style="flex:1.3;min-width:0"><div class="card2"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><b style="font-size:18px">All training videos</b><span class="mut">'+vids.length+' videos</span><span style="flex:1"></span><span class="btn2" id="trnAddT">+ Topic</span><span class="btn2 red" id="trnAddV">+ Add video</span></div>' +
+      '<div style="margin-top:10px">'+chips.map(function(c){ return '<span class="trn-ch'+(c[0]===ch?' on':'')+'" data-chip="'+E(c[0])+'">'+E(c[1])+'</span>'; }).join('')+'</div>';
+    var n = 0;
+    tps.forEach(function(t){
+      var list = show.filter(function(v){ return t.id ? v.topicId===t.id : (!v.topicId || !(d.topics||[]).some(function(x){ return x.id===v.topicId; })); });
+      if(!list.length && (ch!=='all' || !t.id)) return; n++;
+      h += '<div class="trn-grp">📁 '+(t.id?n+' · ':'')+E(t.name)+(t.kind?' <span class="mut" style="font-weight:500">— '+E(t.kind)+'</span>':'')+(t.id?' <span class="ed" data-et="'+E(t.id)+'">✎</span>':'')+'</div>';
+      if(!list.length) h += '<div class="mut" style="padding:4px 0 8px">No videos in this topic yet.</div>';
+      list.forEach(function(v){
+        var tags = v.everyone ? '<span class="k all">👥 Everyone</span>' : (v.roles||[]).slice(0,4).map(function(r){ return '<span class="k role">'+E(r)+'</span>'; }).join('')+((v.roles||[]).length>4?'<span class="k role">+'+((v.roles||[]).length-4)+'</span>':'');
+        var info = [];
+        if((v.questions||[]).length) info.push(v.questions.length+' questions · pass '+v.passMark+'%'); else info.push('no quiz');
+        info.push(v.finishDays+' days'); if(v.repeatMonths) info.push('🔁 every '+v.repeatMonths+' months'); if(v.practical) info.push('✋ practical');
+        h += '<div class="trn-v"'+(T.edit.videoId===v.videoId?' style="border-color:#f59e0b;background:#fffaf0"':'')+'><span class="trn-th" data-pv="'+E(v.videoId)+'" style="background-image:url('+E(thumb(v.yt))+')"></span><div style="flex:1;min-width:0"><b>'+E(v.title)+'</b><div>'+tags+'<span class="mut">'+E(info.join(' · '))+'</span></div></div><span class="mut" style="white-space:nowrap">'+v.passed+' / '+v.assigned+' done</span><span class="btn2" data-ev="'+E(v.videoId)+'">✎</span></div>';
+      });
+    });
+    if(!vids.length) h += '<div class="mut" style="padding:20px 0;text-align:center">No videos yet — press + Add video.</div>';
+    h += '</div></div><div style="flex:1;min-width:0">' + form(d) + '</div></div>' +
+      '<div class="mut">Who can open “Manage videos”: MIS · Director · EA · HR · Content Creator.</div>';
+    b.innerHTML = h;
+    wireManage();
+  }
+  function form(d){
+    var v = T.edit, all = rolesAll(), id = ytId(v.youtubeUrl);
+    var h = '<div class="card2 trn-form"><b style="font-size:18px">'+(v.videoId?'✎ Edit video':'+ Add video')+'</b>' +
+      '<div class="trn-lab">1 · Title</div><input class="in2" id="tfT" value="'+E(v.title)+'" placeholder="e.g. Tube order & labels">' +
+      '<div class="trn-lab">2 · Video — YouTube link (unlisted)</div><input class="in2" id="tfU" value="'+E(v.youtubeUrl)+'" placeholder="https://youtu.be/…">' +
+      (id ? '<div style="display:flex;gap:10px;align-items:center;margin-top:8px"><img src="'+E(thumb(id))+'" style="width:120px;border-radius:10px"><span class="mut">✓ Video found</span></div>' : (v.youtubeUrl ? '<div style="color:#c62828;font-size:13px;margin-top:6px">This is not a YouTube link.</div>' : '')) +
+      '<div class="trn-lab">3 · Topic</div><select data-nocombo class="in2" id="tfTp"><option value="">— no topic —</option>'+(d.topics||[]).map(function(t, i){ return '<option value="'+E(t.id)+'"'+(t.id===v.topicId?' selected':'')+'>'+(i+1)+' · '+E(t.name)+'</option>'; }).join('')+'<option value="__new">+ New topic…</option></select>' +
+      '<div class="trn-lab">4 · Who must watch it?</div><span class="trn-ch'+(v.everyone?' on':'')+'" id="tfAll">👥 Everyone (common video)</span>' +
+      '<div class="mut" style="margin:6px 0">— or pick roles —</div><div>'+all.map(function(r){ return '<span class="trn-ch'+(!v.everyone && v.roles.indexOf(r)>=0?' on':'')+'" data-role="'+E(r)+'">'+E(r)+'</span>'; }).join('')+'</div>' +
+      '<div class="trn-lab">5 · Quiz (optional)</div><div id="tfQs">'+v.questions.map(qBox).join('')+'</div>' +
+      '<div class="mut"><span class="btn2" id="tfQa" style="padding:5px 10px">+ Add question</span> · pass mark <select data-nocombo id="tfPm" class="in2 sm" style="padding:4px 8px">'+[50,60,70,80,90,100].map(function(p){ return '<option'+(+v.passMark===p?' selected':'')+'>'+p+'</option>'; }).join('')+'</select> %</div>' +
+      '<div class="trn-lab">6 · Finish within</div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><select data-nocombo class="in2 sm" id="tfFd">'+[3,7,10,15,30].map(function(n){ return '<option value="'+n+'"'+(+v.finishDays===n?' selected':'')+'>'+n+' days</option>'; }).join('')+'</select> · repeat: <select data-nocombo class="in2 sm" id="tfRp">'+[[0,'never'],[3,'every 3 months'],[6,'every 6 months'],[12,'every year']].map(function(o){ return '<option value="'+o[0]+'"'+(+v.repeatMonths===o[0]?' selected':'')+'>'+o[1]+'</option>'; }).join('')+'</select></div>' +
+      '<div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-top:12px"><label style="display:flex;gap:6px;align-items:center;font-weight:700;font-size:14px"><input type="checkbox" id="tfPr"'+(v.practical?' checked':'')+'> ✋ Practical — Branch Manager signs off</label>' +
+      '<span class="mut">Video length <input class="in2 sm" id="tfDm" type="number" min="0" value="'+E(v.durationMin)+'" style="width:70px !important;padding:4px 8px"> min</span></div>' +
+      '<div id="tfMsg" style="margin-top:10px"></div>' +
+      '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap">'+(v.videoId?'<span class="btn2" id="tfDel" style="color:#c62828;margin-right:auto">🗑 Delete</span><span class="btn2" id="tfNew">Cancel</span>':'')+'<span class="btn2" id="tfPv">Preview</span><span class="btn2 red" id="tfSave">'+(v.videoId?'Save':'Publish')+'</span></div>' +
+      '<div class="mut" style="margin-top:10px">On '+(v.videoId?'Save':'Publish')+': every person who must watch gets a 🎓 task in My Tasks. New joiners see it in their Training from day 1. Changing the video link = everyone watches again.</div></div>';
+    return h;
+  }
+  function qBox(q, qi){
+    var opts = (q.options||[]).slice(); while(opts.length<4) opts.push('');
+    return '<div class="trn-q" data-q="'+qi+'"><div style="display:flex;gap:6px"><b style="padding-top:8px">Q'+(qi+1)+'</b><input type="text" class="in2" data-qq value="'+E(q.q)+'" placeholder="Question"><span class="btn2" data-qd="'+qi+'" title="Remove">✕</span></div>' +
+      opts.map(function(o, oi){ return '<div class="op"><input type="radio" name="tfa'+qi+'" value="'+oi+'"'+((+q.answer||0)===oi?' checked':'')+' title="Right answer"><input type="text" class="in2" data-qo="'+oi+'" value="'+E(o)+'" placeholder="Option '+(oi+1)+(oi<2?'':' (optional)')+'"></div>'; }).join('') +
+      '<div class="mut" style="margin-top:4px">● = right answer</div></div>';
+  }
+  function readForm(){
+    var v = T.edit; if(!$('tfT')) return v;
+    v.title = $('tfT').value; v.youtubeUrl = $('tfU').value; var tp = $('tfTp').value; if(tp!=='__new') v.topicId = tp;
+    v.passMark = +$('tfPm').value; v.finishDays = +$('tfFd').value; v.repeatMonths = +$('tfRp').value; v.practical = $('tfPr').checked; v.durationMin = $('tfDm').value;
+    v.questions = Array.prototype.map.call(document.querySelectorAll('#tfQs .trn-q'), function(box, qi){
+      var a = box.querySelector('input[type=radio]:checked');
+      return {q:box.querySelector('[data-qq]').value, options:Array.prototype.map.call(box.querySelectorAll('[data-qo]'), function(i){ return i.value; }), answer:a?+a.value:0};
+    });
+    return v;
+  }
+  function wireManage(){
+    var b = body(); if(!b) return;
+    b.querySelectorAll('[data-chip]').forEach(function(x){ x.onclick = function(){ readForm(); T.mf.chip = x.getAttribute('data-chip'); paintManage(); }; });
+    b.querySelectorAll('[data-ev]').forEach(function(x){ x.onclick = function(){ var v = (T.man.videos||[]).filter(function(y){ return y.videoId===x.getAttribute('data-ev'); })[0]; if(!v) return; T.edit = JSON.parse(JSON.stringify(v)); T.edit.questions = (T.edit.questions||[]).map(function(q){ return {q:q.q, options:q.options||[], answer:q.answer||0}; }); paintManage(); try{ $('tfT').scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){} }; });
+    b.querySelectorAll('[data-pv]').forEach(function(x){ x.onclick = function(){ openVideo(x.getAttribute('data-pv'), true); }; });
+    b.querySelectorAll('[data-et]').forEach(function(x){ x.onclick = function(){ topicPop((T.man.topics||[]).filter(function(t){ return t.id===x.getAttribute('data-et'); })[0]); }; });
+    $('trnAddT').onclick = function(){ readForm(); topicPop(null); };
+    $('trnAddV').onclick = function(){ T.edit = blankVideo(); paintManage(); try{ $('tfT').focus(); }catch(e){} };
+    $('tfU').onchange = function(){ readForm(); paintManage(); };
+    $('tfTp').onchange = function(){ if(this.value==='__new'){ readForm(); topicPop(null, true); } };
+    $('tfAll').onclick = function(){ readForm(); T.edit.everyone = true; T.edit.roles = []; paintManage(); };
+    b.querySelectorAll('[data-role]').forEach(function(x){ x.onclick = function(){ readForm(); var r = x.getAttribute('data-role'), v = T.edit; v.everyone = false; var i = v.roles.indexOf(r); if(i>=0) v.roles.splice(i,1); else v.roles.push(r); paintManage(); }; });
+    $('tfQa').onclick = function(){ readForm(); T.edit.questions.push({q:'', options:['','','',''], answer:0}); paintManage(); var q = document.querySelectorAll('#tfQs [data-qq]'); if(q.length) q[q.length-1].focus(); };
+    b.querySelectorAll('[data-qd]').forEach(function(x){ x.onclick = function(){ readForm(); T.edit.questions.splice(+x.getAttribute('data-qd'), 1); paintManage(); }; });
+    $('tfPv').onclick = function(){ var v = readForm(); if(!ytId(v.youtubeUrl)){ msg('Paste a YouTube link first.', true); return; } openVideo(v.videoId||'new', true, {title:v.title||'(no title)', youtubeUrl:v.youtubeUrl, passMark:v.passMark, questions:v.questions.filter(function(q){ return String(q.q).trim(); }).map(function(q){ return {q:q.q, options:q.options.filter(function(o){ return String(o).trim(); })}; }), practical:v.practical}); };
+    $('tfSave').onclick = save;
+    var dl = $('tfDel'); if(dl) dl.onclick = delVideo;
+    var nw = $('tfNew'); if(nw) nw.onclick = function(){ T.edit = blankVideo(); paintManage(); };
+  }
+  function msg(t, bad){ var m = $('tfMsg'); if(m) m.innerHTML = '<div style="border-radius:10px;padding:8px 10px;font-weight:700;font-size:13.5px;'+(bad?'background:#fde8ea;color:#c62828':'background:#e2f4e8;color:#15803d')+'">'+E(t)+'</div>'; }
+  function save(){
+    var v = readForm();
+    if(!String(v.title).trim()) return msg('Write a title.', true);
+    if(!ytId(v.youtubeUrl)) return msg('Paste the YouTube link of the video.', true);
+    if(!v.everyone && !v.roles.length) return msg('Pick Everyone or at least one role.', true);
+    var qs = v.questions.filter(function(q){ return String(q.q).trim(); });
+    for(var i=0;i<qs.length;i++){ var o = qs[i].options.filter(function(x){ return String(x).trim(); }); if(o.length<2) return msg('Question '+(i+1)+' needs at least 2 options.', true); if(!String(qs[i].options[qs[i].answer]||'').trim()) return msg('Question '+(i+1)+': the ● right answer is an empty option.', true); }
+    /* keep answer index right after empty options are dropped */
+    var clean = qs.map(function(q){ var opts = [], ans = 0; q.options.forEach(function(o, oi){ if(String(o).trim()){ if(oi===q.answer) ans = opts.length; opts.push(o); } }); return {q:q.q, options:opts, answer:ans}; });
+    var payload = {videoId:v.videoId, title:v.title, youtubeUrl:v.youtubeUrl, topicId:v.topicId, everyone:v.everyone, roles:v.roles, questions:clean, passMark:v.passMark, finishDays:v.finishDays, repeatMonths:v.repeatMonths, practical:v.practical, durationMin:v.durationMin};
+    var sb = $('tfSave'); sb.textContent = 'Saving…'; sb.style.opacity = .6;
+    /* on screen at once */
+    var list = T.man.videos || (T.man.videos = []), idx = -1; list.forEach(function(x, i){ if(x.videoId && x.videoId===v.videoId) idx = i; });
+    var row = Object.assign({}, payload, {yt:ytId(v.youtubeUrl), assigned:(idx>=0?list[idx].assigned:0), passed:(idx>=0?list[idx].passed:0)});
+    if(!row.videoId) row.videoId = 'tmp'+Date.now();
+    if(idx>=0) list[idx] = row; else list.push(row);
+    var was = v.videoId;
+    post('saveVideo', {video:payload}).then(function(r){
+      if(!r || !r.ok){ if(idx<0) T.man.videos = list.filter(function(x){ return x!==row; }); paintManage(); msg((r&&r.error)||'Not saved — try again.', true); return; }
+      row.videoId = r.videoId; T.edit = blankVideo(); lsPut('man', T.man); paintManage(); msg(was ? '✓ Saved.' : '✓ Published — tasks sent to everyone who must watch.');
+      T.my = null; try{ localStorage.removeItem(LK('my')); }catch(e){}
+      T.busy.man = 0; post('manage').then(function(x){ if(x && x.ok){ T.man = x; lsPut('man', x); if(T.tab==='manage'){ var keep = $('tfMsg') ? $('tfMsg').innerHTML : ''; paintManage(); if($('tfMsg')) $('tfMsg').innerHTML = keep; } } });
+    });
+  }
+  function delVideo(){
+    var v = T.edit; if(!v.videoId) return;
+    if(!confirm('Delete “'+v.title+'”? It goes away from everyone’s training and their open 🎓 tasks close. Results already saved stay in the sheet.')) return;
+    T.man.videos = (T.man.videos||[]).filter(function(x){ return x.videoId!==v.videoId; }); T.edit = blankVideo(); lsPut('man', T.man); paintManage(); msg('🗑 Deleted.');
+    post('delVideo', {videoId:v.videoId}).then(function(r){ if(!r || !r.ok){ toastT((r&&r.error)||'Not deleted', true); loadManage(); } });
+  }
+  function topicPop(t, fromForm){
+    t = t || {id:'', name:'', kind:'Role skills'};
+    overlay(t.id ? '✎ Topic' : '+ New topic',
+      '<div class="trn"><div class="trn-lab">Topic name</div><input class="in2" id="tpN" value="'+E(t.name)+'" placeholder="e.g. Home collection">' +
+      '<div class="trn-lab">Type</div><div>'+KINDS.map(function(k){ return '<span class="trn-ch'+((t.kind||'')===k?' on':'')+'" data-k="'+E(k)+'">'+E(k)+'</span>'; }).join('')+'</div>' +
+      '<div class="mut" style="margin-top:8px">Videos inside a topic open one after the other (lesson 2 after lesson 1).</div>' +
+      '<div id="tpM" style="margin-top:8px"></div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">'+(t.id?'<span class="btn2" id="tpD" style="color:#c62828;margin-right:auto">🗑 Delete topic</span>':'')+'<span class="btn2 red" id="tpS">Save</span></div></div>', true);
+    var kind = t.kind || 'Role skills';
+    document.querySelectorAll('#trnOv [data-k]').forEach(function(x){ x.onclick = function(){ kind = x.getAttribute('data-k'); document.querySelectorAll('#trnOv [data-k]').forEach(function(y){ y.classList.toggle('on', y===x); }); }; });
+    $('tpS').onclick = function(){
+      var name = $('tpN').value.trim(); if(!name){ $('tpM').innerHTML = '<span style="color:#c62828">Write a name.</span>'; return; }
+      $('tpS').textContent = 'Saving…';
+      post('saveTopic', {topic:{id:t.id, name:name, kind:kind}}).then(function(r){
+        if(!r || !r.ok){ $('tpS').textContent = 'Save'; $('tpM').innerHTML = '<span style="color:#c62828">'+E((r&&r.error)||'Not saved')+'</span>'; return; }
+        var tps = T.man.topics || (T.man.topics = []), ex = tps.filter(function(x){ return x.id===t.id && t.id; })[0];
+        if(ex){ ex.name = name; ex.kind = kind; } else tps.push({id:r.topicId, name:name, kind:kind, ord:tps.length+1});
+        if(fromForm || !t.id) T.edit.topicId = r.topicId;
+        lsPut('man', T.man); closeOv(); paintManage();
+      });
+    };
+    var dl = $('tpD'); if(dl) dl.onclick = function(){
+      var n = (T.man.videos||[]).filter(function(v){ return v.topicId===t.id; }).length;
+      if(!confirm('Delete topic “'+t.name+'”?'+(n?' Its '+n+' video(s) stay, under “No topic”.':''))) return;
+      T.man.topics = (T.man.topics||[]).filter(function(x){ return x.id!==t.id; }); lsPut('man', T.man); closeOv(); paintManage();
+      post('delTopic', {topicId:t.id});
+    };
+    setTimeout(function(){ try{ $('tpN').focus(); }catch(e){} }, 50);
   }
 
-  /* ---- Monitor ----
-     v278: this screen used to be a chase list only — the server dropped everyone who had passed
-     before sending, so it could not say how many were done or what anyone scored. It now shows one
-     card per video: a completion bar and counts on top, and underneath three columns of people —
-     passed, failed, not started.
-
-     Passed and failed are kept apart from "not started" on purpose. Someone who failed twice is
-     trying; someone with no attempt at all is ignoring you. Merging them into one "remaining" number
-     hides the only fact that tells you who to phone first.
-
-     Wording: this reports QUIZ RESULTS. Nothing records video playback, so "passed" is the honest
-     word and "watched" would not be. */
-  var MON=null, MF={br:'',role:'',late:false}, MOPEN={}, MMORE={};
-
-  function monPeople(v){
-    return (v.people||[]).filter(function(p){
-      if(MF.br && String(p.branchId)!==MF.br) return false;
-      if(MF.role && String(p.role)!==MF.role) return false;
-      if(MF.late && !p.overdue) return false;
+  /* ================================================================ WHO HAS DONE IT */
+  function loadWho(){
+    if(!T.who) T.who = lsGet('who');
+    if(T.who) paintWho(); else body().innerHTML = loading();
+    if(T.busy.who) return; T.busy.who = 1;
+    post('who').then(function(r){ T.busy.who = 0;
+      if(r && r.ok){ T.who = r; lsPut('who', r); if(T.tab==='who') paintWho(); }
+      else if(!T.who && T.tab==='who'){ body().innerHTML = failBox(r); var a=$('trnAgain'); if(a) a.onclick = loadWho; }
+    });
+  }
+  function pState(p){   /* one person: totals */
+    var c = p.cells, k = Object.keys(c), o = {tot:k.length, done:0, failed:0, od:0, sS:0, sN:0};
+    k.forEach(function(v){ var x = c[v]; if(x.st==='passed'){ o.done++; if(x.sc!=null){ o.sS+=x.sc; o.sN++; } } if(x.st==='failed') o.failed++; if(x.od) o.od++; });
+    o.avg = o.sN ? Math.round(o.sS/o.sN) : null; o.full = o.tot && o.done===o.tot; return o;
+  }
+  function whoFiltered(d){
+    var f = T.wf, q = f.q.trim().toLowerCase();
+    var vids = (d.videos||[]).filter(function(v){ return !f.topic || v.topicId===f.topic; });
+    var vset = {}; vids.forEach(function(v){ vset[v.videoId] = 1; });
+    var ppl = (d.people||[]).filter(function(p){
+      if(f.br && p.branchId!==f.br) return false; if(f.role && p.role!==f.role) return false;
+      if(q && (p.name+' '+p.role+' '+p.branchName).toLowerCase().indexOf(q)<0) return false;
+      if(f.topic && !Object.keys(p.cells).some(function(v){ return vset[v]; })) return false;
+      var s = pState(p);
+      if(f.od && !s.od) return false;
+      if(f.box==='done' && !s.full) return false; if(f.box==='failed' && !s.failed) return false; if(f.box==='od' && !s.od) return false;
       return true;
     });
+    if(f.box==='score') ppl.sort(function(a,b){ var x = pState(a).avg, y = pState(b).avg; return (x==null?999:x)-(y==null?999:y); });
+    else ppl.sort(function(a,b){ var x = pState(a), y = pState(b); return (y.od-x.od) || (y.done/y.tot - x.done/x.tot) || (a.name<b.name?-1:1); });
+    return {vids:vids, ppl:ppl};
   }
-  function monBar(pass,fail,total){
-    var w=total?Math.round(pass/total*100):0, wf=total?Math.round(fail/total*100):0;
-    return '<div style="flex:1;height:8px;border-radius:4px;background:#eee;overflow:hidden;display:flex">'+
-      '<div style="width:'+w+'%;background:#1a9e75"></div><div style="width:'+wf+'%;background:#EF9F27"></div></div>';
+  function cellHtml(c, vid, pid){
+    if(!c) return '<span class="mut">—</span>';
+    var a = ' data-c="'+E(pid)+'|'+E(vid)+'"';
+    if(c.st==='passed') return '<span class="trn-d p"'+a+'>✓</span>';
+    if(c.st==='waiting') return '<span class="trn-d s"'+a+' title="practical — waiting for Branch Manager">✋</span>';
+    if(c.od) return '<span class="trn-d o"'+a+'>!</span>';
+    if(c.st==='failed') return '<span class="trn-d x"'+a+'>'+(c.redo?'↻':(c.sc!=null?c.sc:'✕'))+'</span>';
+    if(c.st==='refresh') return '<span class="trn-d s"'+a+'>🔁</span>';
+    if(c.st==='watching') return '<span class="trn-d w"'+a+'>'+(c.w||0)+'%</span>';
+    return '<span class="trn-d n"'+a+'>–</span>';
   }
-  function monChip(color,label,n){
-    return '<span style="display:inline-flex;align-items:center;gap:5px;font-size:11px;color:#666">'+
-      '<span style="width:8px;height:8px;border-radius:2px;background:'+color+'"></span>'+esc(label)+' <b style="color:#222">'+n+'</b></span>';
+  function paintWho(){
+    var b = body(); if(!b || T.tab!=='who') return; var d = T.who || {people:[], videos:[]}, f = T.wf;
+    var all = d.people||[], st = all.map(pState), staff = all.length;
+    var full = st.filter(function(s){ return s.full; }).length, failed = st.filter(function(s){ return s.failed; }).length, od = st.filter(function(s){ return s.od; }).length;
+    var sS = 0, sN = 0; st.forEach(function(s){ sS += s.sS; sN += s.sN; });
+    var h = '<div class="trn-k4">' +
+      '<div data-box="done" class="'+(f.box==='done'?'on':'')+'" style="background:#e2f4e8"><span class="mut">Fully done</span><b style="color:#15803d">'+full+'</b><span class="mut">of '+staff+' staff</span></div>' +
+      '<div data-box="failed" class="'+(f.box==='failed'?'on':'')+'" style="background:#fff1d6"><span class="mut">Quiz failed (trying)</span><b style="color:#8a5a00">'+failed+'</b><span class="mut">need to watch again</span></div>' +
+      '<div data-box="od" class="'+(f.box==='od'?'on':'')+'" style="background:#fde2e2"><span class="mut">Overdue</span><b style="color:#c62828">'+od+'</b><span class="mut">past finish date</span></div>' +
+      '<div data-box="score" class="'+(f.box==='score'?'on':'')+'" style="background:#eef3ff"><span class="mut">Avg quiz score</span><b>'+(sN?Math.round(sS/sN)+'%':'—')+'</b><span class="mut">all videos'+(f.box==='score'?' · lowest first':'')+'</span></div></div>';
+    var roles = {}; all.forEach(function(p){ roles[p.role] = 1; });
+    h += '<div class="trn-f"><div class="trn-seg"><span data-view="person"'+(f.view==='person'?' class="on"':'')+'>👤 By person</span><span data-view="video"'+(f.view==='video'?' class="on"':'')+'>🎬 By video</span></div>' +
+      (d.scope==='all' ? '<select data-nocombo id="wfB"><option value="">All branches</option>'+(d.branches||[]).map(function(x){ return '<option value="'+E(x.id)+'"'+(f.br===x.id?' selected':'')+'>'+E(x.name)+'</option>'; }).join('')+'</select>' : '<span class="k role" style="padding:8px 12px">'+E(((d.branches||[])[0]||{}).name||'My branch')+'</span>') +
+      '<select data-nocombo id="wfR"><option value="">All roles</option>'+Object.keys(roles).sort().map(function(r){ return '<option'+(f.role===r?' selected':'')+'>'+E(r)+'</option>'; }).join('')+'</select>' +
+      '<select data-nocombo id="wfT"><option value="">All topics</option>'+(d.topics||[]).map(function(t){ return '<option value="'+E(t.id)+'"'+(f.topic===t.id?' selected':'')+'>'+E(t.name)+'</option>'; }).join('')+'</select>' +
+      '<input id="wfQ" placeholder="🔍 Search name…" value="'+E(f.q)+'" style="flex:1;min-width:150px">' +
+      '<label class="btn2" style="font-weight:600"><input type="checkbox" id="wfO"'+(f.od?' checked':'')+'> Only overdue</label><span class="btn2" id="wfX">⬇ Excel</span></div>';
+    h += '<div id="wfBody">' + (f.view==='video' ? byVideo(d) : byPerson(d)) + '</div>';
+    h += '<div class="mut">Who sees it: MIS · Director · EA · HR · Operations Manager · Process Coordinator (everyone) · Branch Manager (own branch only).</div>';
+    b.innerHTML = h;
+    wireWho();
   }
-  function monCard(p){
-    var ph=String(p.phone||'').replace(/\D/g,''), sub;
-    if(p.status==='passed') sub=(p.score!==''&&p.score!=null?p.score+'%':'passed')+' · '+(p.attempts===1?'1 try':p.attempts+' tries')+(p.passedAt?' · '+esc(p.passedAt):'');
-    else if(p.status==='failed') sub='<span style="color:#854F0B">'+(p.score!==''&&p.score!=null?p.score+'%':'not passed')+' · '+(p.attempts===1?'1 try':p.attempts+' tries')+'</span>';
-    else sub=p.overdue?'<span style="color:var(--red)">overdue '+p.overdueDays+' day'+(p.overdueDays===1?'':'s')+'</span>':'due '+esc(p.due);
-    return '<div style="background:#fff;border-radius:7px;padding:6px 9px;margin-bottom:5px;display:flex;align-items:center;gap:7px">'+
-      '<div style="flex:1;min-width:0"><div style="font-size:12px;color:#222;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+esc(p.empName)+'</div>'+
-      '<div style="font-size:10.5px;color:#999">'+sub+'</div></div>'+
-      (ph&&p.status!=='passed'?'<a href="tel:'+ph+'" style="text-decoration:none;font-size:14px" title="Call">📞</a>':'')+'</div>';
-  }
-  function monCol(title,color,list,vid,key){
-    var lim=MMORE[vid+'|'+key]?list.length:3, shown=list.slice(0,lim);
-    return '<div style="background:#f6f6f4;border-radius:9px;padding:9px">'+
-      '<div style="display:flex;align-items:baseline;gap:6px;margin-bottom:7px">'+
-        '<span style="width:8px;height:8px;border-radius:2px;background:'+color+'"></span>'+
-        '<span style="font-size:11.5px;color:#666">'+esc(title)+'</span>'+
-        '<b style="margin-left:auto;font-size:15px;color:#222">'+list.length+'</b></div>'+
-      (list.length?shown.map(function(p){return monCard(p);}).join(''):'<div style="font-size:11px;color:#aaa;padding:2px">none</div>')+
-      (list.length>lim?'<div class="mnMore" data-k="'+esc(vid+'|'+key)+'" style="font-size:11px;color:#185FA5;cursor:pointer;padding:3px 2px">show '+(list.length-lim)+' more</div>':'')+
-    '</div>';
-  }
-
-  function drawMonitor(){
-    var box=$id('trBody'); if(!box||!MON) return;
-    var vids=MON.videos||[];
-    /* filter option lists come from the data itself, so a branch with nobody assigned never appears */
-    var brs={}, roles={};
-    vids.forEach(function(v){ (v.people||[]).forEach(function(p){ if(p.branchId) brs[p.branchId]=p.branchName||p.branchId; if(p.role) roles[p.role]=1; }); });
-    var brOpts='<option value="">All branches</option>'+Object.keys(brs).sort(function(a,b){return brs[a]<brs[b]?-1:1;}).map(function(b){ return '<option value="'+esc(b)+'"'+(MF.br===b?' selected':'')+'>'+esc(brs[b])+'</option>'; }).join('');
-    var rlOpts='<option value="">All roles</option>'+Object.keys(roles).sort().map(function(r){ return '<option value="'+esc(r)+'"'+(MF.role===r?' selected':'')+'>'+esc(r)+'</option>'; }).join('');
-
-    var gT=0,gP=0, cards=vids.map(function(v){
-      var ppl=monPeople(v);
-      var pass=ppl.filter(function(p){return p.status==='passed';}),
-          fail=ppl.filter(function(p){return p.status==='failed';}),
-          none=ppl.filter(function(p){return p.status==='none';});
-      gT+=ppl.length; gP+=pass.length;
-      if(!ppl.length) return '';
-      var sc=pass.filter(function(p){return p.score!==''&&p.score!=null;});
-      var avg=sc.length?Math.round(sc.reduce(function(a,p){return a+Number(p.score);},0)/sc.length):0;
-      var open=!!MOPEN[v.videoId];
-      return '<div class="card" style="padding:13px 14px;margin-bottom:10px">'+
-        '<div class="mnHead" data-v="'+esc(v.videoId)+'" style="cursor:pointer;display:flex;align-items:baseline;gap:7px;flex-wrap:wrap">'+
-          '<span style="color:#bbb;font-size:12px">'+(open?'▾':'▸')+'</span>'+
-          '<b style="font-size:14px;color:#222">'+esc(v.title)+'</b>'+
-          '<span style="font-size:10.5px;color:#aaa">v'+esc(v.version)+' · pass mark '+v.passMark+'%</span>'+
-          '<span style="margin-left:auto;font-size:11.5px;color:#666">avg '+(avg?avg+'%':'—')+'</span></div>'+
-        '<div style="display:flex;align-items:center;gap:10px;margin:10px 0 7px">'+monBar(pass.length,fail.length,ppl.length)+
-          '<span style="font-size:11.5px;color:#666;white-space:nowrap">'+pass.length+' of '+ppl.length+' passed</span></div>'+
-        '<div style="display:flex;gap:14px;flex-wrap:wrap">'+monChip('#1a9e75','Passed',pass.length)+monChip('#EF9F27','Failed',fail.length)+monChip('#ccc','Not started',none.length)+'</div>'+
-        (open?'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(178px,1fr));gap:9px;margin-top:11px">'+
-          monCol('Passed','#1a9e75',pass,v.videoId,'p')+monCol('Failed','#EF9F27',fail,v.videoId,'f')+monCol('Not started','#ccc',none,v.videoId,'n')+'</div>':'')+
-      '</div>';
-    }).join('');
-
-    box.innerHTML='<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:12px">'+
-        '<select id="mnBr" class="in" style="width:auto;max-width:170px;font-size:12px">'+brOpts+'</select>'+
-        '<select id="mnRole" class="in" style="width:auto;max-width:170px;font-size:12px">'+rlOpts+'</select>'+
-        '<label style="display:flex;align-items:center;gap:5px;font-size:12px;color:#666"><input type="checkbox" id="mnLate"'+(MF.late?' checked':'')+' style="width:auto"> Only overdue</label>'+
-        '<span style="margin-left:auto;font-size:11.5px;color:#666">'+(MON.staffCount||0)+' staff · '+vids.length+' video'+(vids.length===1?'':'s')+' · <b style="color:#222">'+(gT?Math.round(gP/gT*100):0)+'% complete</b></span></div>'+
-      (cards||'<div class="empty">Nobody matches these filters.</div>');
-
-    $id('mnBr').onchange=function(){ MF.br=this.value; drawMonitor(); };
-    $id('mnRole').onchange=function(){ MF.role=this.value; drawMonitor(); };
-    $id('mnLate').onchange=function(){ MF.late=this.checked; drawMonitor(); };
-    box.querySelectorAll('.mnHead').forEach(function(h){ h.onclick=function(){ var id=h.getAttribute('data-v'); if(MOPEN[id]) delete MOPEN[id]; else MOPEN[id]=1; drawMonitor(); }; });
-    box.querySelectorAll('.mnMore').forEach(function(m){ m.onclick=function(){ MMORE[m.getAttribute('data-k')]=1; drawMonitor(); }; });
-  }
-
-  function loadMonitor(){
-    API.trainingMonitor().then(function(r){
-      var box=$id('trBody'); if(!box) return;
-      if(!r||!r.ok){ box.innerHTML='<div class="empty">'+esc((r&&r.error)||'Could not load.')+'</div>'; return; }
-      /* An Apps Script still on v277 returns `rows` and no `videos`. Fall back to the old chase list
-         rather than showing an empty screen that reads like "everyone is done". */
-      if(!r.videos){
-        var rows=r.rows||[];
-        if(!rows.length){ box.innerHTML='<div class="empty">Everyone is up to date. 🎉</div>'; return; }
-        box.innerHTML='<div class="msg" style="margin-bottom:10px">Update the Apps Script to v278 to see scores and completion.</div>'+
-          rows.map(function(t){ var ph=String(t.phone||'').replace(/\D/g,''); return '<div class="hx-row"><div class="av">'+esc(initials(t.empName))+'</div><div class="hx-mid"><b>'+esc(t.empName)+'</b> <span style="font-size:10px;color:#aaa">'+esc(t.role)+'</span><div class="hx-m">'+esc(t.videoTitle)+' · '+(t.overdue?'<span style="color:var(--red);font-weight:700">overdue (due '+esc(t.due)+')</span>':'due '+esc(t.due))+'</div></div>'+(ph?'<a class="att-ok" href="tel:'+ph+'">📞</a>':'')+'</div>'; }).join('');
-        return;
-      }
-      MON=r;
-      if(!(r.videos||[]).length){ box.innerHTML='<div class="empty">No active training videos.</div>'; return; }
-      /* open the weakest video by default — the server sorts worst completion first */
-      if(!Object.keys(MOPEN).length) MOPEN[r.videos[0].videoId]=1;
-      drawMonitor();
+  function byPerson(d){
+    var r = whoFiltered(d), vids = r.vids, ppl = r.ppl, limit = T.wf.more ? 1000 : 60;
+    if(!ppl.length) return '<div class="card2 mut" style="text-align:center">Nobody in this list.</div>';
+    var h = '<div class="card2" style="padding:6px 8px"><div class="trn-tw"><table><tr><th>Person</th><th>Branch · role</th><th>Progress</th>' + vids.map(function(v){ return '<th title="'+E(v.title)+'">'+E(v.title.length>26?v.title.slice(0,24)+'…':v.title)+'</th>'; }).join('') + '<th>Avg score</th><th></th></tr>';
+    ppl.slice(0, limit).forEach(function(p){
+      var s = pState(p), cols = vids.map(function(v){ return '<td>'+(p.cells[v.videoId]?cellHtml(p.cells[v.videoId], v.videoId, p.empId):'<span class="mut" style="font-size:12px">not for role</span>')+'</td>'; }).join('');
+      var shown = vids.filter(function(v){ return p.cells[v.videoId]; }), dn = shown.filter(function(v){ return p.cells[v.videoId].st==='passed'; }).length, tot = shown.length || 1;
+      var late = shown.some(function(v){ var c = p.cells[v.videoId]; return c.st!=='passed' && c.st!=='waiting'; });
+      h += '<tr><td><b>'+E(p.name)+'</b></td><td class="mut">'+E(p.branchName)+' · '+E(p.role)+'</td><td style="white-space:nowrap"><span class="trn-pb"><i style="width:'+Math.round(dn*100/tot)+'%;'+(s.od && dn*2<tot?'background:#c62828':'')+'"></i></span>'+dn+'/'+shown.length+'</td>'+cols+
+        '<td>'+(s.avg!=null?(s.avg>=85?'<b>'+s.avg+'%</b>':s.avg+'%'):'<span class="mut">—</span>')+'</td><td style="white-space:nowrap">'+(p.phone&&late?'<a class="btn2" href="tel:'+E(p.phone)+'" style="text-decoration:none">📞</a> ':'')+(late?'<span class="btn2" data-rem="'+E(p.empId)+'">🔔 Remind</span>':'')+'</td></tr>';
     });
+    h += '</table></div>' + (ppl.length>limit ? '<div style="text-align:center;padding:8px"><span class="btn2" id="wfMore">Show all '+ppl.length+'</span></div>' : '') +
+      '<div class="mut" style="padding:8px 10px;line-height:2.2"><span class="trn-d p" style="min-width:22px;height:22px">✓</span> passed &nbsp; <span class="trn-d x" style="min-width:22px;height:22px">55</span> failed (score) &nbsp; <span class="trn-d o" style="min-width:22px;height:22px">!</span> overdue &nbsp; <span class="trn-d w" style="min-width:22px;height:22px">40%</span> watching &nbsp; <span class="trn-d s" style="min-width:22px;height:22px">✋</span> practical waiting &nbsp; <span class="trn-d n" style="min-width:22px;height:22px">–</span> not started yet &nbsp; not for role · tap a box → score, tries, date</div></div>';
+    return h;
+  }
+  function byVideo(d){
+    var r = whoFiltered(d), ppl = r.ppl, h = '<div class="card2"><b style="font-size:16px">🎬 By video</b> <span class="mut">'+r.vids.length+' videos · worst first</span>';
+    var rows = r.vids.map(function(v){
+      var P = [], F = [], N = [];
+      ppl.forEach(function(p){ var c = p.cells[v.videoId]; if(!c) return; if(c.st==='passed') P.push([p, c]); else if(c.st==='failed') F.push([p, c]); else N.push([p, c]); });
+      return {v:v, P:P, F:F, N:N, tot:P.length+F.length+N.length};
+    }).filter(function(x){ return x.tot; }).sort(function(a,b){ return a.P.length/a.tot - b.P.length/b.tot; });
+    if(!rows.length) h += '<div class="mut" style="padding:14px 0">Nothing to show.</div>';
+    rows.forEach(function(x, xi){
+      var sc = x.P.filter(function(y){ return y[1].sc!=null; }), avg = sc.length ? Math.round(sc.reduce(function(a,y){ return a+y[1].sc; },0)/sc.length) : null;
+      x.N.sort(function(a,b){ return (b[1].odd||0)-(a[1].odd||0); }); x.P.sort(function(a,b){ return (b[1].sc||0)-(a[1].sc||0); });
+      var open = T.wf.vopen === x.v.videoId, lim = open ? 999 : 3;
+      function list(arr, fn){ return arr.slice(0, lim).map(fn).join('') + (arr.length>lim ? '<div class="mut" style="cursor:pointer" data-vo="'+E(x.v.videoId)+'">+ '+(arr.length-lim)+' more</div>' : ''); }
+      h += '<div class="trn-vc"><div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><b>'+E(x.v.title)+'</b><span class="mut">'+(x.v.everyone?'👥 Everyone':E((x.v.roles||[]).join(', ')))+'</span><span style="flex:1"></span><span class="trn-pb" style="width:220px"><i style="width:'+Math.round(x.P.length*100/x.tot)+'%"></i></span><b>'+x.P.length+' / '+x.tot+'</b>'+(avg!=null?'<span class="mut">avg '+avg+'%</span>':'')+'</div>' +
+        '<div class="trn-cols"><div class="trn-cl"><b style="color:#15803d">✓ Passed '+x.P.length+'</b>'+list(x.P, function(y){ return '<div>'+E(y[0].name)+(y[1].sc!=null?' · '+y[1].sc+'%':'')+'</div>'; })+'</div>' +
+        '<div class="trn-cl"><b style="color:#8a5a00">✕ Failed '+x.F.length+'</b>'+list(x.F, function(y){ return '<div>'+E(y[0].name)+(y[1].sc!=null?' · '+y[1].sc+'%':'')+(y[1].att?' · '+y[1].att+' tr'+(y[1].att>1?'ies':'y'):'')+'</div>'; })+'</div>' +
+        '<div class="trn-cl"><b style="color:#c62828">○ Not done yet '+x.N.length+'</b>'+list(x.N, function(y){ var c = y[1]; return '<div>'+E(y[0].name)+(c.st==='waiting'?' · ✋ waiting sign-off':(c.st==='watching'?' · watching '+(c.w||0)+'%':''))+(c.od?' · <span style="color:#c62828">overdue '+c.odd+' day'+(c.odd>1?'s':'')+'</span>':'')+(y[0].phone?' <a href="tel:'+E(y[0].phone)+'" style="text-decoration:none">📞</a>':'')+'</div>'; })+
+        (x.N.some(function(y){ return y[1].st!=='waiting'; }) ? '<div style="margin-top:6px"><span class="btn2" data-remv="'+E(x.v.videoId)+'" style="padding:4px 10px">🔔 Remind '+x.N.filter(function(y){ return y[1].st!=='waiting'; }).length+'</span></div>' : '') + '</div></div></div>';
+    });
+    return h + '</div>';
+  }
+  function wireWho(){
+    var b = body(); if(!b) return; var f = T.wf;
+    b.querySelectorAll('[data-box]').forEach(function(x){ x.onclick = function(){ var k = x.getAttribute('data-box'); f.box = f.box===k ? '' : k; paintWho(); }; });
+    b.querySelectorAll('[data-view]').forEach(function(x){ x.onclick = function(){ f.view = x.getAttribute('data-view'); paintWho(); }; });
+    var B = $('wfB'); if(B) B.onchange = function(){ f.br = this.value; paintWho(); };
+    $('wfR').onchange = function(){ f.role = this.value; paintWho(); };
+    $('wfT').onchange = function(){ f.topic = this.value; paintWho(); };
+    $('wfO').onchange = function(){ f.od = this.checked; paintWho(); };
+    var qt = null; $('wfQ').oninput = function(){ var v = this.value; clearTimeout(qt); qt = setTimeout(function(){ f.q = v; var pos = v.length; paintWho(); var q = $('wfQ'); if(q){ q.focus(); try{ q.setSelectionRange(pos, pos); }catch(e){} } }, 250); };
+    $('wfX').onclick = excel;
+    var mo = $('wfMore'); if(mo) mo.onclick = function(){ f.more = 1; paintWho(); };
+    b.querySelectorAll('[data-vo]').forEach(function(x){ x.onclick = function(){ f.vopen = x.getAttribute('data-vo'); paintWho(); }; });
+    b.querySelectorAll('[data-c]').forEach(function(x){ x.onclick = function(){ cellPop(x.getAttribute('data-c')); }; });
+    b.querySelectorAll('[data-rem]').forEach(function(x){ x.onclick = function(){
+      var p = (T.who.people||[]).filter(function(y){ return y.empId===x.getAttribute('data-rem'); })[0]; if(!p) return;
+      var items = Object.keys(p.cells).filter(function(v){ var c = p.cells[v]; return c.st!=='passed' && c.st!=='waiting'; }).map(function(v){ return {empId:p.empId, videoId:v}; });
+      remind(items, x, p.name);
+    }; });
+    b.querySelectorAll('[data-remv]').forEach(function(x){ x.onclick = function(){
+      var vid = x.getAttribute('data-remv'), r = whoFiltered(T.who);
+      var items = r.ppl.filter(function(p){ var c = p.cells[vid]; return c && c.st!=='passed' && c.st!=='waiting'; }).map(function(p){ return {empId:p.empId, videoId:vid}; });
+      remind(items, x, items.length+' people');
+    }; });
+  }
+  function remind(items, btn, who){
+    if(!items.length) return;
+    btn.textContent = '✓ Reminded'; btn.style.background = '#e2f4e8'; btn.style.color = '#15803d'; btn.onclick = null;
+    post('remind', {items:items}).then(function(r){ if(r && r.ok) toastT('🔔 Reminder in My Tasks — '+who); else { toastT((r&&r.error)||'Reminder not sent', true); btn.textContent = '🔔 Remind'; btn.style.background = ''; btn.style.color = ''; } });
+  }
+  function cellPop(key){
+    var k = key.split('|'), d = T.who, p = (d.people||[]).filter(function(x){ return x.empId===k[0]; })[0], v = (d.videos||[]).filter(function(x){ return x.videoId===k[1]; })[0]; if(!p || !v) return;
+    var c = p.cells[k[1]] || {}, L = {passed:'✓ Passed', failed:(c.redo?'↻ Practical — do again':'✕ Quiz failed'), waiting:'✋ Practical — waiting for Branch Manager', watching:'▶ Watching', none:'– Not started', refresh:'🔁 Time to watch again'};
+    var rows = [['Status', L[c.st]||c.st], ['Score', c.sc!=null?c.sc+'%':'—'], ['Tries', c.att||0], ['Watched', (c.st==='passed'?'100':(c.w||0))+'%'], ['Passed on', c.at?fd(c.at):'—'], ['Finish by', c.due?fd(c.due)+(c.od?' — <b style="color:#c62828">'+c.odd+' day'+(c.odd>1?'s':'')+' late</b>':''):'—']];
+    overlay(p.name, '<div class="mut" style="margin-bottom:8px">'+E(v.title)+'</div>'+rows.map(function(r){ return '<div class="trn-les"><span style="width:110px" class="mut">'+r[0]+'</span><b>'+(r[0]==='Finish by'?r[1]:E(r[1]))+'</b></div>'; }).join('') +
+      '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px">'+(p.phone?'<a class="btn2" href="tel:'+E(p.phone)+'" style="text-decoration:none">📞 Call</a>':'')+(c.st!=='passed'&&c.st!=='waiting'?'<span class="btn2 red" id="cpR">🔔 Remind</span>':'')+'</div>', true);
+    var cr = $('cpR'); if(cr) cr.onclick = function(){ remind([{empId:p.empId, videoId:v.videoId}], cr, p.name); };
+  }
+  function excel(){
+    var d = T.who, r = whoFiltered(d), L = {passed:'passed', failed:'failed', waiting:'practical waiting', watching:'watching', none:'not started', refresh:'watch again'};
+    var rows = [['Person','Branch','Role','Done','Of','Avg score'].concat(r.vids.map(function(v){ return v.title; }))];
+    r.ppl.forEach(function(p){ var s = pState(p); rows.push([p.name, p.branchName, p.role, s.done, s.tot, s.avg!=null?s.avg:''].concat(r.vids.map(function(v){ var c = p.cells[v.videoId]; if(!c) return 'not for role'; return (L[c.st]||c.st)+(c.sc!=null?' '+c.sc+'%':'')+(c.od?' · overdue '+c.odd+'d':''); }))); });
+    var csv = '\ufeff' + rows.map(function(row){ return row.map(function(x){ x = String(x==null?'':x); return /[",\n]/.test(x) ? '"'+x.replace(/"/g,'""')+'"' : x; }).join(','); }).join('\n');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type:'text/csv'})); a.download = 'Training-who-has-done-it-'+((d.today)||'')+'.csv'; document.body.appendChild(a); a.click(); a.remove();
   }
 
-  window.renderTraining=renderTraining;
+  /* ---------------------------------------------------------------- outside doors */
+  window.renderTraining = renderTraining;
+  window.previewTrainingVideo = function(vid){ css(); openVideo(vid, true); };
+  /* opened by a 🎓 Training task in My Tasks */
+  window.openTrainingVideo = function(vid){ css(); openVideo(vid, false); };
+  window.__trnBuild = 'v545';
 })();
-
 
 /* ==== assets.js =========================================================== */
 /* Nakoda MIS — Asset Library (PDFs/images tagged Branch+Role via checklist dropdowns). */
