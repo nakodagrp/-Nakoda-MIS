@@ -1,0 +1,25 @@
+name: Clean up old files
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Keep only the MIS files, delete the old copies
+        run: |
+          set -e
+          KEEP='^(index\.html|config\.js|nakoda\.bundle\.js|sw\.js|styles\.css|manifest\.webmanifest|card\.html|qr-poster\.html|icons/.*)$'
+          for f in index.html config.js nakoda.bundle.js sw.js styles.css manifest.webmanifest card.html qr-poster.html icons; do
+            test -e "$f" || { echo "STOP: $f is missing - nothing deleted"; exit 1; }
+          done
+          git ls-files | grep -Ev "$KEEP" > old.txt || true
+          echo "Deleting $(wc -l < old.txt) old files:"; cat old.txt
+          tr '\n' '\0' < old.txt | xargs -0 git rm -q --
+          rm -f old.txt
+          git config user.name "nakodagrp"
+          git config user.email "nakodagrp@users.noreply.github.com"
+          git commit -q -m "Clean up old files (MIS files kept)"
+          git push
+          echo "Done. Files left:"; git ls-files
