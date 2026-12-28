@@ -1714,7 +1714,7 @@ function initInstall(){
    someone their app is stale, which matters a lot here: staff who assumed the mismatch banner was just
    always-on noise had no reliable signal to go tap "Check update" after a real deploy. Bump this to
    match sw.js's CACHE_VERSION on every deploy that changes sw.js — the two must always agree. */
-var APP_BUILD='v550';   /* v550: opens straight to Home when logged in (no login page flash, no 1.5 s wait) · icon logo sized right */ var APP_BUILD_V549B='v549b';   /* v549b: a week over 2 months shows each line once */ var APP_BUILD_V549='v549';   /* v549: Target part with the CRM target counts Phlebo visits booked by that person automatically */ var APP_BUILD_V548B='v548b';   /* v548: KRA Target part = Phlebo visits booked + CRM target → the CRM target is used for the picked dates (was “no target set”) · v548b: the phone keeps the picked-dates answer 15 min, not 6 hours (old answers had no CRM target) */ /* prev: */ var APP_BUILD_PREV='v547';   /* v547: ⚡ instant screens (inst.js) — phone copy first for Leave + Payslip (the other live tabs already had one); leave + follow-up saves survive a lost signal; ⚠ Not saved box; quiet pre-load; ⬇ Excel on Cards / Card status / Samples / Staff. */ /* was: */ var APP_BUILD_PREV='v546';   /* v546: ① Dashboard card sending table — phone: swipe sideways, branch column fixed, scrolls inside its box; only Operations Manager / MIS / Director / System Admin see every branch, others their own branch. ② Suggestion / Complaint + MD Inbox 2.0 (4 types, About, photo, hide my name, chat, seen, in progress, give to person = task, resolved, 👍/👎, late 24 h, red count). ③ ⚡ Speed check (times every server call, daily summary to the Speed log file) + fast lists (branches, card types, holidays, templates … from the phone copy for a few minutes) + background pre-load. Needs 58_KraExtras kx-v546. */  var APP_BUILD_545='v545';   /* v545: NEW TRAINING — My training (continue, courses by topic, quiz opens at 80 % watched, certificates, team + practical sign-off), ⚙ Manage videos (Everyone / roles, quiz, finish within, repeat, practical), Who has done it (4 boxes, by person / by video, 📞, 🔔 Remind, Excel). Needs 10_Training.gs trn-v545. */  var APP_BUILD_544='v544';   /* v544: My target card = money targets only (no calls / meetings boxes; people with only call targets get no card) */  var APP_BUILD_543='v543';   /* v543: 🎯 My target card on the Dashboard above Attendance (own target, Sales = month, PathConnect / Content = week; needs 58_KraExtras kx-v543 + Nakoda Sales v2.7) */  var APP_BUILD_542='v542';   /* v542: KRA & KPI — staff see only their own profile + the top 6 names & scores (not clickable); Operations Manager, Anurag, Sihir, Manoj, Talha, Director, MIS, EA open anyone; Branch Manager own branch */  var APP_BUILD_541='v541';   /* v541: Checklist setup — 🗑 Delete in Edit checklist task (asks first; stops from tomorrow, today's open one removed, history kept; needs 59_AttTaskClean.gs v3; MIS / Director / Admin) + Monthly 'Day of the month' now saves the picked day (was going back to 1). */  /* v540 was: */    /* v540: KRA person page — every box follows the picked dates: apps with no day-by-day list (Nakoda Sales, CRM, Marketing, HR …) are asked for exactly those dates (op kraPerson rfrom/rto → each app's kpiFeed, targets cut to the days); 'counting for these dates…' then kept on the device 6 h. Needs 58_KraExtras kx-v540. */  /* v539 was: */   /* v539: KRA person page INSTANT — the last answer per person + month is kept on the device (12 newest) and shown at once, fresh data replaces it quietly ('↻ updating…'); 'from hr' → 'from Nakoda HR'. */  /* v538 was: */   /* v538: Attendance — punch place in words (full address from the GPS point, filled by 62_AttGeocode every 5 min) + distance from branch (km over 1 km, green inside the area ✓ / red outside), In and Out places; calendar day the same. */  /* v537 was: */   /* v537: KRA — Phlebo 'Amount resell' with no target uses the resell slabs automatically (₹500→5 · ₹1,500→10 · ₹3,000→15 · ₹15,000→25 points; week = limits cut to its days), no KRA-weights setting needed. */  /* v536 was: */   /* v536: Attendance — a punch needs a LIVE GPS fix (≤ 60 s): the fix saved on the phone no longer counts, GPS turned off → button locked at once (watch error), fix refreshed every ~25 s while the card is on screen. Net on or off. */  /* v535 was: */   /* v535: Checklist setup — one row per person (name · role · '2 daily · 6 monthly · 8 tasks'), tap a row → its tasks open below (✎ Edit), labels no longer stretched. Includes v534 attendance: Check in / out locked until the location is found + v533 GPS without internet. */  /* v532 was: */   /* v532: KRA — Points by slab (e.g. resell ₹500/1,500/3,000/15,000 → 5/10/15/25, no target) · Checklist & Delegation with nothing given = full points · KRA weights 'from' app list keeps your pick + Nakoda HR / Content · Attendance: no location = not marked (Try again), instant when GPS is warm · Checklist setup new design (search, one card per person, every task, no %). */  /* v531 was: */   /* v531: KRA person page — Phlebo Visit (and any app that sends day-by-day lines) counted for ANY dates: a week shows that week's resell ₹, visits, visits on time; month target cut to the days; Mon–Sun bars on each box (tap a bar → that day); 📊 Week by week table under the calendar (kra.js only). */  /* v530 was: */   /* v530 = live v529 (attendance att2-v1.7) + 🌸 Nakoda HR in the MIS (hrlink.js: HR icon, Approve hiring ✓ / ✕ / Open, OK on join info) */   /* v521: KRA person page — Nakoda Content reels / posts for ANY dates (a week = 3 reels + 3 posts, from the app's own lines + weekly target); the box shows reels and posts separately. Needs Nakoda Content v2.12 + 56_KraWeights v521. */  /* v520 was: */   /* v520: KRA person page — click anywhere on a box (no 'tap for details' button) → its every line opens at once right below the boxes (blue border + arrow); 'How the score is made' bar + Rules row removed (boxes right after the date box); week calendar + report card beside it under the details. Includes v519 (full week = weekly target ₹80,000). */  /* v519 was: */   /* v519: KRA Target box — target for the whole picked dates (a full week = the weekly target ₹80,000, not cut at today). */  /* v518 was: */   /* v518: KRA PERSON PAGE — total score on top, 📅 date box (Today · This week · Last week · This month · Last month · any dates) drives the boxes, lists and score; tap any box = its full list (jobs / every attendance day with why / PathConnect payments with client + week table / team / app lines) + Excel; calendar by week with week results + report card; a part with nothing due shows 0, never blank. Includes v516 Nakoda Content (cntlink.js). */  /* v514 was: */   /* v514: KRA & KPI — Search a name, role or branch row above the people cards (filters as you type, works with the grade boxes). */  /* v513 was: */   /* v513: KRA weights — ↻ Ask the apps again (fresh numbers, no 20-min wait); wanted numbers like “Amount - Pathconnect” connect by themselves to PathConnect · Amount ₹ (approved payments); FMS = every app job in My Tasks. */  /* v512 was: */   /* v512: KRA BY PERSON — one KRA for many people by name, each with their OWN target from the app (PathConnect approved payments ₹ via MisKraFeed.gs), Delegation / FMS / Checklist as separate parts, ⚖ Everyone-in-this-KRA table (target from app · achieved · score) + Where each target is set; person page: this week, target week by week + approved payments, activity Try again. Includes v510 pcpay.js + v511 per-week target. */  /* v509 was: */   /* v509: KRA weights — Add person / Add a person by name searches the EMPLOYEES list (every employee not left; also everyone scored this month), first + last name in any order (kraw.js; 56_KraWeights kwStaff_). */  /* v508 was: */   /* v508: ⚖ KRA weights BY PERSON NAME — People · own KRA (+ Add person: copy of role KRA / another KRA / empty; changed parts marked 'was N'; ↺ Same as role again; Remove → back to role), add a person by name to any KRA (works with a different MIS role); order own → named → role → Default (kraw.js; 56_KraWeights v508). Includes v507 phone notifications (push.js). */  /* v506 was: */   /* v506: KRA POINTS — every part earns its % × weight (no number = 0, never a false 100); work parts (visits, calls, follow-ups, tasks, approvals) count on time 1 · late ½ · not done 0; late in after duty start + grace = half day; Operation Manager 'Team performance 50%'; person page: how the score is made, rules, part boxes with on time / late / not done, all work by type, activity with status + credit, calendar with punch times; ⚖ KRA weights: Use the new structure, late value per part, attendance grace (kra.js, kraw.js; 56_KraWeights + 52_WorkKra + 45_DashHub v506). Includes v504 Accounts icon (acclink.js) + v505 Ritaben attendance view. */  /* v503 was: */   /* v503: ⚖ KRA weights — COUNTED FROM you can type: searches the numbers of every connected app in your own words (typos ok), several numbers can be added up into one part, a number no app sends yet is saved as WANTED and connects by itself when the app sends it, 'Wanted numbers' card (copy / Excel) (kraw.js; 56_KraWeights resolve + sum). */  /* v502 was: */    /* v502: KRA — less than half of a KRA counted (app sends no numbers) → old formula + clear note (no false 100); ⚖ KRA weights: red NOT SAVED bar, yellow 'MIS role left in Default → + Add' bar, 'Numbers from the apps' line; pages fit a laptop screen (preview / attendance move under, boxes wrap, sideways scroll if needed). */  /* v501 was: */    /* v501: ⚖ KRA weights FINAL LAYOUT — parts as a readable list (full name + counted from + target + weight), tap a part → edit panel beside the list (name, full counted-from list grouped by app, target per month / day, weight − / +, total check, Remove, Done; phone = full screen with ←), wider grade names, preview in 3 columns with a not-counted warning (kraw.js). Includes v500 instant. */  /* v500 was: */    /* v500: ⚖ KRA weights INSTANT — opens from the copy on this device, fast load (no app calls) + preview numbers in the background, Save shows ✓ at once and sends in the background (changes kept on screen if refused), everything fetched quietly after login (kraw.js; 56_KraWeights ops kwGet fast + kwPeople). */  /* v499 was: */    /* v499: KRA & KPI PERSON PAGE — month picker (last 12 months), boxes = the person's KRA parts from ⚖ KRA weights (weight, done / target, %, points; grey = not counted yet), own score sum, ALL ACTIVITY of the month with 'Counted in' tags + filters + Excel, TASKS of the month (on time / late / not done / open), attendance calendar with punch times; old 6 boxes + KRA table removed (kra.js; backend 56_KraWeights op kraPerson + 45_DashHub; Phlebo v1.12 kraLines). */  /* v498 was: */    /* v498: ⚖ KRA WEIGHTS tab (MIS admin only): per role — parts (name, counted from, target, weight %), MIS roles, managers own/team %, starts-from month, grades (Excellent 90+, Good 75+, Average 60+, Below average 35+, Poor below 35); Save only when each role = 100 %; live preview; All roles table + Copy; Change history. KRA & KPI scores each person with their role's weights from the start month, shows their KRA parts (kraw.js, kra.js, dashhub.js; backend 56_KraWeights.gs + 52_WorkKra / 45_DashHub v498). */  /* v497 was: */    /* v497: INVENTORY KITS — Add reagent: 'Inside one kit' bottles (R1 2×27 ml + R2 1×18 ml = 72 ml) and 'Sent to branches as' whole kit / bottle / set + how many in one kit; QC buys in kits, requests / sends / received in the send unit (e.g. buy 1 kit of 4, send 1 bottle), stock shows '1 kit + 3 bottles'; too-much warning (> 3 months of use) — inv2.js; backend 55_Inv2.gs v497. */  /* v496 was: */    /* v496: INVENTORY REQUESTS — branch raises a request (urgent / this week, low items filled in) → QC decides each item: from Udhana stock or buy from a vendor (to the branch or to Udhana) → Udhana 'Packed & sent' → branch ✓ Received (stock updated); the branch sees every step (timeline + Dashboard bell); Udhana = main store; PC + QC see all stock and purchases (PC view only) — inv2.js; backend 55_Inv2.gs v496. */  /* v495 was: */    /* v495: NEW INVENTORY (inv2.js; backend 55_Inv2.gs, router 'inv2'): every reagent counted in TESTS (per test / by ml / per kit / per strip, cost per test, GST, branch price +10%), View stock week by week (red < minimum order, green > 1 month of tests), vendor order → HQ store or direct to branch → weekly 'Send all to branches' → branch Received, Tests done upload (Excel / CSV, names remembered, packages, 2-reagent tests, replace / undo), monthly audit, opening stock; everything instant (saved on the phone, background saving, own popups). Old inventory.js / stockauto.js / purchase.js / invdash.js out of the bundle. */  /* v494 was: */    /* v494: FIX — v493's invdash.js had a missing quote (syntax error) → the whole app stopped at load and Sign in only reloaded the page. Same features as v493. */  /* v493 was: */    /* v493: INVENTORY BACK in the MIS — menu item + screens (inventory.js, stockauto.js, purchase.js back in the bundle; navtrim.js) + NEW Overview tab (invdash.js): Below MIN / Near MIN / Open indents / Waiting on me / Stock value tiles (click = list or tab), Order now (Order → Raise request filled), Indents by step, Stock health by branch. Backend 09_Inventory / 11_StockAuto / 12_Purchase + router lines unchanged. */  /* v492 was: */    /* v492: TASKS — checklist SUB-STEPS: MIS admin adds steps in Checklist setup (Enter to add, drag ⋮⋮ to reorder, ✕ remove, max 15, 'Done only after all steps'); doer ticks steps during the day (each tick saved with its time, op 'step'), row shows '1 of 3 steps', Done unlocks when all ticked; finished rows show '3 of 3 steps ✓' + View steps with times (tasks2.js; backend 53_Tasks v492). */  /* v491 was: */   /* v491: Nakoda Accounts Review / Approve / Reject now call the MIS server (NAKODA_CONFIG.API_URL) — v490 called the page itself → '405 Not Allowed' (accappr.js). */  /* v490 was: */   /* v490: Nakoda Accounts tasks — ✓ Approve / ✕ Reject right in the My tasks row (Reject needs a note), PDF patient lists drawn page by page so they show on phones, clear message if the MIS server sends an error page (accappr.js, tasks2.js). */  /* v489 was: */   /* v489: NAKODA ACCOUNTS bill approval INSIDE the MIS — My tasks ▸ 📄 Review opens the bill, patient list and client history; ✓ Approve / ↩ Send back here, Nakoda Accounts updates by itself, the row leaves at once (accappr.js, tasks2.js, dashhub.js; backend 54_AccBridge.gs + router 'acc'). */  /* v488 was: */   /* v488: TASKS — a finished task (checklist or delegation) no longer comes back as open: lists asked before my last save finished are ignored, and tasks I finished today are kept on this phone so an older list can't show them again; 'Already done' keeps it green (tasks2.js only). */  /* v487 was: */   /* v487: TASKS — doer gets a new task within ~15 s and the giver's row turns light green within ~15 s (tiny 15 s check, op 'stamp'; 🔔 message); rows show who gave it, when, deadline, priority, proof needed + details, NEW until opened, tap a row → full task card; giver sees the photo proof inside the MIS (op 'proof', no Google login); what I finished today stays light green on my Dashboard; Nakoda Payroll removed from the left menu (tasks2.js, dashhub.js, payslip.js; backend 53_Tasks v487). */  /* v486 was: */   /* v486: TASKS — popups open and close at once (staff list kept on the phone, Done / Give / New date / Approve change the list at once and save in the background; a failed save shows a red message and reopens the popup with your text); tasks you gave that the doer finished turn GREEN (My Tasks ▸ Given by me on top, Dashboard "✓ Tasks you gave — finished today" rows + Done by them chip, ✕ hides) — tasks2.js; backend 53_Tasks v486. */  /* v485 was: */   /* v485 (= v484 task system + the v483 changes): branch / month / refresh in the top bar · CRM / Marketing / PathConnect / Sales boxes out of the left menu · Follow-ups + Leave out of the app bar, icons in full colour (homebar.js) · KRA & KPI: level boxes are buttons (tap → lift + only those people), doctors left out, list + every profile instant from the saved copy (kra.js; backend 52_WorkKra / 45_DashHub op 'persons'). */  /* v484 was: */      /* v484: TASK SYSTEM — new My Tasks page (every task in one list: checklist, given tasks, own tasks, leave + attendance approvals, new-date requests, old MIS tasks, app tasks; tabs Today · Overdue · Upcoming · Approvals · Given by me · Done · Team), Dashboard My tasks today = same list, + Give a task / + My own task, New date, Done with photo / note / number proof, Checklist setup page (MIS admin), old Recurring menu hidden once paused (tasks2.js, dashhub.js, leave2.js; backend 53_Tasks.gs + 52_WorkKra.gs). */  /* v482 was: */   /* v482: Home app bar in design H4 — pastel gradient bar, coloured app icons, red KRA trophy (homebar.js, dashhub.js). */  /* v481 was: */      /* v481: HOME redesign (design D) — red app bar with clickable app icons that lift on touch (homebar.js), KRA & KPI one row on the Dashboard → new KRA & KPI tab with profile cards + person dashboard (kra.js; backend 52_WorkKra / 45_DashHub op 'person'). */  /* v480 was: */      /* v480: ACCOUNTS REMOVED COMPLETELY — Dashboard 'By branch · business' block + 'not counted' strip gone, no Accounts calls, accounts.js / finance.js / statementtable.js / bankpreview.js out of the bundle (backend 03_Router v480; 18_Accounts, 19_BankImport, 36_DoctorCot deleted). */  /* v479 was: */      /* v479: ACCOUNTS removed from the menu (navtrim.js). All Accounts data is copied to Google Drive once by ZZ_ExportAccounts.gs (folder per branch + month) for the accountant. */  /* v478 was: */      /* v478: LEAVE — own sheet 'Nakoda Leave — data', Approve / Reject / Apply change the screen at once, no buttons after a decision, 🌴 Leave card on the Dashboard (leave2.js; backend 50_LeaveV2.gs v478, op 'notice'). */  /* v477 was: */      /* v477: KRA & KPI table in its own scroll box — titles fixed on top, # + name fixed on the left; Marketing 'messages failed' task gets ✓ Close (Dashboard + Follow-ups; backend 43_FollowupHub op 'close' — back only if more messages fail). */  /* v476 was: */      /* v476: My tasks + Follow-ups — a task the doer finished in the app disappears at once (fresh read when the MIS comes back on screen); Follow-ups ✓ Done has NO popup (PC check = off your list until tomorrow), doer gets Open ↗; NEW KRA & KPI — work done · on time · not done · late from every system + attendance, manager = 50% own + 50% team, best first, Excellent/Good/Average/Poor (dashhub.js, fuhub.js; backend 43_FollowupHub, 45_DashHub, 52_WorkKra); Executive Assistant = Director (05_Employees, 50_LeaveV2). */  /* v475 was: */      /* v475: Payslip tab shows ONLY the latest payslip (no month list); old / broken rows ignored (payslip.js). */  /* v474 was: */   /* v474: Payslip on phones — the payslip table stays a real table (MIS phone rule turned it into empty cards) and fits the screen (payslip.js). */  /* v473 was: */   /* v473: PAYSLIP tab (payslip.js) — staff see their own payslips (MIS ▸ Payslip, red dot = new, Dashboard card, Download PDF); ₹ Nakoda Payroll button for Accountant / Anurag Shukla. Backend 51_PayBridge.gs (router 'pay'). */  /* v472 was: */   /* v472: Leave — pick ANY days (24, 25, 28…) in one request, each Full / First half / Second half; HR approves everyone incl. MIS, PC, CRM Head, Content Creator, EA (backend 50_LeaveV2.gs v472); 'System Administrator' never an approver. */  /* v471 was: */    /* v471: NEW LEAVE SYSTEM (leave2.js + backend 50_LeaveV2.gs, router 'lv2'): team calendar, monthly report + Excel, Sunday workers, Apply for leave window, Approve / Reject popup with note, first approval wins, FYI to other approvers, cards on My Tasks. Leave back in the menu. */  /* v470 was: */    /* v470: Recurring Tasks back in the menu (recurring.js back in the bundle). Calendar kept. Still removed: Patient CRM, CRM Performance, Sample Collection, Leave, Field Work, Inventory, Payment Request, Payroll, Bulk Message Send, Timely Message. */  /* v469 was: */    /* v469: MENU — Calendar back; Recurring Tasks, Patient CRM, CRM Performance, Sample Collection, Leave, Field Work, Inventory, Payment Request, Payroll, Bulk Message Send, Timely Message removed; their front-end files (messaging, leave, inventory, stockauto, purchase, payreq, recurring, patients, quicklog) no longer in the bundle. */  /* v468 was: */    /* v468: MENU TRIM — Calendar, Patient CRM, CRM Performance, Sample Collection, Leave, Field Work, Inventory, Payment Request, Payroll, Bulk Message Send, Timely Message removed from the menu (navtrim.js; screens only — no backend / data change). */  /* v467 was: */    /* v467: Dashboard My tasks — Open opens THAT app at that lead (CRM patient / cold lead, PathConnect lead, Marketing campaigns) in a new tab, signed in; back on the MIS the list is asked again and a finished task disappears (dashhub.js). Apps: CRM Index v2.19, PathConnect Index v1.11, Marketing Index v1.9. */  /* v466 was: */    /* v466: Dashboard My tasks → Open shows ONLY that lead on the Follow-ups page (banner + Show all). */  /* v465 was: */    /* v465: Follow-ups FMS tab — REAL numbers at every step from each app (fmsFeed: Nakoda CRM, PathConnect, Marketing) + 'N open' under each. Backend 43_FollowupHub.gs v465. */  /* v464 was: */    /* v464: Follow-ups — By person / FMS tabs keep their own chip; every FMS shows its full flow. */  /* v463 was: */    /* v463: FOLLOW-UPS — 5 boxes clickable (instant), By person tables (FMS · Step · Task · Lead · Due · Status), FMS tab, ⏰ Call later, Excel. Backend 43_FollowupHub.gs v463. */  /* v462 was: */    /* v462: NAKODA SALES button — sidebar (under PathConnect CRM) + Dashboard card with your due today / overdue camp-lead follow-ups and visits this week; opens Nakoda Sales already signed in (saleslink.js; backend 42_SalesBridge 'url', no change). */  /* v461 was: */   /* v461: Attendance card on the Dashboard loads first and shows 'Checking…' instead of a wrong Check in until the server answers; reloads when the app is reopened; KRA & KPI / card sending start 4 s later (dashhub.js). */  /* v460 was: */   /* v460: MIS screens back on GitHub (fast open, offline punch queue, background sync) + v458/v459 Dashboard (dashhub.js: My tasks · KRA & KPI · card sending all branches · by-branch business) + v457 view-only attendance kept. */  /* v457 was: */   /* v457: Sihir Mehta can VIEW all staff attendance (Attendance → All staff — view only). Backend 46_AttViewers.gs. */  /* v456 was: */    /* v456: WhatsApp Templates menu also for the CRM Head role (needs 44_WaTplCrmHead.gs). Also rebuilds v455 (Follow-ups filter CSS) from the root files. */  /* v455 was: */    /* v455: Follow-ups — filter row (branch / people / search) no longer stretched full width (fuhub.js CSS). */    /* v454 was: */    /* v454: FOLLOW-UPS — doer name first (like the old PC page) with their phone, Call / WhatsApp to the doer, ✓ Completed; a follow-up appears only 5 min before its time (CRM date-only = 09:00), no next-7-days list (fuhub.js + 43_FollowupHub.gs v454). */    /* v453 was: */    /* v453: FOLLOW-UPS page rebuilt — every follow-up from Nakoda CRM + PathConnect CRM + Nakoda Marketing, one tab per app, ✓ Done saves in the app (fuhub.js; backend 43_FollowupHub.gs). Old overdue tasks / attendance / training items removed from this page. Menu item shown to everyone (own follow-ups; managers see all). */    /* v452 was: */    /* v452: ATTENDANCE — out more than 15 min before shift end = Half day (note text; rule in 41_EarlyOut.gs). Merged with v450 (cards any number, cardbatch in pclink.js) + v451 (CRM no login, crmlink.js), which were missing from the root files. */  /* v451 was: */    /* v451: Open CRM button signs in to the CRM by itself (no CRM login page). */  /* v450 was: */   /* v450: Membership Cards — send any number of cards at once (split in parts of 200 by the page, cardbatch.js). */  /* v449 was: */   /* v449: PathConnect CRM (Digital Pathology + Pathoflex sales CRM) — sidebar button + Dashboard card with your due-today / overdue follow-ups (pclink.js). Backend: 41_PcBridge.gs + 1 line in 03_Router.gs. */    /* v448 was: */    /* v448: Attendance card first on the Dashboard — Check in / Check out there + In / Out time and location. */    /* v447: iPhone Check in safety net (card only rebuilt when it changed) + build-bundle.py refuses a bundle that lost a fix. */    /* v446: MERGE — v445 (Nakoda Marketing button) + v444 iPhone Check in / Check out fix, which the Marketing build had left out (it was built from older files). */    /* v445: Nakoda Marketing button opens Marketing's own Apps Script link (told to the MIS by Marketing itself) — no /mkt/ folder on GitHub. */  /* v444 was: */   /* v444: NAKODA MARKETING button — sidebar (above Bulk Message Send) + Dashboard card; Marketing is a separate app in /mkt/ (mktlink.js). Backend: 37_MktBridge.gs + 03_Router.gs (v444). */  /* v443 was: */   /* v443: DOCTOR COT — Accounts tab (+ ADD: date, branch, amount, photo, note) + Dashboard by-branch column; Cash shown after COT. Needs 36_DoctorCot.gs + 03_Router.gs. */    /* v442: MEMBERSHIP CARDS — click (or touch) and drag down the tick boxes to tick many cards at once. */    /* v441: Nakoda CRM button also for Samira Pathan (by name, crmlink.js). */    /* v440: ATTENDANCE — your day-by-day list shows the real punch location (needs 35_AttMyLoc.gs). */    /* v439: ATTENDANCE — IN / OUT photo boxes removed (Approve screen + your day-by-day list); time + location only. */    /* v438: ATTENDANCE — no selfie; punch = time + location (shown on the card). */  /* v437: Nakoda CRM button only for MIS / Director / Operations Manager / CRM roles (crmlink.js). */  /* v436: */   /* v436: Nakoda CRM "Send card (WhatsApp API)" opens the MIS card popup (crmlink.js #crmcard=). */    /* v435: Open CRM button — Nakoda CRM is a separate app in /crm/ (crmlink.js); MIS backend adds the 'crm' bridge (29_CrmBridge.gs). */  /* v434: */   /* v434: Bulk Message Send / Timely Message — once-only rule: the same template is never sent twice to the same mobile (Skipped), a different template still goes. */  /* v433: */   /* v433: Dashboard cards board — Per day / Issued also count cards SENT by Bulk Message Send (every branch, each person once). Backend v433 (34_CardBulkSent.gs). */  /* v432: */    /* v432: Membership Cards — Issued from / to date filter with a summary (Bulk Message Send cards counted) and an Issued column; Dashboard cards board — Per day shows the number only. */  /* v431: */    /* v431: Attendance — 3h-shift staff no longer Half day for a full shift (limit = shift length − 15 min, max 4h); night duty can punch out after 12 midnight (closes yesterday's shift); the screen no longer wipes a real check-in because of a stale offline copy. Backend v431 (33_AttNight.gs). */  /* v430: */    /* v430: Bulk Message Send — ⚙ Limit per campaign (messages per day, rest stay Pending); Dashboard Membership cards — Per day column + day picker, Issued = 1st → selected day. */  /* v429: Bulk Message Send — Add Leads sends up to 1,000 leads in one trip and the server dedupes by reading 3 columns, not the whole sheet. */  /* v428: */   /* v428: Branches — "Use my current location" no longer fails with "allow location access" when GPS is merely slow: 20 s GPS try + network fallback, real reason shown, accuracy (±m) shown. */  /* v427:   /* v427: Attendance — an older day's saved punch sent today no longer shows as today's check-in (the phantom "In ✓" + Check out button); a refused punch no longer leaves "Done for today" on screen. */  /* v426:   /* v426: release of the v425 attendance fixes (early-out half day, lost punch-out, forgot punch-out = half day, no-location reason). */  /* v425:   /* v425: Attendance — forgot to punch out = Half day even when a manager approved the check-in (31_AttFix.gs attHourlyFix_); the punch card warns when location is blocked / on a computer, and the note now says WHY there was no location. */  /* v424:   /* v424: Attendance — an early check-out (under 4h) stays Half day: setting Full day on such a day now asks for a reason; approvals can no longer wipe a punch-out; a past day with no punch-out says "No punch-out received". Backend v424 (31_AttFix.gs + 03_Router.gs). */  /* v423:   /* v423: Bulk Message Send / Timely Message for CRM staff (own branch only, enforced server-side) + an "Are you sure?" popup on Cancel/Delete campaign. */  /* v422:   /* v422: Membership Cards — branch staff see only their own branch's cards; Operations Manager / MIS / Director see all with a branch filter (30_CardScope.gs). Also carries backend v420–v421. */  /* v419:   /* v419: Bulk Message Send — card templates send each lead THEIR OWN card again (drawn from the real card design, 8 at a time, Drive direct link when WhatsBizAPI refuses); see sw.js's v419 note. */  /* v416:   /* v416: Bulk Message Send — card templates with an image use the previous (18 Sep) method exactly: one image + {{3}}.. filled once; see sw.js's v416 note. */  /* v415:   /* v415: Bulk Message Send — card templates get a "One image for everyone" mode (default): upload one image, fill {{3}}.. once, like the original screen; see sw.js's v415 note. */  /* v414:   /* v414: Bulk Message Send — Card design per template (upload a blank card, drag fields, every lead's card is drawn from it); see sw.js's v414 note. */  /* v413:   /* v413: SYNCED TO sw.js's CACHE_VERSION — Bulk Message Send: drag-and-drop card picture box (remembered per template), "Fix pictures & retry failed" with a what-was-fixed banner and per-row notes, and the top bar now also shows the BACKEND build (Router 'version' → backendBuild); see sw.js's v413 note. */  /* v410:   /* v410: SYNCED TO sw.js's CACHE_VERSION — Bulk Message Send makes its own card pictures + sample card picture fallback; see sw.js's v410 note. app.js itself only changed by this version-number line. */  /* v409: SYNCED TO sw.js's CACHE_VERSION — Bulk Message Send: Add Leads now REPLACES a mismatched card instead of skipping that person forever, and the "preparing card pictures" step no longer re-fetches the whole company's card list — see sw.js's v409 note. app.js itself only changed by this version-number line. */  /* v408: SYNCED TO sw.js's CACHE_VERSION — Bulk Message Send / Timely Message: Patient Delivery gets a "Retry failed (N)" button that resets a campaign's already-failed leads back to Pending in place (no delete + re-upload, which would just be reported as duplicates) so the next automatic send actually retries them — see sw.js's v408 note. app.js itself only changed by this version-number line. */  /* v406: SYNCED TO sw.js's CACHE_VERSION — Bulk Message Send: Gold / Platinum 7 campaigns now create the missing membership cards from the Excel; see sw.js's v406 note. app.js itself only changed by this version-number line. */  /* v405: SYNCED TO sw.js's CACHE_VERSION — Bulk Message Send: "Next batch" note + Change time button on Campaign History, explanation box in Patient Delivery, Total Leads tile fix; see sw.js's v405 note. app.js itself only changed by this version-number line. */  /* v404: SYNCED TO sw.js's CACHE_VERSION — Bulk Message Send: a Delete button on Completed/Failed campaigns (was Cancel only while active); see sw.js's v404 note. app.js itself only changed by this version-number line. */  /* v403: SYNCED TO sw.js's CACHE_VERSION — Bulk Message Send round 3: every active template is listed; card templates (Gold / Platinum / Platinum+ / Diamond / membership_card / Benefits) are filled per recipient from that person's OWN card; see sw.js's v403 note. app.js itself only changed by this one version-number line. */
+var APP_BUILD='v553';   /* v553: Inventory — optional Needed by date (no date = no TAT), urgent rows red, every step in My Tasks with who raised it */ var APP_BUILD_V550='v550';   /* v550: opens straight to Home when logged in (no login page flash, no 1.5 s wait) · icon logo sized right */ var APP_BUILD_V549B='v549b';   /* v549b: a week over 2 months shows each line once */ var APP_BUILD_V549='v549';   /* v549: Target part with the CRM target counts Phlebo visits booked by that person automatically */ var APP_BUILD_V548B='v548b';   /* v548: KRA Target part = Phlebo visits booked + CRM target → the CRM target is used for the picked dates (was “no target set”) · v548b: the phone keeps the picked-dates answer 15 min, not 6 hours (old answers had no CRM target) */ /* prev: */ var APP_BUILD_PREV='v547';   /* v547: ⚡ instant screens (inst.js) — phone copy first for Leave + Payslip (the other live tabs already had one); leave + follow-up saves survive a lost signal; ⚠ Not saved box; quiet pre-load; ⬇ Excel on Cards / Card status / Samples / Staff. */ /* was: */ var APP_BUILD_PREV='v546';   /* v546: ① Dashboard card sending table — phone: swipe sideways, branch column fixed, scrolls inside its box; only Operations Manager / MIS / Director / System Admin see every branch, others their own branch. ② Suggestion / Complaint + MD Inbox 2.0 (4 types, About, photo, hide my name, chat, seen, in progress, give to person = task, resolved, 👍/👎, late 24 h, red count). ③ ⚡ Speed check (times every server call, daily summary to the Speed log file) + fast lists (branches, card types, holidays, templates … from the phone copy for a few minutes) + background pre-load. Needs 58_KraExtras kx-v546. */  var APP_BUILD_545='v545';   /* v545: NEW TRAINING — My training (continue, courses by topic, quiz opens at 80 % watched, certificates, team + practical sign-off), ⚙ Manage videos (Everyone / roles, quiz, finish within, repeat, practical), Who has done it (4 boxes, by person / by video, 📞, 🔔 Remind, Excel). Needs 10_Training.gs trn-v545. */  var APP_BUILD_544='v544';   /* v544: My target card = money targets only (no calls / meetings boxes; people with only call targets get no card) */  var APP_BUILD_543='v543';   /* v543: 🎯 My target card on the Dashboard above Attendance (own target, Sales = month, PathConnect / Content = week; needs 58_KraExtras kx-v543 + Nakoda Sales v2.7) */  var APP_BUILD_542='v542';   /* v542: KRA & KPI — staff see only their own profile + the top 6 names & scores (not clickable); Operations Manager, Anurag, Sihir, Manoj, Talha, Director, MIS, EA open anyone; Branch Manager own branch */  var APP_BUILD_541='v541';   /* v541: Checklist setup — 🗑 Delete in Edit checklist task (asks first; stops from tomorrow, today's open one removed, history kept; needs 59_AttTaskClean.gs v3; MIS / Director / Admin) + Monthly 'Day of the month' now saves the picked day (was going back to 1). */  /* v540 was: */    /* v540: KRA person page — every box follows the picked dates: apps with no day-by-day list (Nakoda Sales, CRM, Marketing, HR …) are asked for exactly those dates (op kraPerson rfrom/rto → each app's kpiFeed, targets cut to the days); 'counting for these dates…' then kept on the device 6 h. Needs 58_KraExtras kx-v540. */  /* v539 was: */   /* v539: KRA person page INSTANT — the last answer per person + month is kept on the device (12 newest) and shown at once, fresh data replaces it quietly ('↻ updating…'); 'from hr' → 'from Nakoda HR'. */  /* v538 was: */   /* v538: Attendance — punch place in words (full address from the GPS point, filled by 62_AttGeocode every 5 min) + distance from branch (km over 1 km, green inside the area ✓ / red outside), In and Out places; calendar day the same. */  /* v537 was: */   /* v537: KRA — Phlebo 'Amount resell' with no target uses the resell slabs automatically (₹500→5 · ₹1,500→10 · ₹3,000→15 · ₹15,000→25 points; week = limits cut to its days), no KRA-weights setting needed. */  /* v536 was: */   /* v536: Attendance — a punch needs a LIVE GPS fix (≤ 60 s): the fix saved on the phone no longer counts, GPS turned off → button locked at once (watch error), fix refreshed every ~25 s while the card is on screen. Net on or off. */  /* v535 was: */   /* v535: Checklist setup — one row per person (name · role · '2 daily · 6 monthly · 8 tasks'), tap a row → its tasks open below (✎ Edit), labels no longer stretched. Includes v534 attendance: Check in / out locked until the location is found + v533 GPS without internet. */  /* v532 was: */   /* v532: KRA — Points by slab (e.g. resell ₹500/1,500/3,000/15,000 → 5/10/15/25, no target) · Checklist & Delegation with nothing given = full points · KRA weights 'from' app list keeps your pick + Nakoda HR / Content · Attendance: no location = not marked (Try again), instant when GPS is warm · Checklist setup new design (search, one card per person, every task, no %). */  /* v531 was: */   /* v531: KRA person page — Phlebo Visit (and any app that sends day-by-day lines) counted for ANY dates: a week shows that week's resell ₹, visits, visits on time; month target cut to the days; Mon–Sun bars on each box (tap a bar → that day); 📊 Week by week table under the calendar (kra.js only). */  /* v530 was: */   /* v530 = live v529 (attendance att2-v1.7) + 🌸 Nakoda HR in the MIS (hrlink.js: HR icon, Approve hiring ✓ / ✕ / Open, OK on join info) */   /* v521: KRA person page — Nakoda Content reels / posts for ANY dates (a week = 3 reels + 3 posts, from the app's own lines + weekly target); the box shows reels and posts separately. Needs Nakoda Content v2.12 + 56_KraWeights v521. */  /* v520 was: */   /* v520: KRA person page — click anywhere on a box (no 'tap for details' button) → its every line opens at once right below the boxes (blue border + arrow); 'How the score is made' bar + Rules row removed (boxes right after the date box); week calendar + report card beside it under the details. Includes v519 (full week = weekly target ₹80,000). */  /* v519 was: */   /* v519: KRA Target box — target for the whole picked dates (a full week = the weekly target ₹80,000, not cut at today). */  /* v518 was: */   /* v518: KRA PERSON PAGE — total score on top, 📅 date box (Today · This week · Last week · This month · Last month · any dates) drives the boxes, lists and score; tap any box = its full list (jobs / every attendance day with why / PathConnect payments with client + week table / team / app lines) + Excel; calendar by week with week results + report card; a part with nothing due shows 0, never blank. Includes v516 Nakoda Content (cntlink.js). */  /* v514 was: */   /* v514: KRA & KPI — Search a name, role or branch row above the people cards (filters as you type, works with the grade boxes). */  /* v513 was: */   /* v513: KRA weights — ↻ Ask the apps again (fresh numbers, no 20-min wait); wanted numbers like “Amount - Pathconnect” connect by themselves to PathConnect · Amount ₹ (approved payments); FMS = every app job in My Tasks. */  /* v512 was: */   /* v512: KRA BY PERSON — one KRA for many people by name, each with their OWN target from the app (PathConnect approved payments ₹ via MisKraFeed.gs), Delegation / FMS / Checklist as separate parts, ⚖ Everyone-in-this-KRA table (target from app · achieved · score) + Where each target is set; person page: this week, target week by week + approved payments, activity Try again. Includes v510 pcpay.js + v511 per-week target. */  /* v509 was: */   /* v509: KRA weights — Add person / Add a person by name searches the EMPLOYEES list (every employee not left; also everyone scored this month), first + last name in any order (kraw.js; 56_KraWeights kwStaff_). */  /* v508 was: */   /* v508: ⚖ KRA weights BY PERSON NAME — People · own KRA (+ Add person: copy of role KRA / another KRA / empty; changed parts marked 'was N'; ↺ Same as role again; Remove → back to role), add a person by name to any KRA (works with a different MIS role); order own → named → role → Default (kraw.js; 56_KraWeights v508). Includes v507 phone notifications (push.js). */  /* v506 was: */   /* v506: KRA POINTS — every part earns its % × weight (no number = 0, never a false 100); work parts (visits, calls, follow-ups, tasks, approvals) count on time 1 · late ½ · not done 0; late in after duty start + grace = half day; Operation Manager 'Team performance 50%'; person page: how the score is made, rules, part boxes with on time / late / not done, all work by type, activity with status + credit, calendar with punch times; ⚖ KRA weights: Use the new structure, late value per part, attendance grace (kra.js, kraw.js; 56_KraWeights + 52_WorkKra + 45_DashHub v506). Includes v504 Accounts icon (acclink.js) + v505 Ritaben attendance view. */  /* v503 was: */   /* v503: ⚖ KRA weights — COUNTED FROM you can type: searches the numbers of every connected app in your own words (typos ok), several numbers can be added up into one part, a number no app sends yet is saved as WANTED and connects by itself when the app sends it, 'Wanted numbers' card (copy / Excel) (kraw.js; 56_KraWeights resolve + sum). */  /* v502 was: */    /* v502: KRA — less than half of a KRA counted (app sends no numbers) → old formula + clear note (no false 100); ⚖ KRA weights: red NOT SAVED bar, yellow 'MIS role left in Default → + Add' bar, 'Numbers from the apps' line; pages fit a laptop screen (preview / attendance move under, boxes wrap, sideways scroll if needed). */  /* v501 was: */    /* v501: ⚖ KRA weights FINAL LAYOUT — parts as a readable list (full name + counted from + target + weight), tap a part → edit panel beside the list (name, full counted-from list grouped by app, target per month / day, weight − / +, total check, Remove, Done; phone = full screen with ←), wider grade names, preview in 3 columns with a not-counted warning (kraw.js). Includes v500 instant. */  /* v500 was: */    /* v500: ⚖ KRA weights INSTANT — opens from the copy on this device, fast load (no app calls) + preview numbers in the background, Save shows ✓ at once and sends in the background (changes kept on screen if refused), everything fetched quietly after login (kraw.js; 56_KraWeights ops kwGet fast + kwPeople). */  /* v499 was: */    /* v499: KRA & KPI PERSON PAGE — month picker (last 12 months), boxes = the person's KRA parts from ⚖ KRA weights (weight, done / target, %, points; grey = not counted yet), own score sum, ALL ACTIVITY of the month with 'Counted in' tags + filters + Excel, TASKS of the month (on time / late / not done / open), attendance calendar with punch times; old 6 boxes + KRA table removed (kra.js; backend 56_KraWeights op kraPerson + 45_DashHub; Phlebo v1.12 kraLines). */  /* v498 was: */    /* v498: ⚖ KRA WEIGHTS tab (MIS admin only): per role — parts (name, counted from, target, weight %), MIS roles, managers own/team %, starts-from month, grades (Excellent 90+, Good 75+, Average 60+, Below average 35+, Poor below 35); Save only when each role = 100 %; live preview; All roles table + Copy; Change history. KRA & KPI scores each person with their role's weights from the start month, shows their KRA parts (kraw.js, kra.js, dashhub.js; backend 56_KraWeights.gs + 52_WorkKra / 45_DashHub v498). */  /* v497 was: */    /* v497: INVENTORY KITS — Add reagent: 'Inside one kit' bottles (R1 2×27 ml + R2 1×18 ml = 72 ml) and 'Sent to branches as' whole kit / bottle / set + how many in one kit; QC buys in kits, requests / sends / received in the send unit (e.g. buy 1 kit of 4, send 1 bottle), stock shows '1 kit + 3 bottles'; too-much warning (> 3 months of use) — inv2.js; backend 55_Inv2.gs v497. */  /* v496 was: */    /* v496: INVENTORY REQUESTS — branch raises a request (urgent / this week, low items filled in) → QC decides each item: from Udhana stock or buy from a vendor (to the branch or to Udhana) → Udhana 'Packed & sent' → branch ✓ Received (stock updated); the branch sees every step (timeline + Dashboard bell); Udhana = main store; PC + QC see all stock and purchases (PC view only) — inv2.js; backend 55_Inv2.gs v496. */  /* v495 was: */    /* v495: NEW INVENTORY (inv2.js; backend 55_Inv2.gs, router 'inv2'): every reagent counted in TESTS (per test / by ml / per kit / per strip, cost per test, GST, branch price +10%), View stock week by week (red < minimum order, green > 1 month of tests), vendor order → HQ store or direct to branch → weekly 'Send all to branches' → branch Received, Tests done upload (Excel / CSV, names remembered, packages, 2-reagent tests, replace / undo), monthly audit, opening stock; everything instant (saved on the phone, background saving, own popups). Old inventory.js / stockauto.js / purchase.js / invdash.js out of the bundle. */  /* v494 was: */    /* v494: FIX — v493's invdash.js had a missing quote (syntax error) → the whole app stopped at load and Sign in only reloaded the page. Same features as v493. */  /* v493 was: */    /* v493: INVENTORY BACK in the MIS — menu item + screens (inventory.js, stockauto.js, purchase.js back in the bundle; navtrim.js) + NEW Overview tab (invdash.js): Below MIN / Near MIN / Open indents / Waiting on me / Stock value tiles (click = list or tab), Order now (Order → Raise request filled), Indents by step, Stock health by branch. Backend 09_Inventory / 11_StockAuto / 12_Purchase + router lines unchanged. */  /* v492 was: */    /* v492: TASKS — checklist SUB-STEPS: MIS admin adds steps in Checklist setup (Enter to add, drag ⋮⋮ to reorder, ✕ remove, max 15, 'Done only after all steps'); doer ticks steps during the day (each tick saved with its time, op 'step'), row shows '1 of 3 steps', Done unlocks when all ticked; finished rows show '3 of 3 steps ✓' + View steps with times (tasks2.js; backend 53_Tasks v492). */  /* v491 was: */   /* v491: Nakoda Accounts Review / Approve / Reject now call the MIS server (NAKODA_CONFIG.API_URL) — v490 called the page itself → '405 Not Allowed' (accappr.js). */  /* v490 was: */   /* v490: Nakoda Accounts tasks — ✓ Approve / ✕ Reject right in the My tasks row (Reject needs a note), PDF patient lists drawn page by page so they show on phones, clear message if the MIS server sends an error page (accappr.js, tasks2.js). */  /* v489 was: */   /* v489: NAKODA ACCOUNTS bill approval INSIDE the MIS — My tasks ▸ 📄 Review opens the bill, patient list and client history; ✓ Approve / ↩ Send back here, Nakoda Accounts updates by itself, the row leaves at once (accappr.js, tasks2.js, dashhub.js; backend 54_AccBridge.gs + router 'acc'). */  /* v488 was: */   /* v488: TASKS — a finished task (checklist or delegation) no longer comes back as open: lists asked before my last save finished are ignored, and tasks I finished today are kept on this phone so an older list can't show them again; 'Already done' keeps it green (tasks2.js only). */  /* v487 was: */   /* v487: TASKS — doer gets a new task within ~15 s and the giver's row turns light green within ~15 s (tiny 15 s check, op 'stamp'; 🔔 message); rows show who gave it, when, deadline, priority, proof needed + details, NEW until opened, tap a row → full task card; giver sees the photo proof inside the MIS (op 'proof', no Google login); what I finished today stays light green on my Dashboard; Nakoda Payroll removed from the left menu (tasks2.js, dashhub.js, payslip.js; backend 53_Tasks v487). */  /* v486 was: */   /* v486: TASKS — popups open and close at once (staff list kept on the phone, Done / Give / New date / Approve change the list at once and save in the background; a failed save shows a red message and reopens the popup with your text); tasks you gave that the doer finished turn GREEN (My Tasks ▸ Given by me on top, Dashboard "✓ Tasks you gave — finished today" rows + Done by them chip, ✕ hides) — tasks2.js; backend 53_Tasks v486. */  /* v485 was: */   /* v485 (= v484 task system + the v483 changes): branch / month / refresh in the top bar · CRM / Marketing / PathConnect / Sales boxes out of the left menu · Follow-ups + Leave out of the app bar, icons in full colour (homebar.js) · KRA & KPI: level boxes are buttons (tap → lift + only those people), doctors left out, list + every profile instant from the saved copy (kra.js; backend 52_WorkKra / 45_DashHub op 'persons'). */  /* v484 was: */      /* v484: TASK SYSTEM — new My Tasks page (every task in one list: checklist, given tasks, own tasks, leave + attendance approvals, new-date requests, old MIS tasks, app tasks; tabs Today · Overdue · Upcoming · Approvals · Given by me · Done · Team), Dashboard My tasks today = same list, + Give a task / + My own task, New date, Done with photo / note / number proof, Checklist setup page (MIS admin), old Recurring menu hidden once paused (tasks2.js, dashhub.js, leave2.js; backend 53_Tasks.gs + 52_WorkKra.gs). */  /* v482 was: */   /* v482: Home app bar in design H4 — pastel gradient bar, coloured app icons, red KRA trophy (homebar.js, dashhub.js). */  /* v481 was: */      /* v481: HOME redesign (design D) — red app bar with clickable app icons that lift on touch (homebar.js), KRA & KPI one row on the Dashboard → new KRA & KPI tab with profile cards + person dashboard (kra.js; backend 52_WorkKra / 45_DashHub op 'person'). */  /* v480 was: */      /* v480: ACCOUNTS REMOVED COMPLETELY — Dashboard 'By branch · business' block + 'not counted' strip gone, no Accounts calls, accounts.js / finance.js / statementtable.js / bankpreview.js out of the bundle (backend 03_Router v480; 18_Accounts, 19_BankImport, 36_DoctorCot deleted). */  /* v479 was: */      /* v479: ACCOUNTS removed from the menu (navtrim.js). All Accounts data is copied to Google Drive once by ZZ_ExportAccounts.gs (folder per branch + month) for the accountant. */  /* v478 was: */      /* v478: LEAVE — own sheet 'Nakoda Leave — data', Approve / Reject / Apply change the screen at once, no buttons after a decision, 🌴 Leave card on the Dashboard (leave2.js; backend 50_LeaveV2.gs v478, op 'notice'). */  /* v477 was: */      /* v477: KRA & KPI table in its own scroll box — titles fixed on top, # + name fixed on the left; Marketing 'messages failed' task gets ✓ Close (Dashboard + Follow-ups; backend 43_FollowupHub op 'close' — back only if more messages fail). */  /* v476 was: */      /* v476: My tasks + Follow-ups — a task the doer finished in the app disappears at once (fresh read when the MIS comes back on screen); Follow-ups ✓ Done has NO popup (PC check = off your list until tomorrow), doer gets Open ↗; NEW KRA & KPI — work done · on time · not done · late from every system + attendance, manager = 50% own + 50% team, best first, Excellent/Good/Average/Poor (dashhub.js, fuhub.js; backend 43_FollowupHub, 45_DashHub, 52_WorkKra); Executive Assistant = Director (05_Employees, 50_LeaveV2). */  /* v475 was: */      /* v475: Payslip tab shows ONLY the latest payslip (no month list); old / broken rows ignored (payslip.js). */  /* v474 was: */   /* v474: Payslip on phones — the payslip table stays a real table (MIS phone rule turned it into empty cards) and fits the screen (payslip.js). */  /* v473 was: */   /* v473: PAYSLIP tab (payslip.js) — staff see their own payslips (MIS ▸ Payslip, red dot = new, Dashboard card, Download PDF); ₹ Nakoda Payroll button for Accountant / Anurag Shukla. Backend 51_PayBridge.gs (router 'pay'). */  /* v472 was: */   /* v472: Leave — pick ANY days (24, 25, 28…) in one request, each Full / First half / Second half; HR approves everyone incl. MIS, PC, CRM Head, Content Creator, EA (backend 50_LeaveV2.gs v472); 'System Administrator' never an approver. */  /* v471 was: */    /* v471: NEW LEAVE SYSTEM (leave2.js + backend 50_LeaveV2.gs, router 'lv2'): team calendar, monthly report + Excel, Sunday workers, Apply for leave window, Approve / Reject popup with note, first approval wins, FYI to other approvers, cards on My Tasks. Leave back in the menu. */  /* v470 was: */    /* v470: Recurring Tasks back in the menu (recurring.js back in the bundle). Calendar kept. Still removed: Patient CRM, CRM Performance, Sample Collection, Leave, Field Work, Inventory, Payment Request, Payroll, Bulk Message Send, Timely Message. */  /* v469 was: */    /* v469: MENU — Calendar back; Recurring Tasks, Patient CRM, CRM Performance, Sample Collection, Leave, Field Work, Inventory, Payment Request, Payroll, Bulk Message Send, Timely Message removed; their front-end files (messaging, leave, inventory, stockauto, purchase, payreq, recurring, patients, quicklog) no longer in the bundle. */  /* v468 was: */    /* v468: MENU TRIM — Calendar, Patient CRM, CRM Performance, Sample Collection, Leave, Field Work, Inventory, Payment Request, Payroll, Bulk Message Send, Timely Message removed from the menu (navtrim.js; screens only — no backend / data change). */  /* v467 was: */    /* v467: Dashboard My tasks — Open opens THAT app at that lead (CRM patient / cold lead, PathConnect lead, Marketing campaigns) in a new tab, signed in; back on the MIS the list is asked again and a finished task disappears (dashhub.js). Apps: CRM Index v2.19, PathConnect Index v1.11, Marketing Index v1.9. */  /* v466 was: */    /* v466: Dashboard My tasks → Open shows ONLY that lead on the Follow-ups page (banner + Show all). */  /* v465 was: */    /* v465: Follow-ups FMS tab — REAL numbers at every step from each app (fmsFeed: Nakoda CRM, PathConnect, Marketing) + 'N open' under each. Backend 43_FollowupHub.gs v465. */  /* v464 was: */    /* v464: Follow-ups — By person / FMS tabs keep their own chip; every FMS shows its full flow. */  /* v463 was: */    /* v463: FOLLOW-UPS — 5 boxes clickable (instant), By person tables (FMS · Step · Task · Lead · Due · Status), FMS tab, ⏰ Call later, Excel. Backend 43_FollowupHub.gs v463. */  /* v462 was: */    /* v462: NAKODA SALES button — sidebar (under PathConnect CRM) + Dashboard card with your due today / overdue camp-lead follow-ups and visits this week; opens Nakoda Sales already signed in (saleslink.js; backend 42_SalesBridge 'url', no change). */  /* v461 was: */   /* v461: Attendance card on the Dashboard loads first and shows 'Checking…' instead of a wrong Check in until the server answers; reloads when the app is reopened; KRA & KPI / card sending start 4 s later (dashhub.js). */  /* v460 was: */   /* v460: MIS screens back on GitHub (fast open, offline punch queue, background sync) + v458/v459 Dashboard (dashhub.js: My tasks · KRA & KPI · card sending all branches · by-branch business) + v457 view-only attendance kept. */  /* v457 was: */   /* v457: Sihir Mehta can VIEW all staff attendance (Attendance → All staff — view only). Backend 46_AttViewers.gs. */  /* v456 was: */    /* v456: WhatsApp Templates menu also for the CRM Head role (needs 44_WaTplCrmHead.gs). Also rebuilds v455 (Follow-ups filter CSS) from the root files. */  /* v455 was: */    /* v455: Follow-ups — filter row (branch / people / search) no longer stretched full width (fuhub.js CSS). */    /* v454 was: */    /* v454: FOLLOW-UPS — doer name first (like the old PC page) with their phone, Call / WhatsApp to the doer, ✓ Completed; a follow-up appears only 5 min before its time (CRM date-only = 09:00), no next-7-days list (fuhub.js + 43_FollowupHub.gs v454). */    /* v453 was: */    /* v453: FOLLOW-UPS page rebuilt — every follow-up from Nakoda CRM + PathConnect CRM + Nakoda Marketing, one tab per app, ✓ Done saves in the app (fuhub.js; backend 43_FollowupHub.gs). Old overdue tasks / attendance / training items removed from this page. Menu item shown to everyone (own follow-ups; managers see all). */    /* v452 was: */    /* v452: ATTENDANCE — out more than 15 min before shift end = Half day (note text; rule in 41_EarlyOut.gs). Merged with v450 (cards any number, cardbatch in pclink.js) + v451 (CRM no login, crmlink.js), which were missing from the root files. */  /* v451 was: */    /* v451: Open CRM button signs in to the CRM by itself (no CRM login page). */  /* v450 was: */   /* v450: Membership Cards — send any number of cards at once (split in parts of 200 by the page, cardbatch.js). */  /* v449 was: */   /* v449: PathConnect CRM (Digital Pathology + Pathoflex sales CRM) — sidebar button + Dashboard card with your due-today / overdue follow-ups (pclink.js). Backend: 41_PcBridge.gs + 1 line in 03_Router.gs. */    /* v448 was: */    /* v448: Attendance card first on the Dashboard — Check in / Check out there + In / Out time and location. */    /* v447: iPhone Check in safety net (card only rebuilt when it changed) + build-bundle.py refuses a bundle that lost a fix. */    /* v446: MERGE — v445 (Nakoda Marketing button) + v444 iPhone Check in / Check out fix, which the Marketing build had left out (it was built from older files). */    /* v445: Nakoda Marketing button opens Marketing's own Apps Script link (told to the MIS by Marketing itself) — no /mkt/ folder on GitHub. */  /* v444 was: */   /* v444: NAKODA MARKETING button — sidebar (above Bulk Message Send) + Dashboard card; Marketing is a separate app in /mkt/ (mktlink.js). Backend: 37_MktBridge.gs + 03_Router.gs (v444). */  /* v443 was: */   /* v443: DOCTOR COT — Accounts tab (+ ADD: date, branch, amount, photo, note) + Dashboard by-branch column; Cash shown after COT. Needs 36_DoctorCot.gs + 03_Router.gs. */    /* v442: MEMBERSHIP CARDS — click (or touch) and drag down the tick boxes to tick many cards at once. */    /* v441: Nakoda CRM button also for Samira Pathan (by name, crmlink.js). */    /* v440: ATTENDANCE — your day-by-day list shows the real punch location (needs 35_AttMyLoc.gs). */    /* v439: ATTENDANCE — IN / OUT photo boxes removed (Approve screen + your day-by-day list); time + location only. */    /* v438: ATTENDANCE — no selfie; punch = time + location (shown on the card). */  /* v437: Nakoda CRM button only for MIS / Director / Operations Manager / CRM roles (crmlink.js). */  /* v436: */   /* v436: Nakoda CRM "Send card (WhatsApp API)" opens the MIS card popup (crmlink.js #crmcard=). */    /* v435: Open CRM button — Nakoda CRM is a separate app in /crm/ (crmlink.js); MIS backend adds the 'crm' bridge (29_CrmBridge.gs). */  /* v434: */   /* v434: Bulk Message Send / Timely Message — once-only rule: the same template is never sent twice to the same mobile (Skipped), a different template still goes. */  /* v433: */   /* v433: Dashboard cards board — Per day / Issued also count cards SENT by Bulk Message Send (every branch, each person once). Backend v433 (34_CardBulkSent.gs). */  /* v432: */    /* v432: Membership Cards — Issued from / to date filter with a summary (Bulk Message Send cards counted) and an Issued column; Dashboard cards board — Per day shows the number only. */  /* v431: */    /* v431: Attendance — 3h-shift staff no longer Half day for a full shift (limit = shift length − 15 min, max 4h); night duty can punch out after 12 midnight (closes yesterday's shift); the screen no longer wipes a real check-in because of a stale offline copy. Backend v431 (33_AttNight.gs). */  /* v430: */    /* v430: Bulk Message Send — ⚙ Limit per campaign (messages per day, rest stay Pending); Dashboard Membership cards — Per day column + day picker, Issued = 1st → selected day. */  /* v429: Bulk Message Send — Add Leads sends up to 1,000 leads in one trip and the server dedupes by reading 3 columns, not the whole sheet. */  /* v428: */   /* v428: Branches — "Use my current location" no longer fails with "allow location access" when GPS is merely slow: 20 s GPS try + network fallback, real reason shown, accuracy (±m) shown. */  /* v427:   /* v427: Attendance — an older day's saved punch sent today no longer shows as today's check-in (the phantom "In ✓" + Check out button); a refused punch no longer leaves "Done for today" on screen. */  /* v426:   /* v426: release of the v425 attendance fixes (early-out half day, lost punch-out, forgot punch-out = half day, no-location reason). */  /* v425:   /* v425: Attendance — forgot to punch out = Half day even when a manager approved the check-in (31_AttFix.gs attHourlyFix_); the punch card warns when location is blocked / on a computer, and the note now says WHY there was no location. */  /* v424:   /* v424: Attendance — an early check-out (under 4h) stays Half day: setting Full day on such a day now asks for a reason; approvals can no longer wipe a punch-out; a past day with no punch-out says "No punch-out received". Backend v424 (31_AttFix.gs + 03_Router.gs). */  /* v423:   /* v423: Bulk Message Send / Timely Message for CRM staff (own branch only, enforced server-side) + an "Are you sure?" popup on Cancel/Delete campaign. */  /* v422:   /* v422: Membership Cards — branch staff see only their own branch's cards; Operations Manager / MIS / Director see all with a branch filter (30_CardScope.gs). Also carries backend v420–v421. */  /* v419:   /* v419: Bulk Message Send — card templates send each lead THEIR OWN card again (drawn from the real card design, 8 at a time, Drive direct link when WhatsBizAPI refuses); see sw.js's v419 note. */  /* v416:   /* v416: Bulk Message Send — card templates with an image use the previous (18 Sep) method exactly: one image + {{3}}.. filled once; see sw.js's v416 note. */  /* v415:   /* v415: Bulk Message Send — card templates get a "One image for everyone" mode (default): upload one image, fill {{3}}.. once, like the original screen; see sw.js's v415 note. */  /* v414:   /* v414: Bulk Message Send — Card design per template (upload a blank card, drag fields, every lead's card is drawn from it); see sw.js's v414 note. */  /* v413:   /* v413: SYNCED TO sw.js's CACHE_VERSION — Bulk Message Send: drag-and-drop card picture box (remembered per template), "Fix pictures & retry failed" with a what-was-fixed banner and per-row notes, and the top bar now also shows the BACKEND build (Router 'version' → backendBuild); see sw.js's v413 note. */  /* v410:   /* v410: SYNCED TO sw.js's CACHE_VERSION — Bulk Message Send makes its own card pictures + sample card picture fallback; see sw.js's v410 note. app.js itself only changed by this version-number line. */  /* v409: SYNCED TO sw.js's CACHE_VERSION — Bulk Message Send: Add Leads now REPLACES a mismatched card instead of skipping that person forever, and the "preparing card pictures" step no longer re-fetches the whole company's card list — see sw.js's v409 note. app.js itself only changed by this version-number line. */  /* v408: SYNCED TO sw.js's CACHE_VERSION — Bulk Message Send / Timely Message: Patient Delivery gets a "Retry failed (N)" button that resets a campaign's already-failed leads back to Pending in place (no delete + re-upload, which would just be reported as duplicates) so the next automatic send actually retries them — see sw.js's v408 note. app.js itself only changed by this version-number line. */  /* v406: SYNCED TO sw.js's CACHE_VERSION — Bulk Message Send: Gold / Platinum 7 campaigns now create the missing membership cards from the Excel; see sw.js's v406 note. app.js itself only changed by this version-number line. */  /* v405: SYNCED TO sw.js's CACHE_VERSION — Bulk Message Send: "Next batch" note + Change time button on Campaign History, explanation box in Patient Delivery, Total Leads tile fix; see sw.js's v405 note. app.js itself only changed by this version-number line. */  /* v404: SYNCED TO sw.js's CACHE_VERSION — Bulk Message Send: a Delete button on Completed/Failed campaigns (was Cancel only while active); see sw.js's v404 note. app.js itself only changed by this version-number line. */  /* v403: SYNCED TO sw.js's CACHE_VERSION — Bulk Message Send round 3: every active template is listed; card templates (Gold / Platinum / Platinum+ / Diamond / membership_card / Benefits) are filled per recipient from that person's OWN card; see sw.js's v403 note. app.js itself only changed by this one version-number line. */
 /* v402 (superseded by v403): SYNCED TO sw.js's CACHE_VERSION — see that file's v402 note (Bulk
    Message Send / Timely Message can now use "membership_benefits" templates safely, per-recipient
    card lookup). app.js itself only changed by this one version-number line. */
@@ -10534,860 +10534,380 @@ function renderMembershipCards(){
 
 /* ==== inv2.js ============================================================= */
 /* ============================================================================================
- *  Nakoda MIS — NEW INVENTORY                                                     inv2.js  v495
- * --------------------------------------------------------------------------------------------
- *  Reagents are counted in TESTS (per test / by ml / per kit / per strip) · stock week by week
- *  (red < minimum order · green > 1 month of tests · white in between) · vendor order → HQ store /
- *  direct to branch → weekly "Send all to branches" (+10%) → branch Received · weekly / monthly
- *  tests-done upload (Excel / CSV, names matched + remembered, packages, 2-reagent tests) · monthly
- *  audit (repeat · QC · damaged · counted) · opening stock.
- *  INSTANT: everything is kept on the phone (localStorage) and shown at once; every save changes the
- *  screen at once and goes to the server in the background, one by one (pill "Saving… → All saved ✓").
- *  Popups are our own and close only when you close / save; a failed save reopens the popup with your text.
- *  Backend: 55_Inv2.gs (router 'inv2').  Replaces the old inventory.js / stockauto.js / purchase.js screens.
+ *  Nakoda MIS — INVENTORY (new, simple)                                           inv3   v553
+ *  v553: optional "Needed by" date · every inventory step also shows in My Tasks (who raised it) · urgent = red
+ *  Request (branch) → Approve (EA · Quality · Director) → Order (vendor list) → Receive + bill (branch) → EA closes.
+ *  Backend: 55_Inv2.gs (router 'inv2', ops state/create/approve/reject/order/receive/close/sendback/cancel/vendorAdd/vendorEdit).
+ *  Replaces the old inventory screens (reagents, weekly send, audits, uploads) — those are gone.
+ *  Instant: paints from the phone copy, every step shows at once, the server answer replaces it.
  * ============================================================================================ */
 (function(){
-  var SK = 'inv2_state_v1', QK = 'inv2_q_v1';
-  var ST = null, Q = [], FAIL = {}, IDX = null, sending = false, loading = false, dirty = false, modalOpen = false;
-  var UI = {tab:'overview', place:'', dept:'', month:'', unit:'tests', q:'', up:null, period:''};
-  var KIND = {test:'Per test', ml:'By volume (ml)', kit:'Per kit / box', strip:'Per strip / cartridge'};
-  var TYPE = {purchase:'Received from vendor', sent:'Sent to branch', received:'Received from Udhana / store', tests:'Tests done', undo:'Upload undone', repeat:'Repeat tests', qc:'QC tests', damaged:'Damaged', audit:'Audit correction', opening:'Opening stock'};
+  var SK = 'inv3_state_v1';
+  var ST = null, UI = {tab:'', q:'', open:null, form:null, vq:''}, busy = {}, loading = false;
+  var STAT = {requested:['Requested', '#2F6FEA'], approved:['Approved', '#7A3FE0'], ordered:['Ordered', '#E07814'], received:['Bill sent back', '#C0392B'],
+              billed:['Bill to check', '#1E8C50'], closed:['Closed', '#6B7280'], rejected:['Rejected', '#C40D14'], cancelled:['Cancelled', '#9CA3AF']};
+  var QUAL = {ok:'OK', damaged:'Damaged', expired:'Expired', wrong:'Wrong item'};
   function $id(i){ return document.getElementById(i); }
-  function E(s){ return (typeof esc === 'function') ? esc(s) : String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
-  function N(v){ var x = Number(v); return isNaN(x) ? 0 : x; }
-  function R1(x){ return Math.round(x * 10) / 10; }
-  function money(n){ return '₹' + Math.round(N(n)).toLocaleString('en-IN'); }
-  function money2(n){ return '₹' + (Math.round(N(n) * 100) / 100).toLocaleString('en-IN', {minimumFractionDigits:2, maximumFractionDigits:2}); }
-  function uid(p){ return p + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  function E(s){ return String(s == null ? '' : s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function N(v){ var x = Number(String(v == null ? '' : v).replace(/[^\d.]/g, '')); return isNaN(x) ? 0 : x; }
+  function rs(n){ return '₹' + Math.round(N(n)).toLocaleString('en-IN'); }
+  function say(m, bad){ if(typeof window.toast === 'function') window.toast(m, bad); }
+  function lsGet(){ try{ return JSON.parse(localStorage.getItem(SK) || 'null'); }catch(e){ return null; } }
+  function lsPut(){ try{ localStorage.setItem(SK, JSON.stringify(ST)); }catch(e){} }
   function today(){ var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
-  function addDays(s, n){ var p = s.split('-'), d = new Date(+p[0], +p[1] - 1, +p[2], 12); d.setDate(d.getDate() + n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
-  function dmy(s){ if(!s) return ''; var p = String(s).slice(0, 10).split('-'); return p.length === 3 ? (+p[2]) + ' ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][+p[1] - 1] : s; }
-  function toast2(m, err){ try{ toast(m, err); }catch(e){} }
-  function lsGet(k, d){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }
-  function lsPut(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
-
-  /* ---------------- who am I ---------------- */
+  function nowS(){ var d = new Date(); return today() + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
+  var M3 = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  function fd(s){ s = String(s || ''); if(!/^\d{4}-\d{2}-\d{2}/.test(s)) return s || '—'; var t = Number(s.slice(8, 10)) + ' ' + M3[Number(s.slice(5, 7)) - 1]; return s.slice(0, 10) === today() ? 'today' + (s.length > 10 ? ' ' + s.slice(11, 16) : '') : t + (s.length > 10 ? ' ' + s.slice(11, 16) : ''); }
   function me(){
     if(ST && ST.me) return ST.me;
-    var l = (S.perms && S.perms.level) || '', r = (S.user && S.user.Role) || '';
-    var admin = l === 'SUPER' || l === 'HR_ADMIN' || ['MIS','Director','Admin','Logistics','Operations Manager','Executive Assistant'].indexOf(r) >= 0;
-    return {admin:admin, all:admin || !!(S.perms && S.perms.canViewAll), branch:(S.user && S.user.Branch) || ''};
+    var u = (window.S && S.user) || {}, r = String(u.Role || ''), l = (window.S && S.perms && S.perms.level) || '';
+    var ea = /executive\s*assistant/i.test(r), boss = ea || /quality|\bqc\b|director|^\s*mis\s*$|system\s*admin/i.test(r) || l === 'SUPER';
+    return {empId:String(u.EmpID || ''), name:String(u.FullName || ''), role:r, branch:String(u.Branch || ''), boss:boss, ea:ea || /director|^\s*mis\s*$|system\s*admin/i.test(r) || l === 'SUPER'};
   }
-  function places(){ var P = (ST && ST.places) || [{id:'HQ', name:'HQ store', hq:true}], M = me(); return M.all ? P : P.filter(function(p){ return p.id === M.branch; }); }
-  function SID(){ return (ST && ST.store) || 'HQ'; }
-  function isStore(p){ return !!(p && (p.hq || p.store || p.id === SID())); }
-  function branches(){ return ((ST && ST.places) || []).filter(function(p){ return !isStore(p); }); }
-  function pname(id){ var p = ((ST && ST.places) || []).filter(function(x){ return x.id === id; })[0]; return p ? p.name : id; }
-  function rg(id){ return ((ST && ST.reagents) || []).filter(function(r){ return r.id === id; })[0]; }
-  function tpp(r){ return Math.max(1, N(r && r.testsPerPack) || 1); }
-  function packWord(r){ var k = r && r.kind; return k === 'ml' ? 'bottle' : k === 'kit' ? 'kit' : k === 'strip' ? 'box' : 'pc'; }
-  /* v497: BUY unit = the pack / kit from the vendor (tpp tests) · SEND unit = what branches ask for and get (kit, bottle or set); perKit send units in one kit */
-  function per(r){ return Math.max(1, Math.floor(N(r && r.perKit)) || 1); }
-  function ut(r){ return tpp(r) / per(r); }
-  function uWord(r){ var a = r && r.sendAs; return a === 'bottle' ? 'bottle' : a === 'set' ? 'set' : packWord(r); }
-  function pl_(w, n){ return w + (Math.abs(n) === 1 ? '' : (w === 'box' ? 'es' : 's')); }
-  function uCost(r){ return packCost(r) / per(r); }
-  function uRate(r){ return Math.round(uCost(r) * (1 + N(ST.markup || 0.1)) * 100) / 100; }
-  function uLabel(r){ return pl_(uWord(r), 1) + ' = ' + R1(ut(r)) + (ut(r) === 1 ? ' test' : ' tests') + (per(r) > 1 ? ' · ' + packWord(r) + ' = ' + per(r) + ' ' + pl_(uWord(r), per(r)) : ''); }
-  function packsTxt(r, tests){
-    if(!r || !tests) return ''; var u = R1(tests / ut(r)), P = per(r);
-    if(ut(r) === 1 && P === 1) return '';
-    if(P > 1 && u >= P){ var k = Math.floor(u / P), rest = R1(u - k * P); return k + ' ' + pl_(packWord(r), k) + (rest ? ' + ' + rest + ' ' + pl_(uWord(r), rest) : '') + ' (' + u + ' ' + pl_(uWord(r), u) + ')'; }
-    return u + ' ' + pl_(uWord(r), u);
-  }
-  /* v497: too much? (more than 3 months of use, or 3 × MAX when nothing is used yet) */
-  function tooMuch(place, r, tests){ var u3 = used30(place, r.id) * 3, lim = Math.max(u3, N(r.max) * 3, tpp(r)); return tests > lim ? lim : 0; }
-  function packCost(r){ return N(r.ratePerPack) * (1 + N(r.gst) / 100); }
-  function testCost(r){ return packCost(r) / tpp(r); }
-  function depts(){ var d = {}; ((ST && ST.reagents) || []).forEach(function(r){ if(r.dept) d[r.dept] = 1; }); ((ST && ST.tests) || []).forEach(function(t){ if(t.dept) d[t.dept] = 1; }); return Object.keys(d).sort(); }
+  function want(it){ return it.appQty != null && it.appQty !== '' ? N(it.appQty) : N(it.qty); }
 
-  /* ---------------- stock maths (all in tests) ---------------- */
-  function index(){
-    if(IDX) return IDX;
-    IDX = {};
-    Object.keys(ST.open || {}).forEach(function(k){ (IDX[k] = IDX[k] || {open:0, m:[]}).open += N(ST.open[k]); });
-    (ST.moves || []).forEach(function(m){ var k = m[1] + '|' + m[2]; (IDX[k] = IDX[k] || {open:0, m:[]}).m.push(m); });
-    return IDX;
-  }
-  function stockAt(place, rid, date){ var x = index()[place + '|' + rid]; if(!x) return 0; var s = x.open; x.m.forEach(function(m){ if(!date || m[0] <= date) s += N(m[3]); }); return Math.round(s * 100) / 100; }
-  function used30(place, rid){ var x = index()[place + '|' + rid]; if(!x) return 0; var from = addDays(today(), -30), s = 0; x.m.forEach(function(m){ if(m[0] >= from && (m[4] === 'tests' || m[4] === 'undo')) s -= N(m[3]); }); return Math.max(0, s); }
-  function transit(place, rid){ var s = 0; ((ST && ST.transfers) || []).forEach(function(t){ if(t.to === place && t.status === 'sent') (t.lines || []).forEach(function(l){ if(l.rid === rid) s += N(l.tests); }); }); return s; }
-  function level(place, r, s){
-    var mo = N(r.minOrder), u = used30(place, r.id);
-    if(mo && s < mo) return 'r';
-    if(u ? s > u : (N(r.max) && s >= N(r.max))) return 'g';
-    return 'w';
-  }
-  function needPacks(place, r){
-    var s = stockAt(place, r.id) + transit(place, r.id), mx = N(r.max), mo = N(r.minOrder), t = ut(r);
-    if(!mx && !mo) return 0;
-    var p = mx > s ? Math.floor((mx - s) / t) : 0;
-    if(!p && mo && s < mo) p = 1;
-    return p;
-  }
-  function weeks(month){
-    var p = month.split('-'), last = new Date(+p[0], +p[1], 0).getDate(), out = [], st = 1, k = 1;
-    while(st <= last){ var en = Math.min(st + 6, last); if(k === 4 && last - en <= 3) en = last;
-      out.push({k:'W' + k, label:'Week ' + k, from:month + '-' + ('0' + st).slice(-2), to:month + '-' + ('0' + en).slice(-2), days:st + '–' + en}); st = en + 1; k++; }
-    return out;
-  }
-
-  /* ---------------- local copies of every save (screen changes at once) ---------------- */
-  function upsert(list, o){ var i = list.findIndex(function(x){ return x.id === o.id; }); if(i < 0) list.push(o); else list[i] = o; }
-  function mv(date, place, rid, qty, type, ref){ ST.moves.push([date, place, rid, qty, type, ref]); IDX = null; }
-  function myName(){ return (S.user && (S.user.FullName || S.user.LoginID)) || ''; }
-  function nowStr(){ var d = new Date(); return today() + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
-  function reqOf(id){ return (ST.requests || []).filter(function(r){ return r.id === id; })[0]; }
-  function linesTxt(L){ return (L || []).map(function(l){ var r = rg(l.rid), w = l.u || (r ? uWord(r) : ''); return (r ? r.name : l.rid) + ' ×' + l.packs + (w ? ' ' + pl_(w, N(l.packs)) : ''); }).join(', '); }
-  function evt(id, text){ var r = reqOf(id); if(r){ r.events = r.events || []; r.events.push({at:nowStr(), by:myName(), text:text}); } }
-  function reqDone(id){
-    var r = reqOf(id); if(!r || r.status === 'done' || r.status === 'rejected') return;
-    var parts = ST.transfers.filter(function(x){ return x.req === id; }).concat(ST.orders.filter(function(x){ return x.req === id && !(x.forPlace && x.deliverTo !== x.forPlace && x.status === 'received'); }));
-    if(parts.length && parts.every(function(x){ return x.status === 'received'; })){ r.status = 'done'; r.events.push({at:nowStr(), by:myName(), text:'All received — request done'}); }
-  }
-  var LOCAL = {
-    reagent:function(d){ upsert(ST.reagents, JSON.parse(JSON.stringify(d))); if(d.active === 'no') ST.reagents = ST.reagents.filter(function(r){ return r.id !== d.id; }); },
-    test:function(d){ var o = JSON.parse(JSON.stringify(d)); o.reagents = typeof o.reagents === 'string' ? JSON.parse(o.reagents) : o.reagents; o.children = typeof o.children === 'string' ? JSON.parse(o.children) : o.children; upsert(ST.tests, o); if(d.active === 'no') ST.tests = ST.tests.filter(function(t){ return t.id !== d.id; }); },
-    alias:function(d){ var t = ST.tests.filter(function(x){ return x.id === d.testId; })[0]; if(t){ var a = String(t.aliases || '').split('|').filter(String); if(a.indexOf(d.alias) < 0) a.push(d.alias); t.aliases = a.join('|'); } },
-    vendor:function(d){ upsert(ST.vendors, d); },
-    order:function(d){ var o = JSON.parse(JSON.stringify(d)); o.status = 'ordered'; ST.orders.push(o); },
-    receiveOrder:function(d){ var o = ST.orders.filter(function(x){ return x.id === d.id; })[0]; if(!o || o.status === 'received') return; o.status = 'received'; (o.lines || []).forEach(function(l){ mv(today(), o.deliverTo, l.rid, N(l.tests), 'purchase', o.id); });
-      if(o.req){ if(o.forPlace && o.deliverTo !== o.forPlace){ if(!ST.transfers.some(function(t){ return t.id === o.id + '-T'; })) ST.transfers.push({id:o.id + '-T', date:today(), from:o.deliverTo, to:o.forPlace, lines:o.lines, amount:0, status:'packing', req:o.req}); evt(o.req, 'Vendor items arrived at ' + pname(o.deliverTo) + ' — Udhana will pack and send'); }
-        else evt(o.req, 'Received from vendor (' + (o.vendor || 'vendor') + ')'); reqDone(o.req); } },
-    request:function(d){ ST.requests.push({id:d.id, date:today(), place:d.place, by:myName(), urgency:d.urgency, note:d.note, lines:d.lines, status:'new', events:[{at:nowStr(), by:myName(), text:'Request sent to QC'}]}); },
-    seenRequest:function(d){ var r = reqOf(d.id); if(r && r.status === 'new'){ r.status = 'seen'; r.events.push({at:nowStr(), by:myName(), text:'Seen by QC'}); } },
-    rejectRequest:function(d){ var r = reqOf(d.id); if(r){ r.status = 'rejected'; r.events.push({at:nowStr(), by:myName(), text:'Rejected by QC' + (d.note ? ' — “' + d.note + '”' : '')}); } },
-    decideRequest:function(d){
-      var r = reqOf(d.id); if(!r) return;
-      var fs = d.lines.filter(function(l){ return l.how === 'store' && N(l.packs) > 0; }), by = d.lines.filter(function(l){ return l.how === 'buy' && N(l.packs) > 0; }), txt = [];
-      if(fs.length){ ST.transfers.push({id:d.trId, date:today(), from:SID(), to:r.place, lines:fs, amount:d.trAmount, status:'packing', req:r.id}); txt.push(linesTxt(fs) + ' from ' + pname(SID())); }
-      if(by.length){ var B = d.buy || {}; ST.orders.push({id:d.poId, date:today(), vendor:B.vendor, deliverTo:B.deliverTo || r.place, lines:by, amount:d.poAmount, status:'ordered', req:r.id, expected:B.expected, forPlace:r.place});
-        txt.push(linesTxt(by) + ' ordered from ' + (B.vendor || 'vendor') + (B.expected ? ' · expected ' + B.expected : '') + ((B.deliverTo || r.place) !== r.place ? ' (to ' + pname(B.deliverTo) + ')' : ' (direct to you)')); }
-      if(r.status === 'new') r.events.push({at:nowStr(), by:myName(), text:'Seen by QC'});
-      r.events.push({at:nowStr(), by:myName(), text:'QC: ' + (txt.join(' · ') || 'nothing to send')}); r.status = 'decided'; r.trId = fs.length ? d.trId : ''; r.poId = by.length ? d.poId : '';
-    },
-    packSend:function(d){ var t = ST.transfers.filter(function(x){ return x.id === d.id; })[0]; if(!t || t.status !== 'packing') return; t.status = 'sent'; (t.lines || []).forEach(function(l){ mv(today(), t.from, l.rid, -N(l.tests), 'sent', t.id); });
-      if(t.req) evt(t.req, 'Sent from ' + pname(t.from) + ' — ' + linesTxt(t.lines) + ' · tap ✓ Received when it arrives'); },
-    transfers:function(d){ (d.list || []).forEach(function(x){ ST.transfers.push({id:x.id, date:today(), from:SID(), to:x.to, lines:x.lines, amount:x.amount, status:'sent'}); x.lines.forEach(function(l){ mv(today(), SID(), l.rid, -N(l.tests), 'sent', x.id); }); }); },
-    receiveTransfer:function(d){ var t = ST.transfers.filter(function(x){ return x.id === d.id; })[0]; if(!t || t.status !== 'sent') return; t.status = 'received'; (t.lines || []).forEach(function(l){ mv(today(), t.to, l.rid, N(l.tests), 'received', t.id); });
-      if(t.req){ evt(t.req, '✓ Received at ' + pname(t.to) + ' — ' + linesTxt(t.lines)); reqDone(t.req); } },
-    upload:function(d){
-      ST.uploads.forEach(function(x){ if(x.place === d.place && x.period === d.period && x.status === 'active'){ x.status = 'replaced'; (x.deduct || []).forEach(function(l){ mv(x.date, x.place, l.rid, N(l.tests), 'undo', x.id); }); } });
-      (d.deduct || []).forEach(function(l){ mv(d.date, d.place, l.rid, -N(l.tests), 'tests', d.id); });
-      ST.uploads.push({id:d.id, place:d.place, period:d.period, date:d.date, file:d.file, counts:d.counts, deduct:d.deduct, status:'active', by:(S.user && S.user.FullName) || '', at:today()});
-    },
-    undoUpload:function(d){ var x = ST.uploads.filter(function(u){ return u.id === d.id; })[0]; if(!x || x.status !== 'active') return; x.status = 'undone'; (x.deduct || []).forEach(function(l){ mv(x.date, x.place, l.rid, N(l.tests), 'undo', x.id); }); },
-    audit:function(d){
-      d.lines.forEach(function(l){ var rp = N(l.repeat), qc = N(l.qc), dm = N(l.damaged);
-        if(rp) mv(today(), d.place, l.rid, -rp, 'repeat', d.id); if(qc) mv(today(), d.place, l.rid, -qc, 'qc', d.id); if(dm) mv(today(), d.place, l.rid, -dm, 'damaged', d.id);
-        if(String(l.counted) !== ''){ var diff = N(l.counted) - (N(l.system) - rp - qc - dm); if(diff) mv(today(), d.place, l.rid, diff, 'audit', d.id); } });
-      ST.audits.push({id:d.id, place:d.place, month:d.month, lines:d.lines, at:today()});
-    },
-    adjust:function(d){ mv(today(), d.place, d.rid, N(d.qty), d.type || 'opening', d.id); }
-  };
-
-  /* ---------------- saving in the background ---------------- */
-  function api(body){
+  /* ---------------- server ---------------- */
+  function api(op, data){
     var url = (window.NAKODA_CONFIG && window.NAKODA_CONFIG.API_URL) || '';
-    body.action = 'inv2'; body.token = (window.API && API.getToken && API.getToken()) || '';
+    var body = {action:'inv2', op:op, data:data || {}, token:(window.API && API.getToken && API.getToken()) || ''};
     return fetch(url, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'}, body:JSON.stringify(body), redirect:'follow'})
-      .then(function(r){ return r.text(); }).then(function(t){ try{ return JSON.parse(t); }catch(e){ throw new Error('net'); } });
+      .then(function(r){ return r.text(); }).then(function(t){ try{ return JSON.parse(t); }catch(e){ return {ok:false, error:'No answer from the server — check internet.'}; } })
+      .catch(function(){ return {ok:false, error:'No internet — not saved.'}; });
   }
-  function save(op, data, reopen){
-    try{ LOCAL[op](data); }catch(e){ console.log('inv2 local', e); }
-    lsPut(SK, ST);
-    var qid = uid('q'); Q.push({qid:qid, op:op, data:data}); lsPut(QK, Q);
-    if(reopen) FAIL[qid] = reopen;
-    pill(); render(); pump();
+  function refresh(){
+    if(loading) return; loading = true;
+    api('state').then(function(r){ loading = false; if(r && r.ok){ ST = r; lsPut(); paint(); notice(); } else if(!ST){ var v = $id('page-inventory'); if(v) v.innerHTML = '<div class="card" style="padding:18px">' + E((r && r.error) || 'Could not load inventory.') + '</div>'; } });
   }
-  function pump(){
-    if(sending || !Q.length) return;
-    if(!navigator.onLine){ pill(); setTimeout(pump, 5000); return; }
-    sending = true; pill();
-    var it = Q[0];
-    api({op:it.op, data:it.data}).then(function(r){
-      sending = false; Q.shift(); lsPut(QK, Q);
-      if(!r || !r.ok){
-        toast2('NOT saved: ' + ((r && r.error) || 'server error'), true);
-        var f = FAIL[it.qid]; delete FAIL[it.qid];
-        if(!Q.length) refresh(true);
-        if(f) setTimeout(f, 300);
-      } else { delete FAIL[it.qid]; if(!Q.length) refresh(true); }
-      pill(); pump();
-    }).catch(function(){ sending = false; pill(); setTimeout(pump, 6000); });
+  function putReq(r){ var L = ST.requests, i = -1; L.forEach(function(x, j){ if(x.id === r.id || (r._tmp && x.id === r._tmp)) i = j; }); if(i >= 0) L[i] = r; else L.unshift(r); }
+  /* one step: shown at once, then the server answer replaces it (or it is undone with a message) */
+  function step(op, data, local, done){
+    var before = JSON.stringify(ST.requests);
+    if(local){ try{ local(); }catch(e){} lsPut(); paint(); }
+    busy[data.id || 'new'] = 1;
+    return api(op, data).then(function(r){
+      delete busy[data.id || 'new'];
+      if(!r.ok){ ST.requests = JSON.parse(before); lsPut(); paint(); say('NOT saved: ' + r.error, true); if(done) done(false, r); return r; }
+      if(r.request){ if(data._tmp) r.request._tmp = data._tmp; putReq(r.request); delete r.request._tmp; }
+      if(r.vendor){ var V = ST.vendors || (ST.vendors = []), k = -1; V.forEach(function(v, j){ if(v.id === r.vendor.id) k = j; }); if(k >= 0) V[k] = r.vendor; else V.push(r.vendor); }
+      lsPut(); paint(); notice(); if(done) done(true, r); return r;
+    });
   }
-  function pill(){
-    var p = $id('i2Pill'); if(!p) return;
-    if(Q.length){ p.className = 'i2-pill busy'; p.textContent = (navigator.onLine ? 'Saving to sheet… (' : 'Offline — will save (') + Q.length + ')'; }
-    else if(loading){ p.className = 'i2-pill'; p.textContent = 'Refreshing…'; }
-    else { p.className = 'i2-pill ok'; p.textContent = 'All saved ✓'; }
-  }
-  window.addEventListener('beforeunload', function(e){ if(Q.length){ e.preventDefault(); e.returnValue = ''; } });
-  window.addEventListener('online', function(){ pump(); });
+  function ev(o, text){ o.events = (o.events || []).concat([{at:nowS(), by:me().name, text:text}]); }
 
-  function refresh(fresh){
-    if(loading) return; loading = true; pill();
-    api({op:'state', fresh:!!fresh}).then(function(r){
-      loading = false;
-      if(r && r.ok && !Q.length){ delete r.ok; ST = r; ST.requests = ST.requests || []; IDX = null; lsPut(SK, ST); render(); notice(); }
-      else if(r && !r.ok && !ST){ var b = $id('i2Body'); if(b) b.innerHTML = '<div class="empty">' + E(r.error || 'Could not load.') + '</div>'; }
-      pill();
-    }).catch(function(){ loading = false; pill(); if(!ST){ var b = $id('i2Body'); if(b) b.innerHTML = '<div class="empty">Could not reach the server. Showing nothing saved yet on this phone.</div>'; } });
+  /* ---------------- lists ---------------- */
+  function tabsFor(){
+    var Mx = me(), R = (ST && ST.requests) || [], c = function(f){ return R.filter(f).length; };
+    if(Mx.boss) return [['all', 'All', R.length], ['requested', 'To approve', c(function(r){ return r.status === 'requested'; })], ['approved', 'To order', c(function(r){ return r.status === 'approved'; })],
+      ['ordered', 'Ordered', c(function(r){ return r.status === 'ordered' || r.status === 'received'; })], ['billed', 'Bill to check', c(function(r){ return r.status === 'billed'; })],
+      ['closed', 'Closed', c(function(r){ return r.status === 'closed'; })], ['vendors', 'Vendors', (ST.vendors || []).filter(function(v){ return v.active; }).length]];
+    return [['open', 'Open', c(function(r){ return ['closed', 'rejected', 'cancelled'].indexOf(r.status) < 0; })], ['all', 'All', R.length]];
   }
-
-  /* ---------------- popup (our own — nothing else can close it) ---------------- */
-  function modal(title, body, foot, wide){
-    closeM(true);
-    var m = document.createElement('div'); m.id = 'i2Modal'; m.className = 'i2-ov';
-    m.innerHTML = '<div class="i2-box' + (wide ? ' wide' : '') + '" role="dialog" aria-modal="true"><div class="i2-mh"><b>' + E(title) + '</b><button class="i2-x" data-x aria-label="Close">✕</button></div><div class="i2-mb">' + body + '</div><div class="i2-mf">' + (foot || '') + '</div></div>';
-    document.body.appendChild(m); modalOpen = true;
-    m.querySelectorAll('[data-x]').forEach(function(b){ b.onclick = function(){ closeM(); }; });
-    return m;
+  function rowsFor(t){
+    var R = ((ST && ST.requests) || []).slice(), q = UI.q.trim().toLowerCase();
+    if(t === 'open') R = R.filter(function(r){ return ['closed', 'rejected', 'cancelled'].indexOf(r.status) < 0; });
+    else if(t === 'ordered') R = R.filter(function(r){ return r.status === 'ordered' || r.status === 'received'; });
+    else if(t !== 'all') R = R.filter(function(r){ return r.status === t; });
+    if(q) R = R.filter(function(r){ return (r.id + ' ' + r.branch + ' ' + r.byName + ' ' + r.vendorName + ' ' + r.items.map(function(i){ return i.name; }).join(' ')).toLowerCase().indexOf(q) >= 0; });
+    R.sort(function(a, b){ var u = (b.urgency === 'urgent' && b.status === 'requested') - (a.urgency === 'urgent' && a.status === 'requested'); return u || String(b.updatedAt || b.at).localeCompare(String(a.updatedAt || a.at)); });
+    return R;
   }
-  function closeM(quiet){ var m = $id('i2Modal'); if(m) m.remove(); modalOpen = false; if(!quiet && dirty) render(); }
+  function chip(s){ var x = STAT[s] || [s, '#888']; return '<span style="display:inline-block;background:' + x[1] + ';color:#fff;border-radius:12px;padding:3px 10px;font-size:11.5px;font-weight:800;white-space:nowrap">' + x[0] + '</span>'; }
+  function itemsTxt(r){ var L = r.items || []; return L.slice(0, 2).map(function(i){ return E(i.name) + ' ×' + want(i) + (i.unit ? ' ' + E(i.unit) : ''); }).join(', ') + (L.length > 2 ? ', +' + (L.length - 2) : ''); }
+  function lastStep(r){ var e = (r.events || [])[r.events.length - 1] || {}; return E((e.by || '').split(' ')[0]) + ' · ' + fd(e.at); }
 
   /* ---------------- page ---------------- */
-  function css(){
-    if($id('i2Css')) return;
-    var s = document.createElement('style'); s.id = 'i2Css';
-    s.textContent =
-      '.i2-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:-4px 0 10px}.i2-top .sp{flex:1}' +
-      '.i2-pill{font-size:12px;font-weight:700;padding:5px 11px;border-radius:99px;background:#f0f1f4;color:#6b7280}.i2-pill.ok{background:#e3f5ea;color:#14804a}.i2-pill.busy{background:#fff3d6;color:#b26a00}' +
-      '.i2-tabs{display:flex;gap:18px;flex-wrap:wrap;border-bottom:1px solid var(--line,#e6e8ec);margin-bottom:14px}.i2-tabs span{padding:8px 0;cursor:pointer;color:#6b7280;font-weight:500}.i2-tabs span.on{color:#DA1017;border-bottom:2px solid #DA1017;font-weight:700}' +
-      '.i2-c{background:#fff;border:1px solid var(--line,#e6e8ec);border-radius:14px;padding:14px 16px;margin-bottom:14px;min-width:0}.i2-c h3{margin:0 0 10px;font-size:15px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}' +
-      '.i2-c h3 .r{margin-left:auto}.i2-g2{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}.i2-g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}' +
-      '.i2-tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:14px}' +
-      '.i2-t{background:#fff;border:1px solid var(--line,#e6e8ec);border-radius:14px;padding:12px 14px;cursor:pointer;text-align:left;font:inherit;color:inherit;transition:transform .15s,box-shadow .15s}.i2-t:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,.08)}' +
-      '.i2-t .k{font-size:12px;color:#6b7280;font-weight:600}.i2-t .v{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}.i2-t .s{font-size:12px;color:#6b7280}.i2-t.red .v{color:#DA1017}.i2-t.amb .v{color:#b26a00}.i2-t.grn .v{color:#14804a}.i2-t.blu .v{color:#2563c9}' +
-      '.i2-tw{overflow-x:auto}.i2-tb{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}.i2-tb th,.i2-tb td{padding:7px 9px;border-bottom:1px solid #eef0f3;text-align:center;white-space:nowrap}' +
-      '.i2-tb th{font-size:11px;color:#6b7280;text-transform:uppercase;letter-spacing:.04em;background:#f6f7f9}.i2-tb td.l,.i2-tb th.l{text-align:left;white-space:normal}.i2-tb .k{display:block;font-size:10.5px;color:#8a909b}' +
-      '.i2-tb td.cl{cursor:pointer}.i2-tb td.cl:hover{outline:2px solid #DA1017;outline-offset:-2px}.c-r{background:#fde8e9;color:#c40d14;font-weight:700}.c-g{background:#e3f5ea;color:#14804a;font-weight:600}.c-w{background:#fff}.c-f{color:#c3c7ce}' +
-      '.i2-tb input{width:74px;padding:5px 6px;border:1px solid #dfe2e8;border-radius:8px;text-align:center;font:inherit}.i2-tb input.w2{width:58px}' +
-      '.i2-p{font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;white-space:nowrap;display:inline-block}.p-r{background:#fde8e9;color:#DA1017}.p-g{background:#e3f5ea;color:#14804a}.p-b{background:#e3edfc;color:#2563c9}.p-a{background:#fff3d6;color:#b26a00}.p-n{background:#f0f1f4;color:#6b7280}' +
-      '.i2-f{display:flex;flex-direction:column;gap:4px;margin-bottom:10px;min-width:0}.i2-f label{font-size:12px;color:#6b7280;font-weight:600}.i2-f .in,.i2-f select,.i2-f input{width:100%}' +
-      '.i2-seg{display:flex;gap:6px;flex-wrap:wrap}.i2-seg span{border:1px solid #dfe2e8;border-radius:10px;padding:8px 11px;font-weight:600;font-size:13px;cursor:pointer;background:#fff}.i2-seg span.on{background:#DA1017;color:#fff;border-color:#DA1017}' +
-      '.i2-conv{background:#fff7e0;border:1px dashed #e0a100;border-radius:12px;padding:10px 12px;margin-bottom:10px}' +
-      '.i2-ov{position:fixed;inset:0;background:rgba(15,18,25,.45);z-index:9999;display:flex;align-items:flex-start;justify-content:center;padding:4vh 12px;overflow:auto}' +
-      '.i2-box{background:#fff;border-radius:16px;width:min(620px,100%);box-shadow:0 20px 50px rgba(0,0,0,.25);display:flex;flex-direction:column;max-height:92vh}.i2-box.wide{width:min(980px,100%)}' +
-      '.i2-mh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid #eef0f3;font-size:16px}.i2-x{border:0;background:none;font-size:18px;cursor:pointer;color:#6b7280}' +
-      '.i2-mb{padding:14px 18px;overflow:auto}.i2-mf{padding:12px 18px;border-top:1px solid #eef0f3;display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}' +
-      '.i2-drop{border:2px dashed #DA1017;background:#fff7f7;border-radius:14px;padding:20px;text-align:center;color:#DA1017;font-weight:700;cursor:pointer;margin-bottom:12px}.i2-drop small{display:block;color:#6b7280;font-weight:400;margin-top:4px}' +
-      '.i2-li{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #eef0f3}.i2-li:first-of-type{border-top:0}.i2-li .m{flex:1;min-width:0}.i2-li b{display:block}.i2-li small{color:#6b7280}' +
-      '.i2-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}.i2-mut{color:#6b7280;font-size:12px}.i2-minus{color:#DA1017;font-weight:700}' +
-      '.i2-tl{position:relative;padding-left:20px}.i2-tl:before{content:"";position:absolute;left:6px;top:4px;bottom:4px;width:2px;background:#e6e8ec}.i2-ev{position:relative;margin-bottom:10px}.i2-ev:before{content:"";position:absolute;left:-18px;top:3px;width:10px;height:10px;border-radius:50%;background:#14804a;box-shadow:0 0 0 2px #fff,0 0 0 3px #14804a}.i2-ev.now:before{background:#fff;box-shadow:0 0 0 2px #e0a100}.i2-ev.wait:before{background:#fff;box-shadow:0 0 0 1px #c3c7ce}.i2-ev b{display:block;font-size:13px}.i2-ev small{color:#6b7280;font-size:12px;display:block}.i2-ev.wait b{color:#8a909b}' +
-      '.i2-seg span.on.g{background:#14804a;border-color:#14804a}.i2-seg span.on.p{background:#7b2cbf;border-color:#7b2cbf}.i2-how span{padding:5px 8px;font-size:12px}' +
-      '@media(max-width:820px){.i2-g2,.i2-g3,.i2-flow{grid-template-columns:1fr}.i2-tiles{grid-template-columns:1fr 1fr}}';
-    document.head.appendChild(s);
-  }
-  var TABS = [['overview','Overview'],['requests','Requests'],['stock','View stock'],['order','Order & send'],['tests','Tests done'],['audit','Monthly audit'],['reagents','Reagents'],['testlist','Tests']];
-  function shell(){
-    var v = $id('page-inventory'); if(!v) return null;
-    if(!$id('i2Body')){
-      css();
-      v.innerHTML = '<div class="page-head"><h1>Inventory</h1></div><div class="i2-top"><span class="i2-mut" id="i2Sub"></span><span class="sp"></span><span class="i2-pill" id="i2Pill">…</span></div>' +
-        '<div class="i2-tabs" id="i2Tabs"></div><div id="i2Body"><div class="center-load"><span class="loader dark"></span> Loading…</div></div>';
+  function paint(){
+    var v = $id('page-inventory'); if(!v || v.classList.contains('hidden')) return;
+    if(UI.form && $id('i3Modal') && $id('i3Modal').firstChild){ UI.dirty = 1; return; }   /* a form is open: never wipe what is being typed — repaint when it closes */
+    var Mx = me(), T = tabsFor(); if(!UI.tab || !T.some(function(t){ return t[0] === UI.tab; })) UI.tab = Mx.boss ? (T[1][2] ? 'requested' : 'all') : 'open';
+    var h = '<div class="page-head" style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><h2 style="margin:0">📦 Inventory</h2><div style="color:#6b7280;font-size:13px">Request → Approve → Order → Receive + bill → EA closes' + (Mx.boss ? '' : ' · ' + E(Mx.branch || 'your branch')) + '</div></div>' +
+      '<div style="display:flex;gap:8px"><button class="btn" id="i3Csv" style="background:#fff;color:#333;border:1px solid #ddd">⬇ Excel</button><button class="btn" id="i3New" style="background:#2F6FEA;color:#fff">+ New request</button></div></div>';
+    h += '<div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">' + T.map(function(t){ var on = t[0] === UI.tab; return '<span data-i3tab="' + t[0] + '" style="cursor:pointer;padding:7px 14px;border-radius:18px;font-weight:800;font-size:13px;' + (on ? 'background:#7A3FE0;color:#fff' : 'background:#EEF0F6;color:#444') + '">' + t[1] + ' ' + t[2] + '</span>'; }).join('') +
+      '<input id="i3Q" placeholder="Search item, branch, vendor…" value="' + E(UI.q) + '" style="flex:1;min-width:180px;padding:8px 12px;border:1px solid #ddd;border-radius:18px;font-size:13px"></div>';
+    if(UI.tab === 'vendors') h += vendorsHtml();
+    else{
+      var R = rowsFor(UI.tab);
+      h += R.length ? '<div class="card" style="padding:0;overflow:auto"><table style="width:100%;border-collapse:collapse;font-size:13.5px"><thead><tr style="text-align:left;color:#888;font-size:11.5px">' +
+        ['REQ','BRANCH','ITEMS','BY','NEEDED BY','STATUS','ORDER','BILL','LAST STEP'].map(function(c){ return '<th style="padding:10px 12px;white-space:nowrap">' + c + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        R.map(function(r, i){ var urg = r.urgency === 'urgent' && ['closed', 'rejected', 'cancelled'].indexOf(r.status) < 0; return '<tr data-i3open="' + E(r.id) + '" style="cursor:pointer;border-top:1px solid #eef0f4;' + (urg ? 'background:#FDECEC;box-shadow:inset 4px 0 0 #C40D14' : (i % 2 ? '' : 'background:#fafbfd')) + '">' +
+          '<td data-label="REQ" style="padding:10px 12px;font-weight:800;white-space:nowrap">' + E(r.id) + (r.urgency === 'urgent' && ['closed', 'rejected', 'cancelled'].indexOf(r.status) < 0 ? ' <span style="background:#C40D14;color:#fff;border-radius:8px;padding:1px 6px;font-size:10.5px">URGENT</span>' : '') + (busy[r.id] ? ' <span style="color:#999;font-size:11px">saving…</span>' : '') + '</td>' +
+          '<td data-label="Branch" style="padding:10px 12px">' + E(r.branch) + '</td><td data-label="Items" style="padding:10px 12px">' + itemsTxt(r) + '</td><td data-label="By" style="padding:10px 12px">' + E(r.byName) + '</td><td data-label="Needed by" style="padding:10px 12px;white-space:nowrap;' + (r.needBy && r.needBy < today() && ['closed', 'rejected', 'cancelled', 'billed'].indexOf(r.status) < 0 ? 'color:#C40D14;font-weight:800' : '') + '">' + (r.needBy ? fd(r.needBy) : '<span style="color:#aaa">—</span>') + '</td><td data-label="Status" style="padding:10px 12px">' + chip(r.status) + '</td>' +
+          '<td data-label="Order" style="padding:10px 12px;white-space:nowrap">' + (r.vendorName ? E(r.vendorName) + (r.amount ? ' ' + rs(r.amount) : '') : '—') + '</td>' +
+          '<td data-label="Bill" style="padding:10px 12px">' + (r.billUrl ? (r.status === 'closed' ? '✓ checked' : '📎 bill') : '—') + '</td><td data-label="Last step" style="padding:10px 12px;white-space:nowrap;color:#555">' + lastStep(r) + '</td></tr>'; }).join('') + '</tbody></table></div>'
+        : '<div class="card" style="padding:26px;text-align:center;color:#888">' + (UI.tab === 'open' || UI.tab === 'all' ? 'No requests yet. Tap <b>+ New request</b>.' : 'Nothing here.') + '</div>';
     }
-    var M = me();
-    $id('i2Tabs').innerHTML = TABS.filter(function(t){ return M.admin || ['reagents','testlist'].indexOf(t[0]) < 0 || M.all; })
-      .map(function(t){ return '<span data-t="' + t[0] + '"' + (UI.tab === t[0] ? ' class="on"' : '') + '>' + t[1] + '</span>'; }).join('');
-    $id('i2Tabs').querySelectorAll('span').forEach(function(s){ s.onclick = function(){ UI.tab = s.getAttribute('data-t'); render(); }; });
-    return $id('i2Body');
-  }
-  function render(){
-    if(modalOpen){ dirty = true; return; }
-    var a = document.activeElement; if(a && $id('page-inventory') && $id('page-inventory').contains(a) && /INPUT|SELECT|TEXTAREA/.test(a.tagName) && a.getAttribute('data-keep')){ dirty = true; return; }
-    if(document.querySelector('#page-inventory .cmb-menu[style*="block"]')){ dirty = true; setTimeout(function(){ if(dirty && !modalOpen) render(); }, 1500); return; }   /* a search list is open */
-    dirty = false;
-    var b = shell(); if(!b) return; pill();
-    if(!ST){ return; }
-    var P = places(); if(!UI.place || !P.some(function(p){ return p.id === UI.place; })) UI.place = (P.filter(function(p){ return !isStore(p); })[0] || P[0] || {}).id || '';
-    if(!UI.month) UI.month = today().slice(0, 7);
-    $id('i2Sub').textContent = (me().all ? 'All branches · main store ' + pname(SID()) : pname(me().branch)) + ' · stock in tests';
-    ({overview:pOverview, requests:pRequests, stock:pStock, order:pOrder, tests:pTests, audit:pAudit, reagents:pReagents, testlist:pTestList}[UI.tab] || pOverview)(b);
-  }
-  function placeSel(id, withHQ){ return '<select class="in" id="' + id + '" style="max-width:190px">' + places().filter(function(p){ return withHQ || !isStore(p); }).map(function(p){ return '<option value="' + E(p.id) + '"' + (p.id === UI.place ? ' selected' : '') + '>' + E(p.name) + '</option>'; }).join('') + '</select>'; }
-  function deptSel(id){ return '<select class="in" id="' + id + '" style="max-width:180px"><option value="">All departments</option>' + depts().map(function(d){ return '<option' + (d === UI.dept ? ' selected' : '') + '>' + E(d) + '</option>'; }).join('') + '</select>'; }
-  function bindTop(b, fn){
-    var p = b.querySelector('#i2Place'); if(p) p.onchange = function(){ UI.place = p.value; fn(b); };
-    var d = b.querySelector('#i2Dept'); if(d) d.onchange = function(){ UI.dept = d.value; fn(b); };
-    var m = b.querySelector('#i2Month'); if(m) m.onchange = function(){ UI.month = m.value || today().slice(0, 7); fn(b); };
-  }
-  function reagentsOf(){ return ST.reagents.filter(function(r){ return !UI.dept || r.dept === UI.dept; }).sort(function(a, b){ return (a.dept + a.name) < (b.dept + b.name) ? -1 : 1; }); }
-
-  /* ================= OVERVIEW ================= */
-  function pOverview(b){
-    var M = me(), P = M.all ? ((ST.places) || []) : places(), red = [], val = 0, mine = [];
-    P.forEach(function(p){ ST.reagents.forEach(function(r){ var s = stockAt(p.id, r.id); val += Math.max(0, s) * testCost(r); if(level(p.id, r, s) === 'r') red.push({p:p, r:r, s:s}); }); });
-    var toRecv = ST.transfers.filter(function(t){ return t.status === 'sent' && (M.all || t.to === M.branch); });
-    var ordOpen = ST.orders.filter(function(o){ return o.status !== 'received' && (M.admin || o.deliverTo === M.branch); });
-    var wk = weeks(today().slice(0, 7)).filter(function(w){ return w.from <= today() && w.to >= today(); })[0] || {k:''};
-    var noUp = branches().filter(function(p){ return (M.all || p.id === M.branch) && !ST.uploads.some(function(u){ return u.place === p.id && u.status === 'active' && (u.period === today().slice(0, 7) + '-' + wk.k || u.period === today().slice(0, 7)); }); });
-    var needN = 0; if(M.admin || M.qc) branches().forEach(function(p){ ST.reagents.forEach(function(r){ if(needPacks(p.id, r)) needN++; }); });
-    b.innerHTML =
-      '<div class="i2-tiles">' +
-        '<button class="i2-t red" data-go="stock"><div class="k">Below minimum</div><div class="v">' + red.length + '</div><div class="s">reagent · place pairs</div></button>' +
-        reqTile() +
-        ((M.admin || M.qc) ? '<button class="i2-t blu" data-go="order"><div class="k">To send this week</div><div class="v">' + needN + '</div><div class="s">lines in the branch list</div></button>' : '') +
-        '<button class="i2-t amb" data-go="order"><div class="k">To receive</div><div class="v">' + (toRecv.length + ordOpen.length) + '</div><div class="s">' + toRecv.length + ' from HQ · ' + ordOpen.length + ' vendor orders</div></button>' +
-        '<button class="i2-t" data-go="tests"><div class="k">Tests not uploaded</div><div class="v">' + noUp.length + '</div><div class="s">' + (wk.label || '') + ' · branches</div></button>' +
-        '<button class="i2-t grn" data-go="stock"><div class="k">Stock value</div><div class="v">' + money(val) + '</div><div class="s">' + (M.all ? 'all places' : pname(M.branch)) + '</div></button>' +
-      '</div>' +
-      '<div class="i2-g2"><div class="i2-c"><h3>Below minimum — order / send now</h3>' +
-        (red.length ? red.sort(function(a, b){ return a.s / (N(a.r.minOrder) || 1) - b.s / (N(b.r.minOrder) || 1); }).slice(0, 12).map(function(x){
-          return '<div class="i2-li"><div class="m"><b>' + E(x.r.name) + ' <small>· ' + E(x.p.name) + '</small></b><small>' + R1(x.s) + ' tests left' + (packsTxt(x.r, x.s) ? ' (' + packsTxt(x.r, x.s) + ')' : '') + ' · minimum ' + N(x.r.minOrder) + '</small></div><span class="i2-p p-r">Below min</span></div>'; }).join('')
-          : '<div class="i2-mut">Nothing below minimum. ' + (ST.reagents.length ? '' : 'Add your reagents first (Reagents tab).') + '</div>') + '</div>' +
-        '<div class="i2-c"><h3>To receive</h3>' + recvList(toRecv, ordOpen) + '</div></div>';
-    b.querySelectorAll('[data-go]').forEach(function(e){ e.onclick = function(){ UI.tab = e.getAttribute('data-go'); render(); }; });
-    bindRecv(b);
-  }
-  function recvList(trs, ords){
-    var M = me();
-    var a = trs.map(function(t){ return '<div class="i2-li"><div class="m"><b>From ' + E(pname(t.from || SID())) + ' → ' + E(pname(t.to)) + (t.status === 'packing' ? ' <span class="i2-p p-a">being packed</span>' : '') + '</b><small>' + (t.lines || []).map(function(l){ var r = rg(l.rid); return E(r ? r.name : l.rid) + ' ×' + l.packs; }).join(' · ') + ' · sent ' + dmy(t.date) + '</small></div>' +
-      ((t.status === 'sent' && (M.all || t.to === M.branch)) ? '<button class="btn sm" data-rt="' + E(t.id) + '">✓ Received</button>' : '') + '</div>'; });
-    var o = ords.map(function(x){ return '<div class="i2-li"><div class="m"><b>' + E(x.vendor || 'Vendor') + ' → ' + E(pname(x.deliverTo)) + '</b><small>' + (x.lines || []).map(function(l){ var r = rg(l.rid); return E(r ? r.name : l.rid) + ' ×' + l.packs; }).join(' · ') + ' · ordered ' + dmy(x.date) + (x.billNo ? ' · bill ' + E(x.billNo) : '') + '</small></div>' +
-      ((M.admin || M.qc || x.deliverTo === M.branch) ? '<button class="btn sm" data-ro="' + E(x.id) + '">✓ Received</button>' : '') + '</div>'; });
-    return (a.concat(o).join('')) || '<div class="i2-mut">Nothing waiting.</div>';
-  }
-  function bindRecv(b){
-    b.querySelectorAll('[data-rt]').forEach(function(e){ e.onclick = function(){ save('receiveTransfer', {id:e.getAttribute('data-rt')}); toast2('Received — stock added'); }; });
-    b.querySelectorAll('[data-ro]').forEach(function(e){ e.onclick = function(){ save('receiveOrder', {id:e.getAttribute('data-ro')}); toast2('Received — stock added'); }; });
+    v.innerHTML = h + '<div id="i3Modal"></div>';
+    v.querySelectorAll('[data-i3tab]').forEach(function(x){ x.onclick = function(){ UI.tab = x.getAttribute('data-i3tab'); paint(); }; });
+    v.querySelectorAll('[data-i3open]').forEach(function(x){ x.onclick = function(){ openReq(x.getAttribute('data-i3open')); }; });
+    var q = $id('i3Q'); q.oninput = function(){ UI.q = q.value; var p = q.selectionStart; paint(); var q2 = $id('i3Q'); if(q2){ q2.focus(); q2.setSelectionRange(p, p); } };
+    $id('i3New').onclick = newReq; $id('i3Csv').onclick = csv;
+    v.querySelectorAll('[data-i3ven]').forEach(function(x){ x.onclick = function(){ vendorForm(x.getAttribute('data-i3ven')); }; });
+    var va = $id('i3VenAdd'); if(va) va.onclick = function(){ vendorForm(''); };
+    var vq = $id('i3VQ'); if(vq) vq.oninput = function(){ UI.vq = vq.value; var p = vq.selectionStart; paint(); var x = $id('i3VQ'); if(x){ x.focus(); x.setSelectionRange(p, p); } };
+    paintModal();
   }
 
-  /* ================= VIEW STOCK ================= */
-  function pStock(b){
-    var W = weeks(UI.month), t = today(), R = reagentsOf();
-    b.innerHTML = '<div class="i2-top">' + placeSel('i2Place', true) + deptSel('i2Dept') + '<input class="in" type="month" id="i2Month" value="' + UI.month + '" style="max-width:170px">' +
-      '<div class="i2-seg" id="i2Unit"><span data-u="tests"' + (UI.unit === 'tests' ? ' class="on"' : '') + '>Tests</span><span data-u="packs"' + (UI.unit === 'packs' ? ' class="on"' : '') + '>Packs</span></div>' +
-      '<span class="i2-mut">Red = below minimum order · Green = more than 1 month of tests · White = in between · tap a number for detail</span></div>' +
-      '<div class="i2-c" style="padding:0"><div class="i2-tw"><table class="i2-tb"><tr><th class="l">#</th><th class="l">Reagent</th><th>Company</th><th>Counted</th><th>Used / month</th><th>Min order</th>' +
-      W.map(function(w){ return '<th>' + w.label + '<span class="k">' + w.days + '</span></th>'; }).join('') + '<th>Now</th><th></th></tr>' +
-      (R.length ? R.map(function(r, i){
-        var now = stockAt(UI.place, r.id), u = used30(UI.place, r.id), np = UI.place !== SID() ? needPacks(UI.place, r) : 0;
-        var cell = function(s){ return UI.unit === 'packs' && ut(r) > 1 ? R1(s / ut(r)) : R1(s); };
-        return '<tr><td class="l">' + (i + 1) + '</td><td class="l"><b>' + E(r.name) + '</b><span class="k">' + E(r.dept || '') + '</span></td><td>' + E(r.company || '') + '</td><td>' + E(KIND[r.kind] || '') + '</td><td>' + R1(u) + '</td><td>' + N(r.minOrder) + '</td>' +
-          W.map(function(w){ if(w.from > t) return '<td class="c-f">—</td>'; var s = stockAt(UI.place, r.id, w.to > t ? t : w.to);
-            return '<td class="cl c-' + level(UI.place, r, s) + '" data-c="' + r.id + '|' + w.from + '|' + w.to + '">' + cell(s) + (UI.unit === 'tests' && packsTxt(r, s) ? '<span class="k">' + packsTxt(r, s) + '</span>' : '') + '</td>'; }).join('') +
-          '<td class="c-' + level(UI.place, r, now) + '"><b>' + cell(now) + '</b></td><td>' + (np ? '<span class="i2-p p-r">Send ' + np + ' ' + packWord(r) + (np > 1 ? 's' : '') + '</span>' : '') + (transit(UI.place, r.id) ? ' <span class="i2-p p-a">on the way</span>' : '') + '</td></tr>';
-      }).join('') : '<tr><td colspan="' + (W.length + 8) + '" class="i2-mut">No reagents yet — add them in the Reagents tab.</td></tr>') +
-      '</table></div></div>';
-    bindTop(b, pStock);
-    b.querySelectorAll('#i2Unit span').forEach(function(s){ s.onclick = function(){ UI.unit = s.getAttribute('data-u'); pStock(b); }; });
-    b.querySelectorAll('td[data-c]').forEach(function(td){ td.onclick = function(){ var p = td.getAttribute('data-c').split('|'); cellDetail(p[0], p[1], p[2]); }; });
+  /* ---------------- modal ---------------- */
+  function modal(html){ UI.form = html; paintModal(); }
+  function closeModal(){ UI.form = null; UI.open = null; var m = $id('i3Modal'); if(m){ m.innerHTML = ''; m.removeAttribute('data-h'); } if(UI.dirty){ UI.dirty = 0; paint(); } }
+  function paintModal(){
+    var m = $id('i3Modal'); if(!m) return;
+    if(!UI.form){ m.innerHTML = ''; return; }
+    if(m.getAttribute('data-h') === UI.form && m.firstChild) return;
+    m.setAttribute('data-h', UI.form);
+    m.innerHTML = '<div id="i3Ovl" style="position:fixed;inset:0;background:rgba(15,20,30,.45);z-index:900;display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:20px 10px">' +
+      '<div style="background:#fff;border-radius:18px;max-width:640px;width:100%;padding:18px 18px 20px;box-shadow:0 20px 60px rgba(0,0,0,.25)">' + UI.form + '</div></div>';
+    $id('i3Ovl').onclick = function(e){ if(e.target.id === 'i3Ovl') closeModal(); };
+    m.querySelectorAll('[data-i3x]').forEach(function(x){ x.onclick = closeModal; });
+    if(UI.wire) UI.wire(m);
   }
-  function cellDetail(rid, from, to){
-    var r = rg(rid), x = index()[UI.place + '|' + rid] || {m:[]}, L = x.m.filter(function(m){ return m[0] >= from && m[0] <= to; });
-    var start = stockAt(UI.place, rid, addDays(from, -1)), end = stockAt(UI.place, rid, to > today() ? today() : to);
-    modal(r.name + ' · ' + pname(UI.place), '<div class="i2-mut">' + dmy(from) + ' – ' + dmy(to) + ' · in tests</div>' +
-      '<table class="i2-tb" style="margin-top:8px"><tr><th class="l">Date</th><th class="l">What</th><th>Tests</th></tr><tr><td class="l">' + dmy(from) + '</td><td class="l">Stock at start</td><td><b>' + R1(start) + '</b></td></tr>' +
-      L.map(function(m){ return '<tr><td class="l">' + dmy(m[0]) + '</td><td class="l">' + E(TYPE[m[4]] || m[4]) + '</td><td class="' + (m[3] < 0 ? 'i2-minus' : '') + '">' + (m[3] > 0 ? '+' : '') + R1(m[3]) + '</td></tr>'; }).join('') +
-      '<tr><td class="l"></td><td class="l"><b>Stock at end</b></td><td><b>' + R1(end) + '</b>' + (packsTxt(r, end) ? '<span class="k">' + packsTxt(r, end) + '</span>' : '') + '</td></tr></table>',
-      '<button class="btn ghost" data-x>Close</button>');
-  }
+  var IN = 'width:100%;box-sizing:border-box;padding:9px 10px;border:1px solid #ccd;border-radius:9px;font-size:14px;color:#111;background:#fff';
+  var BT = function(col, txt, id){ return '<button class="btn" id="' + id + '" style="background:' + col + ';color:#fff;border:0;border-radius:10px;padding:11px 16px;font-weight:800;font-size:14px">' + txt + '</button>'; };
+  function head(t, sub){ return '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px"><div><h3 style="margin:0">' + t + '</h3>' + (sub ? '<div style="color:#777;font-size:12.5px;margin-top:3px">' + sub + '</div>' : '') + '</div><span data-i3x style="cursor:pointer;font-size:22px;color:#888;line-height:1">✕</span></div>'; }
 
-  /* ================= ORDER & SEND ================= */
-  function pOrder(b){
-    var M = me();
-    var trs = ST.transfers.filter(function(t){ return t.status === 'sent' && (M.all || t.to === M.branch); });
-    var ords = ST.orders.filter(function(o){ return o.status !== 'received' && (M.admin || M.qc || M.pc || o.deliverTo === M.branch); });
-    if(!M.admin && !M.qc && !M.pc){ b.innerHTML = '<div class="i2-c"><h3>To receive at ' + E(pname(M.branch)) + '</h3>' + recvList(trs, ords) + '</div>'; bindRecv(b); return; }
-    var BR = branches(), R = reagentsOf();
-    var sentWeek = ST.transfers.filter(function(t){ return t.date >= addDays(today(), -7); });
-    b.innerHTML =
-      '<div class="i2-flow">' +
-        '<div class="i2-c" style="margin:0"><b>① Vendor orders open</b><div style="font-size:24px;font-weight:800">' + ords.length + '</div><span class="i2-mut">' + money(ords.reduce(function(s, o){ return s + N(o.amount); }, 0)) + '</span></div>' +
-        '<div class="i2-c" style="margin:0"><b>② ' + E(pname(SID())) + ' stock</b><div style="font-size:24px;font-weight:800">' + money(ST.reagents.reduce(function(s, r){ return s + Math.max(0, stockAt(SID(), r.id)) * testCost(r); }, 0)) + '</div><span class="i2-mut">value</span></div>' +
-        '<div class="i2-c" style="margin:0"><b>③ Sent this week</b><div style="font-size:24px;font-weight:800">' + sentWeek.length + '</div><span class="i2-mut">transfers</span></div>' +
-        '<div class="i2-c" style="margin:0"><b>④ Not received yet</b><div style="font-size:24px;font-weight:800">' + trs.length + '</div><span class="i2-mut">by branches</span></div>' +
-      '</div>' +
-      '<div class="i2-c"><h3>③ This week — what each branch needs <span class="i2-mut" style="font-weight:400">(up to MAX, full packs · edit any number)</span>' + deptSel('i2Dept') + '<span class="r"></span><button class="btn" id="i2SendAll">Send all to branches</button></h3>' +
-      '<div class="i2-tw"><table class="i2-tb" id="i2Need"><tr><th class="l">Reagent</th><th>' + E(pname(SID())) + '</th>' + BR.map(function(p){ return '<th>' + E(p.name) + '</th>'; }).join('') + '</tr>' +
-      (R.length ? R.map(function(r){ var hq = stockAt(SID(), r.id);
-        return '<tr><td class="l"><b>' + E(r.name) + '</b><span class="k">' + E(uLabel(r)) + '</span></td><td class="' + (hq <= 0 ? 'c-r' : '') + '">' + (packsTxt(r, hq) || R1(hq) + ' tests') + '</td>' +
-          BR.map(function(p){ var n = needPacks(p.id, r), s = stockAt(p.id, r.id); return '<td class="c-' + level(p.id, r, s) + '"><input type="number" min="0" data-keep="1" data-n="' + r.id + '|' + p.id + '" value="' + (n || '') + '" placeholder="0"><span class="k">has ' + R1(s) + '</span></td>'; }).join('') + '</tr>'; }).join('')
-        : '<tr><td class="i2-mut" colspan="9">Add reagents with MAX first.</td></tr>') + '</table></div>' +
-      '<div class="i2-mut" style="margin-top:6px">Branch price = pack price + GST + ' + Math.round(N(ST.markup || 0.1) * 100) + '%. Sending takes the packs out of the store at once; the branch taps “Received” to add them to its stock.</div></div>' +
-      '<div class="i2-g2"><div class="i2-c"><h3>① Vendor orders <span class="r"></span><button class="btn sm" id="i2NewOrd">+ New vendor order</button></h3>' + (ords.length ? recvList([], ords) : '<div class="i2-mut">No open orders.</div>') + '</div>' +
-      '<div class="i2-c"><h3>④ Sent — waiting for the branch</h3>' + (trs.length ? recvList(trs, []) : '<div class="i2-mut">Every transfer is received.</div>') + '</div></div>';
-    bindTop(b, pOrder); bindRecv(b);
-    if(!M.admin && !M.qc){   /* v496: PC = view only */
-      ['i2NewOrd', 'i2SendAll'].forEach(function(i){ var e = $id(i); if(e) e.remove(); });
-      b.querySelectorAll('#i2Need input').forEach(function(i){ i.disabled = true; });
-      b.querySelectorAll('[data-ro]').forEach(function(e){ e.remove(); });
-      return;
-    }
-    $id('i2NewOrd').onclick = function(){ orderPopup(); };
-    $id('i2SendAll').onclick = function(){
-      var by = {};
-      b.querySelectorAll('#i2Need input[data-n]').forEach(function(inp){ var n = Math.floor(N(inp.value)); if(n <= 0) return; var p = inp.getAttribute('data-n').split('|'); (by[p[1]] = by[p[1]] || []).push({rid:p[0], packs:n}); });
-      var list = Object.keys(by).map(function(pl){
-        var lines = by[pl].map(function(x){ var r = rg(x.rid); return {rid:x.rid, packs:x.packs, tests:R1(x.packs * ut(r)), rate:uRate(r), u:uWord(r)}; });
-        return {id:uid('TR'), to:pl, lines:lines, amount:Math.round(lines.reduce(function(s, l){ return s + l.packs * l.rate; }, 0))};
-      });
-      if(!list.length){ toast2('Type how many packs to send first.', true); return; }
-      var short = []; var tot = {}; list.forEach(function(x){ x.lines.forEach(function(l){ tot[l.rid] = (tot[l.rid] || 0) + l.tests; }); });
-      Object.keys(tot).forEach(function(rid){ if(tot[rid] > stockAt(SID(), rid)) short.push(rg(rid).name); });
-      var big = []; list.forEach(function(x){ x.lines.forEach(function(l){ var g = rg(l.rid); if(tooMuch(x.to, g, l.tests)) big.push(pname(x.to) + ': ' + g.name + ' ×' + l.packs + ' ' + pl_(uWord(g), l.packs) + ' = ' + l.tests + ' tests'); }); });
-      var m = modal('Send to ' + list.length + ' branch' + (list.length > 1 ? 'es' : ''), list.map(function(x){ return '<div class="i2-li"><div class="m"><b>' + E(pname(x.to)) + ' · ' + money(x.amount) + '</b><small>' + x.lines.map(function(l){ return E(rg(l.rid).name) + ' ×' + l.packs; }).join(' · ') + '</small></div></div>'; }).join('') +
-        (big.length ? '<div class="msg error" style="margin-top:8px">⚠ More than 3 months of use — check the number (bottles / kits, not ml): ' + E(big.join(' · ')) + '</div>' : '') +
-        (short.length ? '<div class="msg error" style="margin-top:8px">' + E(pname(SID())) + ' does not have enough: ' + E(short.join(', ')) + '. You can still send (stock goes below 0 until the vendor order is received).</div>' : ''),
-        '<button class="btn ghost" data-x>Cancel</button><button class="btn" id="i2SendOk">Send now</button>');
-      m.querySelector('#i2SendOk').onclick = function(){ closeM(true); save('transfers', {list:list}); toast2(list.length + ' transfer(s) sent'); };
+  /* 1 — new request */
+  var NR = null;
+  function newReq(){
+    var Mx = me(); NR = NR || {items:[{name:'', qty:'', unit:''}], urgency:'normal', note:'', branch:Mx.branch, needBy:''};
+    var dl = '<datalist id="i3Names">' + ((ST && ST.itemNames) || []).map(function(n){ return '<option value="' + E(n) + '">'; }).join('') + '</datalist>';
+    UI.wire = function(m){
+      m.querySelectorAll('[data-nr]').forEach(function(x){ x.oninput = x.onchange = function(){ var k = x.getAttribute('data-nr').split('.'); if(k.length === 2) NR.items[k[0]][k[1]] = x.value; else NR[k[0]] = x.value; }; });
+      m.querySelectorAll('[data-nrdel]').forEach(function(x){ x.onclick = function(){ NR.items.splice(Number(x.getAttribute('data-nrdel')), 1); if(!NR.items.length) NR.items.push({name:'', qty:'', unit:''}); newReq(); }; });
+      $id('i3Add').onclick = function(){ NR.items.push({name:'', qty:'', unit:''}); newReq(); setTimeout(function(){ var l = m.querySelectorAll('[data-nr$=".name"]'); if(l.length) l[l.length - 1].focus(); }, 30); };
+      m.querySelectorAll('[data-urg]').forEach(function(x){ x.onclick = function(){ NR.urgency = x.getAttribute('data-urg'); newReq(); }; });
+      $id('i3Send').onclick = function(){
+        var items = NR.items.filter(function(i){ return i.name.trim() && N(i.qty) > 0; }).map(function(i){ return {name:i.name.trim(), qty:N(i.qty), unit:i.unit.trim()}; });
+        if(!items.length) return say('Add an item and its quantity.', true);
+        if(NR.items.some(function(i){ return i.name.trim() && !(N(i.qty) > 0); })) return say('Every item needs a quantity.', true);
+        var tmp = 'REQ-…' + Date.now().toString(36).slice(-3), br = Mx.boss && NR.branch ? NR.branch : Mx.branch;
+        var data = {items:items, urgency:NR.urgency, note:NR.note, branch:br, needBy:NR.needBy || '', _tmp:tmp};
+        step('create', data, function(){ ST.requests.unshift({id:tmp, branch:br, byId:Mx.empId, byName:Mx.name, at:nowS(), urgency:NR.urgency, note:NR.note, needBy:NR.needBy || '', items:items, status:'requested', events:[{at:nowS(), by:Mx.name, text:'Requested'}], updatedAt:nowS()}); },
+          function(ok, r){ if(ok) say('✓ ' + r.request.id + ' sent to EA / Quality / Director'); });
+        NR = null; closeModal(); UI.tab = Mx.boss ? 'requested' : 'open'; paint();
+      };
     };
+    modal(head('New request', Mx.boss ? 'for a branch' : E(Mx.branch || '')) + dl +
+      (Mx.boss ? '<div style="margin-top:12px"><label style="font-size:12px;color:#666">Branch</label><input data-nr="branch" value="' + E(NR.branch) + '" style="' + IN + '"></div>' : '') +
+      '<div style="margin-top:12px;display:grid;grid-template-columns:1fr 80px 80px 26px;gap:6px;font-size:11.5px;color:#888;font-weight:700"><span>ITEM</span><span>QTY</span><span>UNIT</span><span></span></div>' +
+      NR.items.map(function(it, i){ return '<div style="display:grid;grid-template-columns:1fr 80px 80px 26px;gap:6px;margin-top:6px"><input data-nr="' + i + '.name" list="i3Names" placeholder="type item name" value="' + E(it.name) + '" style="' + IN + '">' +
+        '<input data-nr="' + i + '.qty" inputmode="decimal" placeholder="0" value="' + E(it.qty) + '" style="' + IN + ';text-align:center"><input data-nr="' + i + '.unit" placeholder="box / kit" value="' + E(it.unit) + '" style="' + IN + '"><span data-nrdel="' + i + '" style="cursor:pointer;color:#c40d14;font-size:18px;text-align:center;padding-top:8px">✕</span></div>'; }).join('') +
+      '<div id="i3Add" style="cursor:pointer;color:#2F6FEA;font-weight:800;margin:10px 0">+ add item</div>' +
+      '<div style="display:flex;gap:8px;align-items:center;margin:6px 0 10px"><b style="font-size:13px">Need:</b>' + [['urgent', 'Urgent', '#C40D14'], ['normal', 'Normal', '#555']].map(function(u){ var on = NR.urgency === u[0]; return '<span data-urg="' + u[0] + '" style="cursor:pointer;padding:6px 14px;border-radius:16px;font-weight:800;font-size:13px;' + (on ? 'background:' + u[2] + ';color:#fff' : 'background:#eee;color:#444') + '">' + u[1] + '</span>'; }).join('') + '</div>' +
+      '<div style="display:flex;gap:10px;align-items:center;margin:0 0 10px"><b style="font-size:13px;white-space:nowrap">Needed by</b><input data-nr="needBy" type="date" min="' + today() + '" value="' + E(NR.needBy) + '" style="' + IN + ';max-width:190px"><span style="font-size:12px;color:#888">optional · empty = no TAT</span></div>' +
+      '<textarea data-nr="note" placeholder="Note (optional)" style="' + IN + ';min-height:60px">' + E(NR.note) + '</textarea>' +
+      '<div style="margin-top:14px;display:flex;justify-content:flex-end">' + BT('#2F6FEA', 'Send request', 'i3Send') + '</div>');
   }
-  function orderPopup(pre){
-    var d = pre || {id:uid('PO'), date:today(), vendor:'', deliverTo:SID(), billNo:'', lines:[{rid:'', packs:1, rate:''}]};
-    var R = ST.reagents.slice().sort(function(a, b){ return a.name < b.name ? -1 : 1; });
-    var opt = function(sel){ return '<option value="">Pick reagent…</option>' + R.map(function(r){ return '<option value="' + E(r.id) + '"' + (r.id === sel ? ' selected' : '') + '>' + E(r.name) + ' (' + packWord(r) + ' = ' + tpp(r) + ' tests)</option>'; }).join(''); };
-    var m = modal('New vendor order',
-      '<div class="i2-g3"><div class="i2-f"><label>Vendor</label><input class="in" id="o_v" list="o_vl" value="' + E(d.vendor) + '" placeholder="type or pick"><datalist id="o_vl">' + ST.vendors.map(function(v){ return '<option value="' + E(v.name) + '">'; }).join('') + '</datalist></div>' +
-      '<div class="i2-f"><label>Deliver to</label><select class="in" id="o_to">' + (ST.places || []).map(function(p){ return '<option value="' + E(p.id) + '"' + (p.id === d.deliverTo ? ' selected' : '') + '>' + E(p.name) + (isStore(p) ? '' : ' (direct)') + '</option>'; }).join('') + '</select></div>' +
-      '<div class="i2-f"><label>Bill / PO no.</label><input class="in" id="o_b" value="' + E(d.billNo) + '"></div></div>' +
-      '<table class="i2-tb"><tr><th class="l">Reagent</th><th>Packs</th><th>= Tests</th><th>Rate / pack</th><th>Amount</th><th></th></tr><tbody id="o_lines"></tbody></table>' +
-      '<button class="btn ghost sm" id="o_add" style="margin-top:8px">+ Add line</button><div style="text-align:right;font-weight:800;margin-top:8px" id="o_tot"></div>',
-      '<button class="btn ghost" data-x>Cancel</button><button class="btn" id="o_ok">Save order</button>', true);
-    function draw(){
-      m.querySelector('#o_lines').innerHTML = d.lines.map(function(l, i){ var r = rg(l.rid), rate = l.rate === '' && r ? N(r.ratePerPack) : l.rate;
-        return '<tr><td class="l"><select class="in" data-i="' + i + '" data-f="rid">' + opt(l.rid) + '</select></td><td><input type="number" min="0" data-i="' + i + '" data-f="packs" value="' + E(l.packs) + '"></td><td id="o_t' + i + '">' + (r ? N(l.packs) * tpp(r) : '') + '</td>' +
-          '<td><input type="number" min="0" step="any" data-i="' + i + '" data-f="rate" value="' + E(rate) + '"></td><td id="o_a' + i + '">' + (r ? money(N(l.packs) * N(rate) * (1 + N(r.gst) / 100)) : '') + '</td><td><button class="i2-x" data-rm="' + i + '">✕</button></td></tr>'; }).join('');
-      totals();
-      m.querySelectorAll('#o_lines select[data-f]').forEach(function(el){ el.onchange = function(){ var l = d.lines[+el.getAttribute('data-i')], r = rg(el.value); l.rid = el.value; l.rate = r ? N(r.ratePerPack) : ''; setTimeout(draw, 0); }; });
-      m.querySelectorAll('#o_lines input[data-f]').forEach(function(el){ el.oninput = function(){ var i = +el.getAttribute('data-i'); d.lines[i][el.getAttribute('data-f')] = el.value; totals(); }; });
-      m.querySelectorAll('[data-rm]').forEach(function(el){ el.onclick = function(){ d.lines.splice(+el.getAttribute('data-rm'), 1); if(!d.lines.length) d.lines.push({rid:'', packs:1, rate:''}); draw(); }; });
+
+  /* request detail + the step for this person */
+  function openReq(id){
+    var r = ((ST && ST.requests) || []).filter(function(x){ return x.id === id; })[0]; if(!r) return;
+    UI.open = id; var Mx = me(), s = r.status, mine = r.branch === Mx.branch || r.byId === Mx.empId;
+    var h = head(E(r.id) + ' · ' + E(r.branch) + ' ' + chip(s), 'by ' + E(r.byName) + ' · ' + fd(r.at) + (r.urgency === 'urgent' ? ' · <b style="color:#C40D14">URGENT</b>' : '') + (r.needBy ? ' · needed by <b' + (r.needBy < today() && ['closed', 'rejected', 'cancelled'].indexOf(s) < 0 ? ' style="color:#C40D14"' : '') + '>' + fd(r.needBy) + '</b>' : '') + (r.note ? '<br>Note: ' + E(r.note) : ''));
+    var act = '';
+    var tbl = function(cols, rowf){ return '<table class="i3t" style="width:100%;border-collapse:collapse;font-size:13.5px;margin-top:12px"><tr style="color:#888;font-size:11px;text-align:left">' + cols.map(function(c){ return '<th style="padding:6px 4px">' + c + '</th>'; }).join('') + '</tr>' + r.items.map(rowf).join('') + '</table>'; };
+    if(s === 'requested' && Mx.boss){
+      h += tbl(['ITEM', 'ASKED', 'APPROVE QTY'], function(it, i){ return '<tr style="border-top:1px solid #eee"><td style="padding:7px 4px">' + E(it.name) + '</td><td>' + E(it.qty) + ' ' + E(it.unit) + '</td><td><input data-aq="' + i + '" inputmode="decimal" value="' + E(it.qty) + '" style="' + IN + ';width:80px;text-align:center"></td></tr>'; });
+      act = '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap"><input id="i3Why" placeholder="Reason (only for reject)" style="' + IN + ';flex:1;min-width:160px">' + BT('#C40D14', '✕ Reject', 'i3Rej') + BT('#1E8C50', '✓ Approve', 'i3App') + '</div>';
+    } else if(s === 'approved' && Mx.boss){
+      var V = (ST.vendors || []).filter(function(v){ return v.active; }).sort(function(a, b){ return a.name.localeCompare(b.name); });
+      h += tbl(['ITEM', 'QTY'], function(it){ return '<tr style="border-top:1px solid #eee"><td style="padding:7px 4px">' + E(it.name) + '</td><td>' + want(it) + ' ' + E(it.unit) + '</td></tr>'; });
+      h += '<div style="margin-top:14px;font-weight:800">Place order</div>' +
+        '<div style="display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:center;margin-top:8px;font-size:13px">' +
+        '<span>Vendor</span><select id="i3Ven" style="' + IN + '"><option value="">— pick vendor (' + V.length + ') —</option>' + V.map(function(v){ return '<option value="' + E(v.id) + '">' + E(v.name) + (v.phone ? ' · ' + E(v.phone) : '') + '</option>'; }).join('') + '<option value="__new">+ Add new vendor…</option></select>' +
+        '<span class="i3nv" style="display:none">New vendor</span><input class="i3nv" id="i3NvName" placeholder="Vendor name" style="' + IN + ';display:none">' +
+        '<span class="i3nv" style="display:none">Phone · GST</span><div class="i3nv" style="display:none;gap:6px"><input id="i3NvPh" placeholder="Phone" style="' + IN + '"><input id="i3NvGst" placeholder="GST no" style="' + IN + '"></div>' +
+        '<span class="i3nv" style="display:none">Contact person</span><input class="i3nv" id="i3NvCp" placeholder="Name" style="' + IN + ';display:none">' +
+        '<span>Amount ₹</span><input id="i3Amt" inputmode="decimal" placeholder="0" style="' + IN + '">' +
+        '<span>Expected</span><input id="i3Exp" type="date" style="' + IN + '">' +
+        '<span>Note</span><input id="i3ONote" placeholder="optional" style="' + IN + '"></div>';
+      act = '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><input id="i3Why" placeholder="Reason (only for reject)" style="' + IN + ';flex:1">' + BT('#C40D14', '✕ Reject', 'i3Rej') + BT('#E07814', 'Mark as ordered', 'i3Ord') + '</div>';
+    } else if((s === 'ordered' || s === 'received') && (mine || Mx.boss)){
+      h += '<div style="margin-top:10px;font-size:13px;color:#555">Ordered from <b>' + E(r.vendorName) + '</b>' + (r.amount ? ' · ' + rs(r.amount) : '') + (r.expected ? ' · expected ' + fd(r.expected) : '') + '</div>';
+      if(s === 'received'){ var sb = (r.events || []).filter(function(e){ return /sent back/i.test(e.text); }).pop(); if(sb) h += '<div style="margin-top:8px;background:#fdecec;color:#a11;padding:8px 10px;border-radius:9px;font-size:13px"><b>EA:</b> ' + E(sb.text.replace(/^Bill sent back to branch — /, '')) + '</div>'; }
+      h += tbl(['ITEM', 'ORDERED', 'GOT', 'QUALITY'], function(it, i){ return '<tr style="border-top:1px solid #eee"><td style="padding:7px 4px">' + E(it.name) + '</td><td>' + want(it) + ' ' + E(it.unit) + '</td><td><input data-got="' + i + '" inputmode="decimal" value="' + E(it.gotQty != null && it.gotQty !== '' ? it.gotQty : want(it)) + '" style="' + IN + ';width:70px;text-align:center"></td>' +
+        '<td><select data-ql="' + i + '" style="' + IN + ';width:118px">' + Object.keys(QUAL).map(function(k){ return '<option value="' + k + '"' + ((it.quality || 'ok') === k ? ' selected' : '') + '>' + QUAL[k] + '</option>'; }).join('') + '</select></td></tr>'; });
+      h += '<div style="margin-top:14px;border:2px dashed #1E8C50;border-radius:12px;padding:12px;background:#f2faf5"><b style="color:#1E8C50">📷 Bill (photo or PDF)</b><input id="i3Bill" type="file" accept="image/*,application/pdf" style="display:block;margin-top:8px">' +
+        '<div style="display:flex;gap:8px;margin-top:8px"><input id="i3BNo" placeholder="Bill no" style="' + IN + '"><input id="i3BAmt" inputmode="decimal" placeholder="Bill amount ₹" value="' + (r.amount ? E(r.amount) : '') + '" style="' + IN + '"></div></div>';
+      act = '<div style="display:flex;justify-content:flex-end;margin-top:14px">' + BT('#1E8C50', 'Received → send bill to EA', 'i3Rcv') + '</div>';
+    } else {
+      h += tbl(['ITEM', 'QTY', 'GOT', 'QUALITY'], function(it){ var bad = it.quality && it.quality !== 'ok', short = it.gotQty !== '' && it.gotQty != null && N(it.gotQty) < want(it);
+        return '<tr style="border-top:1px solid #eee"><td style="padding:7px 4px">' + E(it.name) + '</td><td>' + want(it) + ' ' + E(it.unit) + (it.appQty != null && it.appQty !== '' && N(it.appQty) !== N(it.qty) ? ' <span style="color:#999;font-size:11px">(asked ' + E(it.qty) + ')</span>' : '') + '</td><td style="' + (short ? 'color:#C40D14;font-weight:800' : '') + '">' + (it.gotQty === '' || it.gotQty == null ? '—' : E(it.gotQty)) + '</td><td style="' + (bad ? 'color:#C40D14;font-weight:800' : '') + '">' + (it.quality ? QUAL[it.quality] || E(it.quality) : '—') + '</td></tr>'; });
+      if(r.vendorName) h += '<div style="margin-top:10px;font-size:13px">Vendor <b>' + E(r.vendorName) + '</b>' + (r.amount ? ' · order ' + rs(r.amount) : '') + (r.billAmt ? ' · bill ' + rs(r.billAmt) : '') + (r.billNo ? ' · bill no ' + E(r.billNo) : '') + '</div>';
+      if(r.billUrl) h += '<a href="' + E(r.billUrl) + '" target="_blank" rel="noopener" style="display:inline-block;margin-top:8px;font-weight:800;color:#1E8C50">📎 Open bill</a>';
+      if(r.rejectReason) h += '<div style="margin-top:8px;color:#C40D14">Rejected: ' + E(r.rejectReason) + '</div>';
+      if(s === 'billed' && Mx.ea) act = '<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;flex-wrap:wrap"><input id="i3Why" placeholder="Note (needed to send back)" style="' + IN + ';flex:1;min-width:160px">' + BT('#C40D14', 'Send back', 'i3Back') + BT('#1E8C50', '✓ Bill checked → Close', 'i3Close') + '</div>';
+      else if(s === 'billed') act = '<div style="margin-top:12px;color:#555;font-size:13px">Waiting for EA to check the bill.</div>';
+      else if(s === 'requested' && (r.byId === Mx.empId)) act = '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:14px"><span style="color:#555;font-size:13px">Waiting for EA / Quality / Director.</span>' + BT('#888', 'Cancel request', 'i3Cancel') + '</div>';
+      else if(s === 'approved') act = '<div style="margin-top:12px;color:#555;font-size:13px">Approved — waiting for the order.</div>';
+      else if(s === 'ordered' || s === 'received') act = '<div style="margin-top:12px;color:#555;font-size:13px">Ordered — ' + E(r.branch) + ' receives it and uploads the bill.</div>';
     }
-    function totals(){
-      var tot = 0; d.lines.forEach(function(l, i){ var r = rg(l.rid), rate = l.rate === '' && r ? N(r.ratePerPack) : N(l.rate), a = r ? N(l.packs) * rate * (1 + N(r.gst) / 100) : 0; tot += a;
-        var t = m.querySelector('#o_t' + i), am = m.querySelector('#o_a' + i); if(t) t.textContent = r ? N(l.packs) * tpp(r) : ''; if(am) am.textContent = r ? money(a) : ''; });
-      m.querySelector('#o_tot').textContent = 'Total with GST ' + money(tot);
-    }
-    draw();
-    m.querySelector('#o_add').onclick = function(){ d.lines.push({rid:'', packs:1, rate:''}); draw(); };
-    m.querySelector('#o_ok').onclick = function(){
-      d.vendor = m.querySelector('#o_v').value.trim(); d.deliverTo = m.querySelector('#o_to').value; d.billNo = m.querySelector('#o_b').value.trim();
-      var lines = d.lines.filter(function(l){ return l.rid && N(l.packs) > 0; }).map(function(l){ var r = rg(l.rid), rate = N(l.rate === '' ? r.ratePerPack : l.rate); return {rid:l.rid, packs:N(l.packs), tests:N(l.packs) * tpp(r), rate:rate, u:packWord(r)}; });
-      if(!d.vendor){ toast2('Type the vendor name.', true); return; } if(!lines.length){ toast2('Add at least one reagent.', true); return; }
-      var amount = Math.round(lines.reduce(function(s, l){ return s + l.packs * l.rate * (1 + N(rg(l.rid).gst) / 100); }, 0));
-      var o = {id:d.id, date:d.date, vendor:d.vendor, deliverTo:d.deliverTo, billNo:d.billNo, lines:lines, amount:amount};
-      closeM(true);
-      if(!ST.vendors.some(function(v){ return v.name.toLowerCase() === d.vendor.toLowerCase(); })) save('vendor', {id:uid('V'), name:d.vendor, phone:'', active:'yes'});
-      save('order', o, function(){ orderPopup(d); });
-      toast2('Order saved');
+    h += act + '<div style="margin-top:16px;border-top:1px solid #eee;padding-top:10px"><div style="font-size:11.5px;color:#888;font-weight:800;margin-bottom:6px">TIMELINE</div>' +
+      (r.events || []).map(function(e){ return '<div style="display:flex;gap:10px;font-size:13px;padding:3px 0"><span style="color:#888;white-space:nowrap;min-width:92px">' + fd(e.at) + '</span><span><b>' + E(e.by) + '</b> · ' + E(e.text) + '</span></div>'; }).join('') + '</div>';
+    UI.wire = function(m){
+      var why = function(){ return ($id('i3Why') || {}).value || ''; };
+      var b;
+      if((b = $id('i3App'))) b.onclick = function(){ var q = {}; m.querySelectorAll('[data-aq]').forEach(function(x){ q[x.getAttribute('data-aq')] = x.value; });
+        step('approve', {id:r.id, qty:q}, function(){ r.items.forEach(function(it, i){ it.appQty = q[i] === '' || q[i] == null ? it.qty : N(q[i]); }); r.status = 'approved'; r.approvedBy = Mx.name; ev(r, 'Approved'); }, function(ok){ if(ok) say('✓ ' + r.id + ' approved'); });
+        closeModal(); paint(); };
+      if((b = $id('i3Rej'))) b.onclick = function(){ var w = why().trim(); if(!w) return say('Write the reason for reject.', true);
+        step('reject', {id:r.id, reason:w}, function(){ r.status = 'rejected'; r.rejectReason = w; ev(r, 'Rejected — ' + w); }); closeModal(); paint(); };
+      var vs = $id('i3Ven'); if(vs) vs.onchange = function(){ var nw = vs.value === '__new'; m.querySelectorAll('.i3nv').forEach(function(x){ x.style.display = nw ? (x.tagName === 'DIV' ? 'flex' : '') : 'none'; }); if(nw) $id('i3NvName').focus(); };
+      if((b = $id('i3Ord'))) b.onclick = function(){
+        var vid = vs.value, nv = null, vname = '';
+        if(vid === '__new'){ nv = {name:$id('i3NvName').value.trim(), phone:$id('i3NvPh').value.trim(), gst:$id('i3NvGst').value.trim(), contact:$id('i3NvCp').value.trim()}; if(!nv.name) return say('Type the new vendor name.', true); vid = ''; vname = nv.name; }
+        else{ if(!vid) return say('Pick a vendor.', true); vname = ((ST.vendors || []).filter(function(v){ return v.id === vid; })[0] || {}).name || ''; }
+        var amt = N($id('i3Amt').value), exp = $id('i3Exp').value, note = $id('i3ONote').value;
+        step('order', {id:r.id, vendorId:vid, newVendor:nv, amount:amt, expected:exp, note:note}, function(){ r.status = 'ordered'; r.vendorName = vname; r.amount = amt; r.expected = exp; ev(r, 'Ordered from ' + vname); }, function(ok){ if(ok) say('✓ Ordered — ' + r.branch + ' will receive it'); });
+        closeModal(); paint(); };
+      if((b = $id('i3Rcv'))) b.onclick = function(){
+        var f = ($id('i3Bill').files || [])[0]; if(!f) return say('Add the bill photo or PDF.', true);
+        var lines = r.items.map(function(it, i){ return {got:(m.querySelector('[data-got="' + i + '"]') || {}).value, quality:(m.querySelector('[data-ql="' + i + '"]') || {}).value}; });
+        var bno = $id('i3BNo').value, bamt = $id('i3BAmt').value, b = $id('i3Rcv'); b.disabled = true; b.textContent = 'Uploading bill…';
+        readFile(f, function(bill){
+          if(!bill){ b = $id('i3Rcv') || b; b.disabled = false; b.textContent = 'Received → send bill to EA'; return say('Could not read that file.', true); }
+          step('receive', {id:r.id, lines:lines, bill:bill, billNo:bno, billAmt:bamt}, null, function(ok){ if(ok){ closeModal(); say('✓ Received — bill sent to EA'); } else if($id('i3Rcv')){ b = $id('i3Rcv'); b.disabled = false; b.textContent = 'Received → send bill to EA'; } });
+        });
+      };
+      if((b = $id('i3Close'))) b.onclick = function(){ step('close', {id:r.id, note:why()}, function(){ r.status = 'closed'; r.closedBy = Mx.name; ev(r, '✓ Bill checked — closed'); }, function(ok){ if(ok) say('✓ ' + r.id + ' closed'); }); closeModal(); paint(); };
+      if((b = $id('i3Back'))) b.onclick = function(){ var w = why().trim(); if(!w) return say('Write what the branch must fix.', true); step('sendback', {id:r.id, note:w}, function(){ r.status = 'received'; ev(r, 'Bill sent back to branch — ' + w); }); closeModal(); paint(); };
+      if((b = $id('i3Cancel'))) b.onclick = function(){ step('cancel', {id:r.id}, function(){ r.status = 'cancelled'; ev(r, 'Cancelled'); }); closeModal(); paint(); };
     };
+    modal(h);
+  }
+  /* photo → smaller JPEG (max 1600 px); PDF as it is */
+  function readFile(f, cb){
+    var fr = new FileReader();
+    fr.onerror = function(){ cb(null); };
+    if(/^image\//.test(f.type) && !/gif/.test(f.type)){
+      fr.onload = function(){ var img = new Image(); img.onload = function(){ var k = Math.min(1, 1600 / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); cb({mime:'image/jpeg', data:c.toDataURL('image/jpeg', 0.82).split(',')[1]}); }; img.onerror = function(){ cb({mime:f.type, data:String(fr.result).split(',')[1]}); }; img.src = fr.result; };
+    } else fr.onload = function(){ cb({mime:f.type || 'application/pdf', data:String(fr.result).split(',')[1]}); };
+    if(f.size > 8 * 1024 * 1024 && !/^image\//.test(f.type)){ say('File is too big (max 8 MB).', true); cb(null); return; }
+    fr.readAsDataURL(f);
   }
 
-  /* ================= TESTS DONE (upload) ================= */
-  function norm(s){ return String(s || '').toUpperCase().replace(/[^A-Z0-9]/g, ''); }
-  function nameMap(){
-    var m = {};
-    ST.tests.forEach(function(t){ [t.name].concat(String(t.aliases || '').split('|')).forEach(function(n){ var k = norm(n); if(k){ m[k] = t.id; if(/^S[A-Z]/.test(k) && !m[k.slice(1)]) m[k.slice(1)] = t.id; } }); });
-    return m;
+  /* ---------------- vendors (EA · Quality · Director) ---------------- */
+  function vendorsHtml(){
+    var q = UI.vq.trim().toLowerCase(), V = (ST.vendors || []).slice().sort(function(a, b){ return (b.active - a.active) || a.name.localeCompare(b.name); }).filter(function(v){ return !q || (v.name + ' ' + v.phone + ' ' + v.gst + ' ' + v.contact).toLowerCase().indexOf(q) >= 0; });
+    var cnt = {}, amt = {}, yr = today().slice(0, 4);
+    (ST.requests || []).forEach(function(r){ if(r.vendorId && String(r.orderedAt || r.at).slice(0, 4) === yr && ['ordered', 'received', 'billed', 'closed'].indexOf(r.status) >= 0){ cnt[r.vendorId] = (cnt[r.vendorId] || 0) + 1; amt[r.vendorId] = (amt[r.vendorId] || 0) + N(r.billAmt || r.amount); } });
+    return '<div style="display:flex;gap:8px;margin-bottom:10px"><input id="i3VQ" placeholder="Search vendor…" value="' + E(UI.vq) + '" style="' + IN + ';flex:1"><button class="btn" id="i3VenAdd" style="background:#E07814;color:#fff;border:0;border-radius:10px;padding:9px 14px;font-weight:800">+ Add vendor</button></div>' +
+      '<div class="card" style="padding:0;overflow:auto"><table class="i3t" style="width:100%;border-collapse:collapse;font-size:13.5px"><tr style="text-align:left;color:#888;font-size:11.5px">' + ['VENDOR', 'PHONE', 'GST', 'CONTACT', 'ORDERS ' + yr, ''].map(function(c){ return '<th style="padding:10px 12px">' + c + '</th>'; }).join('') + '</tr>' +
+      V.map(function(v){ return '<tr style="border-top:1px solid #eef0f4;' + (v.active ? '' : 'opacity:.45') + '"><td style="padding:9px 12px;font-weight:700">' + E(v.name) + (v.active ? '' : ' (hidden)') + '</td><td style="padding:9px 12px">' + E(v.phone || '—') + '</td><td style="padding:9px 12px">' + E(v.gst || '—') + '</td><td style="padding:9px 12px">' + E(v.contact || '—') + '</td>' +
+        '<td style="padding:9px 12px">' + (cnt[v.id] ? cnt[v.id] + ' · ' + rs(amt[v.id]) : '—') + '</td><td style="padding:9px 12px"><span data-i3ven="' + E(v.id) + '" style="cursor:pointer;color:#2F6FEA;font-weight:800">Edit</span></td></tr>'; }).join('') + '</table></div>' +
+      (V.length ? '' : '<div style="padding:16px;color:#888">No vendors yet — they are copied from the old system when inv3Setup runs.</div>');
   }
-  function findTest(name, map){ var k = norm(name); if(map[k]) return map[k]; if(/^S/.test(k) && map[k.slice(1)]) return map[k.slice(1)]; if(/^SERUM/.test(k) && map[k.slice(5)]) return map[k.slice(5)]; return ''; }
-  function expand(tid, count, acc, depth){
-    var t = ST.tests.filter(function(x){ return x.id === tid; })[0]; if(!t || depth > 4) return;
-    (t.reagents || []).forEach(function(x){ if(x.rid) acc[x.rid] = (acc[x.rid] || 0) + count * (N(x.per) || 1); });
-    (t.children || []).forEach(function(c){ expand(c, count, acc, depth + 1); });
-  }
-  function periods(month){ return weeks(month).map(function(w){ return {k:month + '-' + w.k, label:w.label + ' · ' + w.days, end:w.to}; }).concat([{k:month, label:'Whole month', end:weeks(month).slice(-1)[0].to}]); }
-  function pTests(b){
-    var M = me(), month = UI.month, PR = periods(month), t = today();
-    if(!UI.period || UI.period.indexOf(month) !== 0) UI.period = (PR.filter(function(p){ return p.end >= t; })[0] || PR[PR.length - 2] || PR[0]).k;
-    var up = UI.up, past = ST.uploads.filter(function(u){ return (M.all || u.place === M.branch) && u.status === 'active'; }).sort(function(a, b){ return a.at < b.at ? 1 : -1; }).slice(0, 15);
-    b.innerHTML = '<div class="i2-c"><h3>Upload tests done</h3><div class="i2-top">' + placeSel('i2Place') + '<input class="in" type="month" id="i2Month" value="' + month + '" style="max-width:170px">' +
-      '<select class="in" id="i2Per" style="max-width:210px">' + PR.map(function(p){ return '<option value="' + p.k + '"' + (p.k === UI.period ? ' selected' : '') + '>' + p.label + '</option>'; }).join('') + '</select>' +
-      (ST.uploads.some(function(u){ return u.place === UI.place && u.period === UI.period && u.status === 'active'; }) ? '<span class="i2-p p-a">Already uploaded — a new file replaces it</span>' : '') + '</div>' +
-      '<label class="i2-drop" for="i2File">⬆ Choose or drop the Excel / CSV from the lab software<small>Test name + count columns are found by their heading · a patient-wise list also works (rows are counted)</small></label><input type="file" id="i2File" accept=".xlsx,.xls,.csv" hidden>' +
-      '<div class="i2-mut">No file? <a href="javascript:void(0)" id="i2Manual">Type the counts by hand</a></div></div>' +
-      (up ? upPreview(up) : '') +
-      '<div class="i2-c"><h3>Last uploads</h3>' + (past.length ? past.map(function(u){ return '<div class="i2-li"><div class="m"><b>' + E(pname(u.place)) + ' · ' + E(u.period) + '</b><small>' + E(u.file || 'typed by hand') + ' · ' + (u.counts || []).length + ' tests · ' + (u.deduct || []).length + ' reagents · by ' + E(u.by || '') + '</small></div><button class="btn ghost sm" data-undo="' + E(u.id) + '">Undo</button></div>'; }).join('') : '<div class="i2-mut">No uploads yet.</div>') + '</div>';
-    bindTop(b, pTests);
-    $id('i2Per').onchange = function(){ UI.period = this.value; pTests(b); };
-    var f = $id('i2File'), drop = b.querySelector('.i2-drop');
-    f.onchange = function(){ if(f.files[0]) readFile(f.files[0], b); };
-    drop.ondragover = function(e){ e.preventDefault(); }; drop.ondrop = function(e){ e.preventDefault(); if(e.dataTransfer.files[0]) readFile(e.dataTransfer.files[0], b); };
-    $id('i2Manual').onclick = function(){ UI.up = {file:'', rows:[{name:'', count:0, tid:''}], manual:true}; pTests(b); };
-    b.querySelectorAll('[data-undo]').forEach(function(e){ e.onclick = function(){ var m = modal('Undo this upload?', 'The tests of this upload go back into stock.', '<button class="btn ghost" data-x>No</button><button class="btn" id="i2UndoOk">Undo upload</button>');
-      m.querySelector('#i2UndoOk').onclick = function(){ closeM(true); save('undoUpload', {id:e.getAttribute('data-undo')}); toast2('Upload undone'); }; }; });
-    if(up) bindPreview(b);
-  }
-  function readFile(file, b){
-    var name = file.name, isCsv = /\.csv$/i.test(name);
-    var go = function(rows){ UI.up = parseRows(rows, name); pTests(b); };
-    if(isCsv){ var fr = new FileReader(); fr.onload = function(){ go(String(fr.result).split(/\r?\n/).map(function(l){ return l.split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/).map(function(c){ return c.replace(/^"|"$/g, '').trim(); }); })); }; fr.readAsText(file); return; }
-    var load = window.XLSX ? Promise.resolve() : new Promise(function(res, rej){ var s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js'; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
-    toast2('Reading the file…');
-    load.then(function(){ var fr = new FileReader(); fr.onload = function(){ try{ var wb = XLSX.read(new Uint8Array(fr.result), {type:'array'}); go(XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], {header:1, defval:''})); }catch(e){ toast2('Could not read this file: ' + e.message, true); } }; fr.readAsArrayBuffer(file); })
-      .catch(function(){ toast2('Could not load the Excel reader — save the file as CSV and try again.', true); });
-  }
-  function parseRows(rows, file){
-    var hr = -1, nc = -1, cc = -1;
-    for(var i = 0; i < Math.min(rows.length, 20) && hr < 0; i++){
-      var r = rows[i] || [];
-      r.forEach(function(c, k){ var s = String(c).toLowerCase(); if(nc < 0 && /test|investigation|parameter|service|particular/.test(s)) nc = k; });
-      if(nc >= 0){ hr = i; r.forEach(function(c, k){ var s = String(c).toLowerCase(); if(k !== nc && cc < 0 && /count|qty|quantity|total|nos|no\.? of|number/.test(s)) cc = k; }); }
-    }
-    if(hr < 0){ hr = -1; nc = 0; cc = (rows[0] || []).length > 1 && !isNaN(Number(rows[0][1])) ? 1 : -1; }
-    var by = {}, order = [];
-    rows.slice(hr + 1).forEach(function(r){ var nm = String((r || [])[nc] || '').trim(); if(!nm) return; var c = cc >= 0 ? N(String(r[cc]).replace(/,/g, '')) : 1; if(!c) return; if(by[nm] == null){ by[nm] = 0; order.push(nm); } by[nm] += c; });
-    var map = nameMap();
-    return {file:file, rows:order.map(function(nm){ return {name:nm, count:by[nm], tid:findTest(nm, map), known:!!findTest(nm, map)}; })};
-  }
-  function upDeduct(up){ var acc = {}; up.rows.forEach(function(r){ if(r.tid && r.tid !== 'skip' && N(r.count) > 0) expand(r.tid, N(r.count), acc, 0); }); return acc; }
-  function upPreview(up){
-    var acc = upDeduct(up), T = ST.tests.slice().sort(function(a, b){ return a.name < b.name ? -1 : 1; });
-    var opts = function(sel){ return '<option value="">— pick the test —</option><option value="skip"' + (sel === 'skip' ? ' selected' : '') + '>Skip (no reagent)</option>' + T.map(function(t){ return '<option value="' + E(t.id) + '"' + (t.id === sel ? ' selected' : '') + '>' + E(t.name) + ((t.children || []).length ? ' (package)' : '') + '</option>'; }).join(''); };
-    var miss = up.rows.filter(function(r){ return !r.tid; }).length;
-    return '<div class="i2-g2"><div class="i2-c"><h3>' + (up.manual ? 'Type the counts' : 'Match the names · ' + E(up.file)) + (miss ? ' <span class="i2-p p-a">' + miss + ' to pick</span>' : ' <span class="i2-p p-g">all matched</span>') + '</h3><div class="i2-tw"><table class="i2-tb"><tr><th class="l">' + (up.manual ? 'Test' : 'Name in file') + '</th>' + (up.manual ? '' : '<th class="l">Test in MIS</th>') + '<th>Count</th><th></th></tr>' +
-      up.rows.map(function(r, i){
-        var t = ST.tests.filter(function(x){ return x.id === r.tid; })[0];
-        return '<tr>' + (up.manual ? '' : '<td class="l">' + E(r.name) + '</td>') + '<td class="l"><select class="in" data-keep="1" data-ut="' + i + '">' + opts(r.tid) + '</select></td><td><input type="number" min="0" data-keep="1" data-uc="' + i + '" value="' + E(r.count) + '"></td><td>' +
-          (r.tid === 'skip' ? '<span class="i2-p p-n">skipped</span>' : !r.tid ? '<span class="i2-p p-a">new — pick once</span>' : t && (t.children || []).length ? '<span class="i2-p p-b">package</span>' : r.known ? '<span class="i2-p p-g">matched</span>' : '<span class="i2-p p-b">will remember</span>') + '</td></tr>'; }).join('') +
-      '</table></div>' + (up.manual ? '<button class="btn ghost sm" id="i2AddRow" style="margin-top:8px">+ Add test</button>' : '') + '</div>' +
-      '<div class="i2-c"><h3>Preview — what goes out of stock at ' + E(pname(UI.place)) + '</h3><div class="i2-tw"><table class="i2-tb"><tr><th class="l">Reagent</th><th>From tests</th><th>Stock now</th><th>After</th></tr>' +
-      '<tbody id="i2UpPrev">' + prevRows(up) + '</tbody>' +
-      '</table></div><div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap"><button class="btn" id="i2UpSave">Save — take out of stock</button><button class="btn ghost" id="i2UpCancel">Cancel</button></div></div></div>';
-  }
-  function prevRows(up){
-    var acc = upDeduct(up);
-    return (Object.keys(acc).length ? Object.keys(acc).map(function(rid){ var r = rg(rid), s = stockAt(UI.place, rid), a = s - acc[rid]; return '<tr><td class="l">' + E(r ? r.name : rid) + '</td><td class="i2-minus">−' + R1(acc[rid]) + '</td><td>' + R1(s) + '</td><td class="c-' + (r ? level(UI.place, r, a) : 'w') + '">' + R1(a) + '</td></tr>'; }).join('')
-        : '<tr><td colspan="4" class="i2-mut">Nothing to take out yet — match the tests (and give each test its reagents in the Tests tab).</td></tr>');
-  }
-  function bindPreview(b){
-    var up = UI.up;
-    b.querySelectorAll('[data-ut]').forEach(function(s){ s.onchange = function(){ up.rows[+s.getAttribute('data-ut')].tid = s.value; setTimeout(function(){ pTests(b); }, 0); }; });
-    b.querySelectorAll('[data-uc]').forEach(function(s){ s.oninput = function(){ up.rows[+s.getAttribute('data-uc')].count = N(s.value); var pv = $id('i2UpPrev'); if(pv) pv.innerHTML = prevRows(up); }; });
-    var ar = $id('i2AddRow'); if(ar) ar.onclick = function(){ up.rows.push({name:'', count:0, tid:''}); pTests(b); };
-    $id('i2UpCancel').onclick = function(){ UI.up = null; pTests(b); };
-    $id('i2UpSave').onclick = function(){
-      var miss = up.rows.filter(function(r){ return !r.tid && N(r.count) > 0; });
-      if(miss.length){ toast2('Pick the test for: ' + miss.slice(0, 3).map(function(r){ return r.name || 'row'; }).join(', '), true); return; }
-      var acc = upDeduct(up), deduct = Object.keys(acc).map(function(rid){ return {rid:rid, tests:Math.round(acc[rid] * 100) / 100}; });
-      var per = periods(UI.month).filter(function(p){ return p.k === UI.period; })[0], date = per.end > today() ? today() : per.end;
-      if(!up.manual) up.rows.forEach(function(r){ if(r.tid && r.tid !== 'skip' && !r.known && r.name){ save('alias', {testId:r.tid, alias:r.name}); } });
-      var d = {id:uid('UP'), place:UI.place, period:UI.period, date:date, file:up.file || '', counts:up.rows.filter(function(r){ return r.tid && r.tid !== 'skip'; }).map(function(r){ return {name:r.name, tid:r.tid, count:N(r.count)}; }), deduct:deduct};
-      var keep = up; UI.up = null;
-      save('upload', d, function(){ UI.tab = 'tests'; UI.up = keep; render(); });
-      toast2('Saved — ' + deduct.length + ' reagents taken out of stock');
+  function vendorForm(id){
+    var v = id ? (ST.vendors || []).filter(function(x){ return x.id === id; })[0] : {name:'', phone:'', gst:'', contact:'', address:'', active:true}; if(!v) return;
+    UI.wire = function(){
+      $id('i3VSave').onclick = function(){ var d = {name:$id('i3VN').value.trim(), phone:$id('i3VP').value.trim(), gst:$id('i3VG').value.trim(), contact:$id('i3VC').value.trim(), address:$id('i3VA').value.trim()};
+        if(!d.name) return say('Vendor name is needed.', true);
+        if(id){ d.id = id; d.active = $id('i3VAct').checked; } closeModal();
+        step(id ? 'vendorEdit' : 'vendorAdd', d, function(){ if(id) Object.assign(v, d); }, function(ok){ if(ok) say('✓ Vendor saved'); }); };
     };
+    modal(head(id ? 'Edit vendor' : 'Add vendor', '') + '<div style="display:grid;grid-template-columns:110px 1fr;gap:8px;align-items:center;margin-top:12px;font-size:13px">' +
+      '<span>Name</span><input id="i3VN" value="' + E(v.name) + '" style="' + IN + '"><span>Phone</span><input id="i3VP" value="' + E(v.phone) + '" style="' + IN + '"><span>GST no</span><input id="i3VG" value="' + E(v.gst) + '" style="' + IN + '">' +
+      '<span>Contact person</span><input id="i3VC" value="' + E(v.contact) + '" style="' + IN + '"><span>Address</span><input id="i3VA" value="' + E(v.address) + '" style="' + IN + '">' +
+      (id ? '<span>Show in list</span><label><input type="checkbox" id="i3VAct"' + (v.active ? ' checked' : '') + '> active (untick = hide old vendor)</label>' : '') + '</div>' +
+      '<div style="display:flex;justify-content:flex-end;margin-top:14px">' + BT('#E07814', 'Save vendor', 'i3VSave') + '</div>');
   }
 
-  /* ================= MONTHLY AUDIT ================= */
-  function pAudit(b){
-    var R = reagentsOf(), done = ST.audits.filter(function(a){ return a.place === UI.place && a.month === UI.month; });
-    b.innerHTML = '<div class="i2-c"><h3>Monthly physical audit</h3><div class="i2-top">' + placeSel('i2Place', true) + deptSel('i2Dept') + '<input class="in" type="month" id="i2Month" value="' + UI.month + '" style="max-width:170px">' +
-      (done.length ? '<span class="i2-p p-g">Audit saved ' + done.length + '×  this month</span>' : '') + '<span class="i2-mut">All in tests · damaged = tests lost (e.g. 1 damaged kit of 100 = 100)</span></div>' +
-      '<div class="i2-tw"><table class="i2-tb" id="i2Aud"><tr><th class="l">Reagent</th><th>System says</th><th>Repeat tests</th><th>QC tests</th><th>Damaged</th><th>Counted on shelf</th><th>Difference</th></tr>' +
-      (R.length ? R.map(function(r){ var s = stockAt(UI.place, r.id); return '<tr data-r="' + r.id + '" data-s="' + s + '"><td class="l"><b>' + E(r.name) + '</b><span class="k">' + E(uLabel(r)) + '</span></td><td>' + R1(s) + '</td>' +
-        '<td><input class="w2" type="number" min="0" data-keep="1" data-a="repeat"></td><td><input class="w2" type="number" min="0" data-keep="1" data-a="qc"></td><td><input class="w2" type="number" min="0" data-keep="1" data-a="damaged"></td><td><input type="number" min="0" data-keep="1" data-a="counted" placeholder="count"></td><td class="df">—</td></tr>'; }).join('')
-        : '<tr><td colspan="7" class="i2-mut">No reagents yet.</td></tr>') + '</table></div>' +
-      '<div style="margin-top:10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn" id="i2AudSave">Save audit</button><span class="i2-mut">Counted = new stock. Leave “counted” empty to only take out repeat / QC / damaged.</span></div></div>';
-    bindTop(b, pAudit);
-    var calc = function(tr){ var g = function(k){ return tr.querySelector('[data-a="' + k + '"]').value; }, s = N(tr.getAttribute('data-s')), c = g('counted'), cell = tr.querySelector('.df');
-      if(c === ''){ cell.textContent = (N(g('repeat')) + N(g('qc')) + N(g('damaged'))) ? '−' + (N(g('repeat')) + N(g('qc')) + N(g('damaged'))) : '—'; cell.style.color = ''; return; }
-      var diff = N(c) - (s - N(g('repeat')) - N(g('qc')) - N(g('damaged'))); cell.textContent = (diff > 0 ? '+' : '') + R1(diff); cell.style.color = diff < 0 ? '#DA1017' : diff > 0 ? '#14804a' : ''; };
-    b.querySelectorAll('#i2Aud tr[data-r] input').forEach(function(inp){ inp.oninput = function(){ calc(inp.closest('tr')); }; });
-    $id('i2AudSave').onclick = function(){
-      var lines = []; b.querySelectorAll('#i2Aud tr[data-r]').forEach(function(tr){ var g = function(k){ return tr.querySelector('[data-a="' + k + '"]').value; };
-        if(g('repeat') === '' && g('qc') === '' && g('damaged') === '' && g('counted') === '') return;
-        lines.push({rid:tr.getAttribute('data-r'), system:N(tr.getAttribute('data-s')), repeat:N(g('repeat')), qc:N(g('qc')), damaged:N(g('damaged')), counted:g('counted')}); });
-      if(!lines.length){ toast2('Type at least one number.', true); return; }
-      b.querySelectorAll('#i2Aud input').forEach(function(i){ i.removeAttribute('data-keep'); });
-      save('audit', {id:uid('AU'), place:UI.place, month:UI.month, lines:lines}); toast2('Audit saved — stock updated');
-    };
+  /* ---------------- Excel (CSV) ---------------- */
+  function csv(){
+    var q = function(v){ v = String(v == null ? '' : v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; }, L = ['Request,Branch,Requested by,Requested at,Urgency,Needed by,Item,Asked,Approved,Unit,Got,Quality,Status,Vendor,Order amount,Expected,Bill no,Bill amount,Bill link,Last step'];
+    rowsFor(UI.tab === 'vendors' ? 'all' : UI.tab).forEach(function(r){ var e = (r.events || [])[r.events.length - 1] || {};
+      (r.items.length ? r.items : [{}]).forEach(function(it){ L.push([r.id, r.branch, r.byName, r.at, r.urgency, r.needBy, it.name, it.qty, it.appQty, it.unit, it.gotQty, it.quality ? QUAL[it.quality] : '', (STAT[r.status] || [r.status])[0], r.vendorName, r.amount, r.expected, r.billNo, r.billAmt, r.billUrl, (e.at || '') + ' ' + (e.by || '') + ' ' + (e.text || '')].map(q).join(',')); }); });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + L.join('\n')], {type:'text/csv'})); a.download = 'Nakoda Inventory requests ' + today() + '.csv'; document.body.appendChild(a); a.click(); a.remove();
   }
 
-  /* ================= REAGENTS ================= */
-  function pReagents(b){
-    var M = me(), q = UI.q.toLowerCase(), R = reagentsOf().filter(function(r){ return !q || (r.name + ' ' + r.company).toLowerCase().indexOf(q) >= 0; });
-    b.innerHTML = '<div class="i2-top">' + deptSel('i2Dept') + '<input class="in" id="i2Q" data-keep="1" placeholder="Search reagent / company…" value="' + E(UI.q) + '" style="max-width:240px">' +
-      (M.admin || M.qc ? '<button class="btn" id="i2AddR">+ Add reagent</button><button class="btn ghost" id="i2Open">Opening stock</button>' : '') + '</div>' +
-      '<div class="i2-c" style="padding:0"><div class="i2-tw"><table class="i2-tb"><tr><th class="l">Reagent</th><th>Department</th><th>Company</th><th>Counted</th><th>Pack</th><th>Tests / pack</th><th>Sent as</th><th>Pack price + GST</th><th>Cost / test</th><th>Branch price</th><th>Min order</th><th>MAX</th></tr>' +
-      (R.length ? R.map(function(r){ return '<tr class="' + (M.admin ? 'cl' : '') + '" data-ed="' + r.id + '" style="cursor:' + (M.admin ? 'pointer' : 'default') + '"><td class="l"><b>' + E(r.name) + '</b></td><td>' + E(r.dept) + '</td><td>' + E(r.company) + '</td><td><span class="i2-p ' + ({test:'p-b', ml:'p-g', kit:'p-a', strip:'p-b'}[r.kind] || 'p-n') + '">' + E(KIND[r.kind] || '') + '</span></td><td>' + E(r.packName) + '</td><td>' + tpp(r) + '</td><td>' + (per(r) > 1 ? per(r) + ' ' + E(pl_(uWord(r), per(r))) + ' / ' + E(packWord(r)) : 'whole ' + E(packWord(r))) + '</td><td>' + money2(packCost(r)) + '</td><td>' + money2(testCost(r)) + '</td><td>' + money2(packCost(r) * (1 + N(ST.markup || 0.1))) + '</td><td>' + N(r.minOrder) + '</td><td>' + N(r.max) + '</td></tr>'; }).join('')
-        : '<tr><td colspan="12" class="i2-mut">No reagents yet. Click “+ Add reagent”.</td></tr>') + '</table></div></div>';
-    bindTop(b, pReagents);
-    var qi = $id('i2Q'); qi.oninput = function(){ UI.q = qi.value; clearTimeout(qi._t); qi._t = setTimeout(function(){ qi.removeAttribute('data-keep'); pReagents(b); var n = $id('i2Q'); n.focus(); n.setSelectionRange(n.value.length, n.value.length); }, 250); };
-    if(M.admin || M.qc){ $id('i2AddR').onclick = function(){ reagentPopup(); }; $id('i2Open').onclick = function(){ openingPopup(); };
-      b.querySelectorAll('[data-ed]').forEach(function(tr){ tr.onclick = function(){ reagentPopup(JSON.parse(JSON.stringify(rg(tr.getAttribute('data-ed'))))); }; }); }
-  }
-  function reagentPopup(pre){
-    var d = pre || {id:uid('RG'), name:'', dept:UI.dept || '', company:'', kind:'ml', packName:'', mlPerPack:'', testsPerMl:'', testsPerPack:'', ratePerPack:'', gst:5, minOrder:'', max:'', active:'yes'};
-    if(typeof d.bottles === 'string'){ try{ d.bottles = JSON.parse(d.bottles || '[]'); }catch(e){ d.bottles = []; } }
-    d.bottles = d.bottles || []; d.sendAs = d.sendAs || 'kit'; d.perKit = d.perKit || 1;
-    var m = modal(pre ? 'Edit reagent' : 'Add reagent',
-      '<div class="i2-g3"><div class="i2-f"><label>Reagent name</label><input class="in" id="r_name" value="' + E(d.name) + '" placeholder="e.g. Creatinine"></div>' +
-      '<div class="i2-f"><label>Department</label><input class="in" id="r_dept" list="r_dl" value="' + E(d.dept) + '" placeholder="Biochemistry"><datalist id="r_dl">' + depts().map(function(x){ return '<option value="' + E(x) + '">'; }).join('') + '</datalist></div>' +
-      '<div class="i2-f"><label>Company</label><input class="in" id="r_co" value="' + E(d.company) + '" placeholder="Mindray"></div></div>' +
-      '<div class="i2-f"><label>How is it bought and counted?</label><div class="i2-seg" id="r_kind">' + Object.keys(KIND).map(function(k){ return '<span data-k="' + k + '"' + (d.kind === k ? ' class="on"' : '') + '>' + KIND[k] + '</span>'; }).join('') + '</div></div>' +
-      '<div id="r_kbox"></div><div id="r_bot"></div><div id="r_send"></div><div class="i2-conv" id="r_conv"></div>' +
-      '<div class="i2-g3"><div class="i2-f"><label>GST %</label><input class="in" type="number" id="r_gst" value="' + E(d.gst) + '"></div><div class="i2-f"><label>Minimum order (tests) — red below</label><input class="in" type="number" id="r_min" value="' + E(d.minOrder) + '"></div><div class="i2-f"><label>MAX stock (tests) — weekly send fills up to</label><input class="in" type="number" id="r_max" value="' + E(d.max) + '"></div></div>',
-      (pre ? '<button class="btn ghost" id="r_del" style="margin-right:auto">Remove</button>' : '') + '<button class="btn ghost" data-x>Cancel</button><button class="btn" id="r_ok">Save reagent</button>', true);
-    function kbox(){
-      var k = d.kind, h = '';
-      if(k === 'ml') h = '<div class="i2-g3"><div class="i2-f"><label>Pack bought (name)</label><input class="in" id="r_pn" value="' + E(d.packName || '') + '" placeholder="Bottle 30 ml"></div><div class="i2-f"><label>ml in one pack</label><input class="in" type="number" step="any" id="r_ml" value="' + E(d.mlPerPack) + '"></div><div class="i2-f"><label>Tests from 1 ml</label><input class="in" type="number" step="any" id="r_tml" value="' + E(d.testsPerMl) + '"></div></div><div class="i2-g3"><div class="i2-f"><label>Rate per ml (₹, before GST)</label><input class="in" type="number" step="any" id="r_rml" value="' + E(d.mlPerPack && d.ratePerPack ? R1(N(d.ratePerPack) / N(d.mlPerPack) * 100) / 100 : '') + '"></div></div>';
-      else if(k === 'test') h = '<div class="i2-g3"><div class="i2-f"><label>Piece name</label><input class="in" id="r_pn" value="' + E(d.packName || '') + '" placeholder="Cartridge"></div><div class="i2-f"><label>Rate per piece (₹, before GST)</label><input class="in" type="number" step="any" id="r_rate" value="' + E(d.ratePerPack) + '"></div></div>';
-      else h = '<div class="i2-g3"><div class="i2-f"><label>Pack name</label><input class="in" id="r_pn" value="' + E(d.packName || '') + '" placeholder="' + (k === 'kit' ? 'Kit of 100' : 'Box of 100 strips') + '"></div><div class="i2-f"><label>Tests from ONE ' + packWord(d) + ' (kit insert)</label><input class="in" type="number" step="any" id="r_tp" value="' + E(d.testsPerPack) + '"></div><div class="i2-f"><label>Rate per ' + packWord(d) + ' (₹, before GST)</label><input class="in" type="number" step="any" id="r_rate" value="' + E(d.ratePerPack) + '"></div></div>';
-      m.querySelector('#r_kbox').innerHTML = h;
-      m.querySelectorAll('#r_kbox input, #r_gst').forEach(function(i){ i.oninput = conv; });
-      bot(); send(); conv();
-    }
-    /* v497: bottles inside one kit (information) */
-    function bot(){
-      var box = m.querySelector('#r_bot');
-      if(d.kind === 'test'){ box.innerHTML = ''; return; }
-      if(!d.bottles.length) d.bottles = [];
-      var tot = d.bottles.reduce(function(a, x){ return a + N(x.count) * N(x.ml); }, 0);
-      box.innerHTML = '<div class="i2-f"><label>Inside one ' + E(packWord(d)) + ' (bottles — for your information, the ' + E(packWord(d)) + ' is still ONE item)</label>' +
-        '<table class="i2-tb"><tr><th class="l">Bottle</th><th>How many</th><th>ml each</th><th>= ml</th><th></th></tr>' +
-        d.bottles.map(function(x, i){ return '<tr><td class="l"><input class="in" style="width:100%;text-align:left" data-b="' + i + '|name" value="' + E(x.name) + '" placeholder="R1"></td><td><input type="number" min="0" data-b="' + i + '|count" value="' + E(x.count) + '"></td><td><input type="number" min="0" step="any" data-b="' + i + '|ml" value="' + E(x.ml) + '"></td><td id="r_bm' + i + '">' + R1(N(x.count) * N(x.ml)) + '</td><td><button class="i2-x" data-brm="' + i + '">✕</button></td></tr>'; }).join('') +
-        '<tr><td class="l" colspan="3"><a href="javascript:void(0)" id="r_badd">+ Add bottle</a></td><td><b id="r_btot">' + (tot ? R1(tot) + ' ml' : '') + '</b></td><td></td></tr></table></div>';
-      box.querySelectorAll('[data-b]').forEach(function(el){ el.oninput = function(){ var p = el.getAttribute('data-b').split('|'); d.bottles[+p[0]][p[1]] = el.value;
-        var x = d.bottles[+p[0]], c = m.querySelector('#r_bm' + p[0]); if(c) c.textContent = R1(N(x.count) * N(x.ml));
-        var t2 = d.bottles.reduce(function(a, y){ return a + N(y.count) * N(y.ml); }, 0); m.querySelector('#r_btot').textContent = t2 ? R1(t2) + ' ml' : ''; conv(); }; });
-      box.querySelectorAll('[data-brm]').forEach(function(el){ el.onclick = function(){ d.bottles.splice(+el.getAttribute('data-brm'), 1); bot(); conv(); }; });
-      m.querySelector('#r_badd').onclick = function(){ d.bottles.push({name:'R' + (d.bottles.length + 1), count:1, ml:''}); bot(); };
-    }
-    /* v497: how it is sent to branches */
-    function send(){
-      var box = m.querySelector('#r_send');
-      if(d.kind === 'test'){ d.sendAs = 'kit'; d.perKit = 1; box.innerHTML = ''; return; }
-      box.innerHTML = '<div class="i2-c" style="background:#f7f9fe;border-color:#dfe5f2;margin-bottom:10px"><b style="color:#2563c9;font-size:13px">How it is sent to branches</b>' +
-        '<div class="i2-g3" style="margin-top:8px"><div class="i2-f"><label>Sent to branches as</label><div class="i2-seg" id="r_sa">' + [['kit','Whole ' + packWord(d)],['bottle','Bottle'],['set','Set']].map(function(x){ return '<span data-s="' + x[0] + '"' + (d.sendAs === x[0] ? ' class="on"' : '') + '>' + E(x[1]) + '</span>'; }).join('') + '</div></div>' +
-        '<div class="i2-f"><label>How many in one ' + E(packWord(d)) + '</label><input class="in" type="number" min="1" id="r_pk" value="' + E(d.sendAs === 'kit' ? 1 : d.perKit) + '"' + (d.sendAs === 'kit' ? ' disabled' : '') + '></div></div>' +
-        '<div class="i2-mut">e.g. 1 kit = 4 bottles → choose “Bottle”, 4: QC buys 1 kit, Udhana sends 1 bottle to each branch.</div></div>';
-      box.querySelectorAll('#r_sa span').forEach(function(x){ x.onclick = function(){ d.sendAs = x.getAttribute('data-s'); if(d.sendAs === 'kit') d.perKit = 1; else if(N(d.perKit) < 2){ var bc = d.bottles.reduce(function(a, y){ return a + N(y.count); }, 0); d.perKit = bc > 1 ? bc : 2; } send(); conv(); }; });
-      var pk = m.querySelector('#r_pk'); pk.oninput = function(){ d.perKit = Math.max(1, Math.floor(N(pk.value)) || 1); conv(); };
-    }
-    function read(){
-      var v = function(id){ var e = m.querySelector('#' + id); return e ? e.value : ''; };
-      d.name = v('r_name').trim(); d.dept = v('r_dept').trim(); d.company = v('r_co').trim(); d.gst = v('r_gst'); d.minOrder = v('r_min'); d.max = v('r_max'); d.packName = v('r_pn');
-      if(d.sendAs === 'kit') d.perKit = 1;
-      if(d.kind === 'ml'){ d.mlPerPack = v('r_ml'); d.testsPerMl = v('r_tml'); d.testsPerPack = String(R1(N(d.mlPerPack) * N(d.testsPerMl))); d.ratePerPack = String(Math.round(N(v('r_rml')) * N(d.mlPerPack) * 100) / 100); }
-      else if(d.kind === 'test'){ d.testsPerPack = '1'; d.ratePerPack = v('r_rate'); d.mlPerPack = ''; d.testsPerMl = ''; }
-      else { d.testsPerPack = v('r_tp'); d.ratePerPack = v('r_rate'); d.mlPerPack = ''; d.testsPerMl = ''; }
-    }
-    function conv(){
-      read(); var t = N(d.testsPerPack), rate = N(d.ratePerPack), g = N(d.gst), c = t ? rate / t : 0, P = d.sendAs === 'kit' ? 1 : Math.max(1, N(d.perKit) || 1), mk = 1 + N(ST.markup || 0.1);
-      var bt = (d.bottles || []).filter(function(x){ return N(x.count) && N(x.ml); }), bml = bt.reduce(function(a, x){ return a + N(x.count) * N(x.ml); }, 0);
-      var head = bt.length ? '1 ' + packWord(d) + ' = ' + bt.map(function(x){ return E(x.name || 'bottle') + ' ' + N(x.count) + '×' + N(x.ml) + ' ml'; }).join(' + ') + ' = <b>' + R1(bml) + ' ml</b> → ' : '';
-      var unit = P > 1 ? '<br>1 ' + packWord(d) + ' = ' + P + ' ' + pl_(d.sendAs, P) + ' · 1 ' + d.sendAs + ' = <b>' + R1(t / P) + ' tests</b> · ' + money2(rate * (1 + g / 100) / P) + ' · branch price <b>' + money2(rate * (1 + g / 100) / P * mk) + ' per ' + d.sendAs + '</b>' : '';
-      if(t && head){ m.querySelector('#r_conv').innerHTML = head + '<b style="font-size:16px">' + t + ' tests</b><br>' + packWord(d) + ' with GST ' + g + '% = <b>' + money2(rate * (1 + g / 100)) + '</b> · per test = <b>' + money2(c * (1 + g / 100)) + '</b> · branch price (+' + Math.round((mk - 1) * 100) + '%) = <b>' + money2(rate * (1 + g / 100) * mk) + ' per ' + packWord(d) + '</b>' + unit; return; }
-      m.querySelector('#r_conv').innerHTML = !t ? '<span class="i2-mut">Fill the pack details — the tests per pack are worked out here.</span>' :
-        (d.kind === 'ml' ? '1 pack = ' + N(d.mlPerPack) + ' ml × ' + N(d.testsPerMl) + ' = ' : '1 ' + (d.kind === 'test' ? 'piece' : 'pack') + ' = ') + '<b>' + t + ' tests</b> · cost per test ' + money2(c) + ' + GST ' + g + '% = <b>' + money2(c * (1 + g / 100)) + '</b> · pack price with GST <b>' + money2(rate * (1 + g / 100)) + '</b> · branch price (+' + Math.round(N(ST.markup || 0.1) * 100) + '%) <b>' + money2(rate * (1 + g / 100) * (1 + N(ST.markup || 0.1))) + '</b>';
-    }
-    var conv0 = conv; conv = function(){ conv0(); var P = d.sendAs === 'kit' ? 1 : Math.max(1, N(d.perKit) || 1), t = N(d.testsPerPack), g = N(d.gst), rate = N(d.ratePerPack), c = m.querySelector('#r_conv');
-      if(P > 1 && t && c.innerHTML.indexOf('per ' + d.sendAs) < 0) c.innerHTML += '<br>1 ' + packWord(d) + ' = ' + P + ' ' + pl_(d.sendAs, P) + ' · 1 ' + d.sendAs + ' = <b>' + R1(t / P) + ' tests</b> · branch price <b>' + money2(rate * (1 + g / 100) / P * (1 + N(ST.markup || 0.1))) + ' per ' + d.sendAs + '</b>'; };
-    m.querySelectorAll('#r_kind span').forEach(function(s){ s.onclick = function(){ read(); d.kind = s.getAttribute('data-k'); m.querySelectorAll('#r_kind span').forEach(function(z){ z.classList.toggle('on', z === s); }); kbox(); }; });
-    kbox();
-    m.querySelector('#r_ok').onclick = function(){ read();
-      if(!d.name){ toast2('Type the reagent name.', true); return; } if(!N(d.testsPerPack)){ toast2('Fill how many tests one pack gives.', true); return; }
-      var copy = JSON.parse(JSON.stringify(d)); closeM(true); save('reagent', copy, function(){ UI.tab = 'reagents'; render(); reagentPopup(copy); }); toast2('Reagent saved'); };
-    var del = m.querySelector('#r_del'); if(del) del.onclick = function(){ read(); var c = JSON.parse(JSON.stringify(d)); c.active = 'no'; closeM(true); save('reagent', c); toast2('Reagent removed'); };
-  }
-  function openingPopup(){
-    var R = ST.reagents.slice().sort(function(a, b){ return a.name < b.name ? -1 : 1; }), pl = UI.place || SID();
-    var m = modal('Opening stock (count once when you start)', '<div class="i2-top"><select class="in" id="op_pl">' + (ST.places || []).map(function(p){ return '<option value="' + E(p.id) + '"' + (p.id === pl ? ' selected' : '') + '>' + E(p.name) + '</option>'; }).join('') + '</select><span class="i2-mut">Type what is on the shelf (in the unit shown under each name) — it becomes the stock (in tests).</span></div>' +
-      '<table class="i2-tb"><tr><th class="l">Reagent</th><th>Stock now (tests)</th><th>On shelf</th><th>= tests</th></tr>' + R.map(function(r){ return '<tr data-r="' + r.id + '"><td class="l">' + E(r.name) + '<span class="k">count in ' + E(pl_(uWord(r), 2)) + ' · ' + E(uLabel(r)) + '</span></td><td class="now">' + R1(stockAt(pl, r.id)) + '</td><td><input type="number" min="0" step="any"></td><td class="eq"></td></tr>'; }).join('') + '</table>',
-      '<button class="btn ghost" data-x>Cancel</button><button class="btn" id="op_ok">Save opening stock</button>', true);
-    var sel = m.querySelector('#op_pl');
-    sel.onchange = function(){ pl = sel.value; m.querySelectorAll('tr[data-r]').forEach(function(tr){ tr.querySelector('.now').textContent = R1(stockAt(pl, tr.getAttribute('data-r'))); }); };
-    m.querySelectorAll('tr[data-r] input').forEach(function(i){ i.oninput = function(){ var r = rg(i.closest('tr').getAttribute('data-r')); i.closest('tr').querySelector('.eq').textContent = i.value === '' ? '' : R1(N(i.value) * ut(r)); }; });
-    m.querySelector('#op_ok').onclick = function(){ var n = 0;
-      var L = []; m.querySelectorAll('tr[data-r]').forEach(function(tr){ var v = tr.querySelector('input').value; if(v === '') return; var r = rg(tr.getAttribute('data-r')), want = N(v) * ut(r), diff = want - stockAt(pl, r.id); if(diff) L.push({id:uid('OP'), place:pl, rid:r.id, qty:Math.round(diff * 100) / 100, type:'opening'}); });
-      closeM(true); L.forEach(function(x){ save('adjust', x); n++; }); toast2(n ? 'Opening stock saved for ' + n + ' reagents' : 'Nothing changed'); };
-  }
-
-  /* ================= TESTS (test → reagents · packages · names) ================= */
-  function pTestList(b){
-    var M = me(), T = ST.tests.filter(function(t){ return !UI.dept || t.dept === UI.dept; }).sort(function(a, b){ return a.name < b.name ? -1 : 1; });
-    b.innerHTML = '<div class="i2-top">' + deptSel('i2Dept') + (M.admin || M.all ? '<button class="btn" id="i2AddT">+ Add test</button>' : '') + '<span class="i2-mut">Each test says which reagent(s) it uses. One test done takes the “per test” amount from EACH of its reagents. A package (e.g. Lipid profile) lists its tests.</span></div>' +
-      '<div class="i2-c" style="padding:0"><div class="i2-tw"><table class="i2-tb"><tr><th class="l">Test</th><th>Department</th><th class="l">Uses</th><th class="l">Other names in lab reports</th></tr>' +
-      (T.length ? T.map(function(t){ return '<tr data-ed="' + t.id + '" style="cursor:pointer"><td class="l"><b>' + E(t.name) + '</b>' + ((t.children || []).length ? ' <span class="i2-p p-b">package</span>' : '') + '</td><td>' + E(t.dept) + '</td><td class="l">' +
-        (t.reagents || []).map(function(x){ var r = rg(x.rid); return E(r ? r.name : '?') + (N(x.per) !== 1 ? ' ×' + x.per : ''); }).concat((t.children || []).map(function(c){ var ct = ST.tests.filter(function(z){ return z.id === c; })[0]; return '<i>' + E(ct ? ct.name : '?') + '</i>'; })).join(' + ') + '</td><td class="l i2-mut">' + E(String(t.aliases || '').split('|').filter(String).join(', ')) + '</td></tr>'; }).join('')
-        : '<tr><td colspan="4" class="i2-mut">No tests yet. Add a test and pick its reagent(s).</td></tr>') + '</table></div></div>';
-    bindTop(b, pTestList);
-    var a = $id('i2AddT'); if(a) a.onclick = function(){ testPopup(); };
-    if(M.admin || M.all) b.querySelectorAll('[data-ed]').forEach(function(tr){ tr.onclick = function(){ testPopup(JSON.parse(JSON.stringify(ST.tests.filter(function(t){ return t.id === tr.getAttribute('data-ed'); })[0]))); }; });
-  }
-  function testPopup(pre){
-    var d = pre || {id:uid('TS'), name:'', dept:UI.dept || '', reagents:[{rid:'', per:1}], children:[], aliases:'', active:'yes'};
-    if(!d.reagents || !d.reagents.length) d.reagents = [{rid:'', per:1}];
-    var R = ST.reagents.slice().sort(function(a, b){ return a.name < b.name ? -1 : 1; }), T = ST.tests.filter(function(t){ return t.id !== d.id; }).sort(function(a, b){ return a.name < b.name ? -1 : 1; });
-    var m = modal(pre ? 'Edit test' : 'Add test',
-      '<div class="i2-g3"><div class="i2-f"><label>Test name</label><input class="in" id="t_name" value="' + E(d.name) + '" placeholder="e.g. Creatinine"></div><div class="i2-f"><label>Department</label><input class="in" id="t_dept" list="t_dl" value="' + E(d.dept) + '"><datalist id="t_dl">' + depts().map(function(x){ return '<option value="' + E(x) + '">'; }).join('') + '</datalist></div>' +
-      '<div class="i2-f"><label>Other names in lab reports (comma)</label><input class="in" id="t_al" value="' + E(String(d.aliases || '').split('|').filter(String).join(', ')) + '" placeholder="S.CREATININE, CREAT"></div></div>' +
-      '<div class="i2-f"><label>Reagents used by ONE test</label><div id="t_rg"></div><button class="btn ghost sm" id="t_addr" style="align-self:flex-start">+ Add reagent (2 reagents for one test)</button></div>' +
-      '<div class="i2-f"><label>Package — tests inside it (leave empty for a normal test)</label><select class="in" id="t_ch" multiple size="5">' + T.map(function(t){ return '<option value="' + E(t.id) + '"' + ((d.children || []).indexOf(t.id) >= 0 ? ' selected' : '') + '>' + E(t.name) + '</option>'; }).join('') + '</select><span class="i2-mut">Hold Ctrl to pick several.</span></div>',
-      (pre ? '<button class="btn ghost" id="t_del" style="margin-right:auto">Remove</button>' : '') + '<button class="btn ghost" data-x>Cancel</button><button class="btn" id="t_ok">Save test</button>', true);
-    function draw(){
-      m.querySelector('#t_rg').innerHTML = d.reagents.map(function(x, i){ return '<div style="display:flex;gap:8px;margin-bottom:6px;align-items:center"><select class="in" data-i="' + i + '" data-f="rid" style="flex:1"><option value="">Pick reagent…</option>' + R.map(function(r){ return '<option value="' + E(r.id) + '"' + (r.id === x.rid ? ' selected' : '') + '>' + E(r.name) + '</option>'; }).join('') + '</select><span class="i2-mut">per test</span><input class="in" type="number" step="any" min="0" data-i="' + i + '" data-f="per" value="' + E(x.per) + '" style="width:80px"><button class="i2-x" data-rm="' + i + '">✕</button></div>'; }).join('');
-      m.querySelectorAll('#t_rg [data-f]').forEach(function(el){ el.onchange = function(){ d.reagents[+el.getAttribute('data-i')][el.getAttribute('data-f')] = el.getAttribute('data-f') === 'per' ? N(el.value) : el.value; }; });
-      m.querySelectorAll('#t_rg [data-rm]').forEach(function(el){ el.onclick = function(){ d.reagents.splice(+el.getAttribute('data-rm'), 1); draw(); }; });
-    }
-    draw();
-    m.querySelector('#t_addr').onclick = function(){ d.reagents.push({rid:'', per:1}); draw(); };
-    m.querySelector('#t_ok').onclick = function(){
-      d.name = m.querySelector('#t_name').value.trim(); d.dept = m.querySelector('#t_dept').value.trim();
-      d.aliases = m.querySelector('#t_al').value.split(',').map(function(s){ return s.trim(); }).filter(String).join('|');
-      d.children = [].slice.call(m.querySelector('#t_ch').selectedOptions).map(function(o){ return o.value; });
-      d.reagents = d.reagents.filter(function(x){ return x.rid; }).map(function(x){ return {rid:x.rid, per:N(x.per) || 1}; });
-      if(!d.name){ toast2('Type the test name.', true); return; }
-      if(!d.reagents.length && !d.children.length){ toast2('Pick at least one reagent (or the tests of the package).', true); return; }
-      var c = JSON.parse(JSON.stringify(d)); closeM(true); save('test', c, function(){ UI.tab = 'testlist'; render(); testPopup(c); }); toast2('Test saved');
-    };
-    var del = m.querySelector('#t_del'); if(del) del.onclick = function(){ var c = JSON.parse(JSON.stringify(d)); c.active = 'no'; closeM(true); save('test', c); toast2('Test removed'); };
-  }
-
-  /* ================= REQUESTS (v496): branch → QC → Udhana / vendor → branch ================= */
-  var RQ = {flt:'open', dec:{}, open:{}};
-  function reqTile(){
-    var M = me(), R = ST.requests || [];
-    if(M.qc){ var w = R.filter(function(r){ return r.status === 'new' || r.status === 'seen'; }), u = w.filter(function(r){ return r.urgency === 'urgent'; }).length;
-      return '<button class="i2-t ' + (u ? 'red' : 'amb') + '" data-go="requests"><div class="k">Branch requests</div><div class="v">' + w.length + '</div><div class="s">' + u + ' urgent · waiting for QC</div></button>'; }
-    var mine = R.filter(function(r){ return r.place === M.branch && r.status !== 'done' && r.status !== 'rejected'; });
-    return '<button class="i2-t blu" data-go="requests"><div class="k">My requests</div><div class="v">' + mine.length + '</div><div class="s">open · see every update</div></button>';
-  }
-  function stLabel(r){ return {new:'<span class="i2-p p-a">Waiting for QC</span>', seen:'<span class="i2-p p-a">Seen by QC</span>', decided:'<span class="i2-p p-b">In progress</span>', done:'<span class="i2-p p-g">Done</span>', rejected:'<span class="i2-p p-n">Rejected</span>'}[r.status] || ''; }
-  function reqParts(r){ return {tr:ST.transfers.filter(function(t){ return t.req === r.id; }), po:ST.orders.filter(function(o){ return o.req === r.id; })}; }
-  function timeline(r){
-    var P = reqParts(r), M = me(), act = '';
-    P.tr.forEach(function(t){ if(t.status === 'sent' && (t.to === M.branch || M.all)) act += '<div class="i2-ev now"><b>Waiting: ✓ Received — ' + E(linesTxt(t.lines)) + ' (from ' + E(pname(t.from)) + ')</b><button class="btn sm" data-rt="' + E(t.id) + '" style="margin-top:4px">✓ Received</button></div>';
-      else if(t.status === 'packing') act += '<div class="i2-ev wait"><b>' + E(pname(t.from)) + ' is packing — ' + E(linesTxt(t.lines)) + '</b></div>'; });
-    P.po.forEach(function(o){ if(o.status !== 'received') act += '<div class="i2-ev wait"><b>' + E(linesTxt(o.lines)) + ' from ' + E(o.vendor || 'vendor') + '</b><small>' + (o.expected ? 'expected ' + dmy(o.expected) + ' · ' : '') + 'arrives at ' + E(pname(o.deliverTo)) + '</small>' +
-      ((o.deliverTo === M.branch || M.qc || M.admin) ? '<button class="btn ghost sm" data-ro="' + E(o.id) + '" style="margin-top:4px">✓ Received from vendor</button>' : '') + '</div>'; });
-    return '<div class="i2-tl">' + (r.events || []).map(function(e){ return '<div class="i2-ev"><b>' + E(e.text) + '</b><small>' + E(String(e.at).slice(5).replace(/^(\d\d)-(\d\d)/, function(_, m, d){ return (+d) + '/' + (+m); })) + ' · ' + E(e.by || '') + '</small></div>'; }).join('') + act + '</div>';
-  }
-  function decTable(r){
-    var D = RQ.dec[r.id];
-    if(!D){ D = RQ.dec[r.id] = {lines:r.lines.map(function(l){ var g = rg(l.rid), have = stockAt(SID(), l.rid); var st = g && have >= N(l.packs) * ut(g); return {rid:l.rid, asked:N(l.packs), packs:st || !g ? N(l.packs) : Math.ceil(N(l.packs) / per(g)), how:st ? 'store' : 'buy'}; }), vendor:'', deliverTo:r.place, expected:addDays(today(), 2)}; }
-    var anyBuy = D.lines.some(function(l){ return l.how === 'buy'; });
-    return '<div class="i2-tw"><table class="i2-tb"><tr><th class="l">Reagent</th><th>Asked</th><th>Branch has</th><th>' + E(pname(SID())) + ' has</th><th>How</th><th>Quantity</th></tr>' +
-      D.lines.map(function(l, i){ var g = rg(l.rid), bh = stockAt(r.place, l.rid), sh = stockAt(SID(), l.rid);
-        return '<tr><td class="l"><b>' + E(g ? g.name : l.rid) + '</b><span class="k">' + (g ? E(uLabel(g)) : '') + '</span></td><td>' + l.asked + (g ? ' ' + pl_(uWord(g), l.asked) : '') + '</td><td class="c-' + (g ? level(r.place, g, bh) : 'w') + '">' + R1(bh) + '</td><td class="' + (g && sh < l.asked * ut(g) ? 'c-r' : '') + '">' + (g ? (packsTxt(g, sh) || R1(sh) + ' tests') : '') + '</td>' +
-          '<td><div class="i2-seg i2-how" data-r="' + r.id + '" data-i="' + i + '"><span data-h="store"' + (l.how === 'store' ? ' class="on g"' : '') + '>From ' + E(pname(SID()).split(' ')[0]) + '</span><span data-h="buy"' + (l.how === 'buy' ? ' class="on p"' : '') + '>Buy</span></div></td>' +
-          '<td><input type="number" min="0" data-keep="1" data-dp="' + r.id + '|' + i + '" value="' + l.packs + '"><span class="k">' + (g ? pl_(l.how === 'buy' ? packWord(g) : uWord(g), 2) : '') + '</span></td></tr>'; }).join('') +
-      (anyBuy ? '<tr><td class="l" colspan="6" style="background:#f8f3fe"><span class="i2-p" style="background:#7b2cbf;color:#fff">Buy</span> Vendor <input class="in" style="width:170px;text-align:left" data-keep="1" list="i2VL" data-dv="' + r.id + '|vendor" value="' + E(D.vendor) + '" placeholder="type or pick"><datalist id="i2VL">' + ST.vendors.map(function(v){ return '<option value="' + E(v.name) + '">'; }).join('') + '</datalist>' +
-        ' · deliver to <select class="in" data-nocombo data-dv="' + r.id + '|deliverTo" style="width:auto"><option value="' + E(r.place) + '"' + (D.deliverTo === r.place ? ' selected' : '') + '>' + E(pname(r.place)) + ' (direct)</option><option value="' + E(SID()) + '"' + (D.deliverTo === SID() ? ' selected' : '') + '>' + E(pname(SID())) + ' (then Udhana sends)</option></select>' +
-        ' · expected <input class="in" type="date" style="width:150px" data-keep="1" data-dv="' + r.id + '|expected" value="' + E(D.expected) + '"></td></tr>' : '') +
-      '</table></div><div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px"><button class="btn ghost sm" data-rej="' + r.id + '">Reject…</button><button class="btn sm" data-dec="' + r.id + '">Confirm — send + order</button></div>';
-  }
-  function pRequests(b){
-    var M = me(), R = (ST.requests || []).slice().sort(function(a, c){ return (a.urgency === 'urgent' ? 0 : 1) - (c.urgency === 'urgent' ? 0 : 1) || (a.date < c.date ? 1 : -1); });
-    if(!M.qc) R = R.filter(function(r){ return r.place === M.branch; });
-    var F = {open:function(r){ return r.status === 'new' || r.status === 'seen' || r.status === 'decided'; }, wait:function(r){ return r.status === 'new' || r.status === 'seen'; }, done:function(r){ return r.status === 'done'; }, rej:function(r){ return r.status === 'rejected'; }};
-    var list = R.filter(F[RQ.flt] || F.open);
-    var pack = ST.transfers.filter(function(t){ return t.status === 'packing' && (M.qc || M.admin || t.from === M.branch); });
-    var cnt = function(k){ return R.filter(F[k]).length; };
-    b.innerHTML = '<div class="i2-top">' + (!M.qc || M.admin ? '<button class="btn" id="i2NewReq">+ Request stock</button>' : '') +
-      '<div class="i2-seg" id="i2RF">' + [['open','Open'],['wait','Waiting for QC'],['done','Done'],['rej','Rejected']].map(function(x){ return '<span data-f="' + x[0] + '"' + (RQ.flt === x[0] ? ' class="on"' : '') + '>' + x[1] + ' (' + cnt(x[0]) + ')</span>'; }).join('') + '</div>' +
-      '<span class="i2-mut">' + (M.qc ? 'QC: decide each item — from ' + E(pname(SID())) + ' stock or buy from a vendor.' : 'Every step QC and ' + E(pname(SID())) + ' take shows here.') + '</span></div>' +
-      (pack.length ? '<div class="i2-c"><h3>' + E(pname(SID())) + ' · to pack and send <span class="i2-p p-a">' + pack.length + '</span></h3>' + pack.map(function(t){ return '<div class="i2-li"><div class="m"><b>→ ' + E(pname(t.to)) + (t.req ? ' · ' + E(t.req) : '') + '</b><small>' + E(linesTxt(t.lines)) + '</small></div>' + (M.qc || M.admin || t.from === M.branch ? '<button class="btn sm" data-ps="' + E(t.id) + '">Packed &amp; sent</button>' : '') + '</div>'; }).join('') + '</div>' : '') +
-      (list.length ? list.map(function(r){
-        var head = '<h3>' + E(pname(r.place)) + ' · ' + E(r.id) + ' ' + stLabel(r) + (r.urgency === 'urgent' ? ' <span class="i2-p p-r">Urgent</span>' : '') + '<span class="i2-mut" style="font-weight:400">' + dmy(r.date) + ' · ' + E(r.by || '') + '</span></h3>' +
-          '<div class="i2-mut" style="margin:-4px 0 8px">' + E(linesTxt(r.lines)) + (r.note ? ' · “' + E(r.note) + '”' : '') + '</div>';
-        var body = (M.qc && (r.status === 'new' || r.status === 'seen')) ? decTable(r) : timeline(r);
-        if(M.qc && (r.status === 'new' || r.status === 'seen')) body += '<details style="margin-top:8px"><summary class="i2-mut" style="cursor:pointer">Updates</summary>' + timeline(r) + '</details>';
-        return '<div class="i2-c">' + head + body + '</div>'; }).join('')
-        : '<div class="i2-c i2-mut">' + (RQ.flt === 'open' ? (M.qc ? 'No open requests.' : 'No open requests. Tap “+ Request stock” when you need something.') : 'Nothing here.') + '</div>');
-    var nr = $id('i2NewReq'); if(nr) nr.onclick = function(){ reqPopup(); };
-    b.querySelectorAll('#i2RF span').forEach(function(x){ x.onclick = function(){ RQ.flt = x.getAttribute('data-f'); pRequests(b); }; });
-    bindRecv(b);
-    b.querySelectorAll('[data-ps]').forEach(function(x){ x.onclick = function(){ save('packSend', {id:x.getAttribute('data-ps')}); toast2('Sent — the branch is told'); }; });
-    b.querySelectorAll('.i2-how span').forEach(function(x){ x.onclick = function(){ var w = x.parentNode, D = RQ.dec[w.getAttribute('data-r')]; var L = D.lines[+w.getAttribute('data-i')], g = rg(L.rid), h = x.getAttribute('data-h'); if(L.how !== h && g) L.packs = h === 'buy' ? Math.ceil(L.asked / per(g)) : L.asked; L.how = h; pRequests(b); }; });
-    b.querySelectorAll('[data-dp]').forEach(function(x){ x.oninput = function(){ var p = x.getAttribute('data-dp').split('|'); RQ.dec[p[0]].lines[+p[1]].packs = N(x.value); }; });
-    b.querySelectorAll('[data-dv]').forEach(function(x){ x.oninput = x.onchange = function(){ var p = x.getAttribute('data-dv').split('|'); RQ.dec[p[0]][p[1]] = x.value; }; });
-    b.querySelectorAll('[data-rej]').forEach(function(x){ x.onclick = function(){ var id = x.getAttribute('data-rej');
-      var m = modal('Reject ' + id, '<div class="i2-f"><label>Short note for the branch</label><input class="in" id="rj_n" placeholder="e.g. use the kit sent on Monday"></div>', '<button class="btn ghost" data-x>Cancel</button><button class="btn" id="rj_ok">Reject</button>');
-      m.querySelector('#rj_ok').onclick = function(){ var n = m.querySelector('#rj_n').value.trim(); closeM(true); save('rejectRequest', {id:id, note:n}); toast2('Rejected — the branch is told'); }; }; });
-    b.querySelectorAll('[data-dec]').forEach(function(x){ x.onclick = function(){
-      var id = x.getAttribute('data-dec'), r = reqOf(id), D = RQ.dec[id];
-      var lines = D.lines.filter(function(l){ return N(l.packs) > 0; }).map(function(l){ var g = rg(l.rid), buy = l.how === 'buy'; return {rid:l.rid, packs:N(l.packs), tests:R1(N(l.packs) * (buy ? tpp(g) : ut(g))), how:l.how, rate:buy ? N(g.ratePerPack) : uRate(g), u:buy ? packWord(g) : uWord(g)}; });
-      if(!lines.length){ toast2('Every quantity is 0 — use Reject instead.', true); return; }
-      var buy = lines.filter(function(l){ return l.how === 'buy'; });
-      if(buy.length && !String(D.vendor || '').trim()){ toast2('Type the vendor for the items to buy.', true); return; }
-      var data = {id:id, trId:uid('TR'), poId:uid('PO'), lines:lines, buy:{vendor:String(D.vendor || '').trim(), deliverTo:D.deliverTo || r.place, expected:D.expected || ''},
-        trAmount:Math.round(lines.filter(function(l){ return l.how === 'store'; }).reduce(function(s, l){ return s + l.packs * l.rate; }, 0)),
-        poAmount:Math.round(buy.reduce(function(s, l){ return s + l.packs * l.rate * (1 + N(rg(l.rid).gst) / 100); }, 0))};
-      if(buy.length && !ST.vendors.some(function(v){ return v.name.toLowerCase() === data.buy.vendor.toLowerCase(); })) save('vendor', {id:uid('V'), name:data.buy.vendor, phone:'', active:'yes'});
-      delete RQ.dec[id]; save('decideRequest', data); toast2('Done — ' + pname(SID()) + ' / vendor / branch are told'); }; });
-    /* QC opened the list → the branch sees "Seen by QC" */
-    if(M.qc) R.forEach(function(r){ if(r.status === 'new' && !RQ.open[r.id]){ RQ.open[r.id] = 1; setTimeout(function(){ save('seenRequest', {id:r.id}); }, 400); } });
-  }
-  function reqPopup(pre){
-    var M = me(), pl = M.qc ? (UI.place && UI.place !== SID() ? UI.place : (branches()[0] || {}).id) : M.branch;
-    var R = ST.reagents.slice().sort(function(a, b){ return a.name < b.name ? -1 : 1; });
-    var d = pre || {id:uid('REQ-'), place:pl, urgency:'week', note:'', lines:[]};
-    if(!pre){ R.forEach(function(r){ var s = stockAt(pl, r.id); if(level(pl, r, s) === 'r'){ var n = needPacks(pl, r) || 1; d.lines.push({rid:r.id, packs:n}); } }); if(!d.lines.length) d.lines.push({rid:'', packs:1}); }
-    var m = modal('Request stock · ' + pname(d.place),
-      (M.qc ? '<div class="i2-f"><label>For branch</label><select class="in" data-nocombo id="rq_pl">' + branches().map(function(p){ return '<option value="' + E(p.id) + '"' + (p.id === d.place ? ' selected' : '') + '>' + E(p.name) + '</option>'; }).join('') + '</select></div>' : '') +
-      '<table class="i2-tb"><tr><th class="l">Reagent</th><th>Have</th><th>Ask</th><th>= tests</th><th></th></tr><tbody id="rq_lines"></tbody></table>' +
-      '<button class="btn ghost sm" id="rq_add" style="margin-top:8px">+ Add reagent</button><div class="i2-mut" style="margin-top:4px">Below-minimum items are filled in for you.</div>' +
-      '<div class="i2-f" style="margin-top:10px"><label>Note (optional)</label><input class="in" id="rq_note" value="' + E(d.note) + '" placeholder="e.g. camp on Saturday"></div>' +
-      '<div class="i2-f"><label>How soon</label><div class="i2-seg" id="rq_u"><span data-u="urgent"' + (d.urgency === 'urgent' ? ' class="on"' : '') + '>Urgent (today)</span><span data-u="week"' + (d.urgency !== 'urgent' ? ' class="on"' : '') + '>This week</span></div></div>',
-      '<button class="btn ghost" data-x>Cancel</button><button class="btn" id="rq_ok">Send request to QC</button>', true);
-    function draw(){
-      m.querySelector('#rq_lines').innerHTML = d.lines.map(function(l, i){ var g = rg(l.rid), s = g ? stockAt(d.place, g.id) : 0;
-        return '<tr><td class="l"><select class="in" data-i="' + i + '"><option value="">Pick reagent…</option>' + R.map(function(r){ return '<option value="' + E(r.id) + '"' + (r.id === l.rid ? ' selected' : '') + '>' + E(r.name) + '</option>'; }).join('') + '</select></td>' +
-          '<td class="' + (g ? 'c-' + level(d.place, g, s) : '') + '">' + (g ? R1(s) + (packsTxt(g, s) ? '<span class="k">' + E(packsTxt(g, s)) + '</span>' : '') : '') + '</td><td><input type="number" min="0" data-q="' + i + '" value="' + E(l.packs) + '"><span class="k">' + (g ? E(pl_(uWord(g), 2)) : '') + '</span></td><td id="rq_t' + i + '">' + (g ? R1(N(l.packs) * ut(g)) : '') + (g ? '<span class="k">' + E(uLabel(g)) + '</span>' : '') + '</td><td><button class="i2-x" data-rm="' + i + '">✕</button></td></tr>'; }).join('');
-      m.querySelectorAll('#rq_lines select').forEach(function(el){ el.onchange = function(){ d.lines[+el.getAttribute('data-i')].rid = el.value; setTimeout(draw, 0); }; });
-      m.querySelectorAll('#rq_lines [data-q]').forEach(function(el){ el.oninput = function(){ var i = +el.getAttribute('data-q'), g = rg(d.lines[i].rid); d.lines[i].packs = el.value; var c = m.querySelector('#rq_t' + i); if(c && c.firstChild) c.firstChild.textContent = g ? R1(N(el.value) * ut(g)) : ''; }; });
-      m.querySelectorAll('#rq_lines [data-rm]').forEach(function(el){ el.onclick = function(){ d.lines.splice(+el.getAttribute('data-rm'), 1); if(!d.lines.length) d.lines.push({rid:'', packs:1}); draw(); }; });
-    }
-    draw();
-    var ps = m.querySelector('#rq_pl'); if(ps) ps.onchange = function(){ d.place = ps.value; draw(); };
-    m.querySelector('#rq_add').onclick = function(){ d.lines.push({rid:'', packs:1}); draw(); };
-    m.querySelectorAll('#rq_u span').forEach(function(x){ x.onclick = function(){ d.urgency = x.getAttribute('data-u'); m.querySelectorAll('#rq_u span').forEach(function(z){ z.classList.toggle('on', z === x); }); }; });
-    m.querySelector('#rq_ok').onclick = function(){
-      d.note = m.querySelector('#rq_note').value.trim();
-      var lines = d.lines.filter(function(l){ return l.rid && N(l.packs) > 0; }).map(function(l){ var g = rg(l.rid); return {rid:l.rid, packs:N(l.packs), tests:R1(N(l.packs) * ut(g)), u:uWord(g)}; });
-      if(!lines.length){ toast2('Add at least one reagent with a quantity.', true); return; }
-      var big = lines.filter(function(l){ return tooMuch(d.place, rg(l.rid), l.tests); });
-      if(big.length && !d._ok){ var bl = big[0], bg = rg(bl.rid);
-        var w = m.querySelector('#rq_warn') || m.querySelector('.i2-mb').appendChild(document.createElement('div')); w.id = 'rq_warn'; w.className = 'msg error'; w.style.marginTop = '10px';
-        w.innerHTML = '⚠ ' + E(bg.name) + ': ' + bl.packs + ' ' + E(pl_(uWord(bg), bl.packs)) + ' = ' + bl.tests + ' tests — more than 3 months of use. Did you mean ' + E(pl_(uWord(bg), 2)) + ' (not ml)? Tap “Send request to QC” again to send anyway.';
-        d._ok = 1; return; }
-      var data = {id:d.id, place:d.place, urgency:d.urgency, note:d.note, lines:lines}, keep = JSON.parse(JSON.stringify(d));
-      closeM(true); UI.tab = 'requests'; RQ.flt = 'open';
-      save('request', data, function(){ reqPopup(keep); }); toast2('Request sent to QC');
-    };
-  }
-
-  /* ---------------- Dashboard notice (branch: updates on my requests · QC: waiting requests · Udhana: to pack) ---------------- */
+  /* ---------------- Dashboard notice ---------------- */
   function notice(){
     try{
-      var dash = $id('page-dashboard'); if(!dash || dash.classList.contains('hidden') || !ST || !S.user) return;
-      var M = me(), R = ST.requests || [], items = [];
-      if(M.qc){ var w = R.filter(function(r){ return r.status === 'new' || r.status === 'seen'; }); if(w.length) items.push({t:w.length + ' stock request' + (w.length > 1 ? 's' : '') + ' waiting for QC', s:w.slice(0, 3).map(function(r){ return pname(r.place) + (r.urgency === 'urgent' ? ' (urgent)' : ''); }).join(' · '), red:w.some(function(r){ return r.urgency === 'urgent'; })}); }
-      var pk = ST.transfers.filter(function(t){ return t.status === 'packing' && (t.from === M.branch || M.qc); }); if(pk.length && (M.store || M.qc)) items.push({t:pk.length + ' parcel' + (pk.length > 1 ? 's' : '') + ' to pack and send from ' + pname(SID()), s:pk.slice(0, 3).map(function(t){ return '→ ' + pname(t.to); }).join(' · ')});
-      R.filter(function(r){ return r.place === M.branch && r.status !== 'done' && r.status !== 'rejected'; }).concat(R.filter(function(r){ return r.place === M.branch && (r.status === 'done' || r.status === 'rejected') && r.events && r.events.length && String(r.events[r.events.length - 1].at).slice(0, 10) >= addDays(today(), -1); }))
-        .slice(0, 3).forEach(function(r){ var e = (r.events || [])[r.events.length - 1] || {}; var wait = ST.transfers.some(function(t){ return t.req === r.id && t.status === 'sent'; }); items.push({t:r.id + ': ' + (e.text || ''), s:(wait ? 'Tap ✓ Received when it arrives · ' : '') + String(e.at || '').slice(11) + ' ' + (e.by || ''), red:wait}); });
+      var dash = $id('page-dashboard'); if(!dash || dash.classList.contains('hidden') || !ST || !(window.S && S.user)) return;
+      var Mx = me(), R = ST.requests || [], items = [], n;
+      if(Mx.boss){
+        if((n = R.filter(function(r){ return r.status === 'requested'; })).length) items.push({t:n.length + ' request' + (n.length > 1 ? 's' : '') + ' to approve', s:n.slice(0, 3).map(function(r){ return r.branch + (r.urgency === 'urgent' ? ' (urgent)' : '') + (r.needBy ? ' · by ' + fd(r.needBy) : ''); }).join(' · '), red:n.some(function(r){ return r.urgency === 'urgent'; }), tab:'requested'});
+        if((n = R.filter(function(r){ return r.status === 'approved'; })).length) items.push({t:n.length + ' approved — to order', s:n.slice(0, 3).map(function(r){ return r.id + ' ' + r.branch; }).join(' · '), tab:'approved'});
+        if(Mx.ea && (n = R.filter(function(r){ return r.status === 'billed'; })).length) items.push({t:n.length + ' bill' + (n.length > 1 ? 's' : '') + ' to check', s:n.slice(0, 3).map(function(r){ return r.id + ' ' + r.branch; }).join(' · '), tab:'billed'});
+      } else {
+        if((n = R.filter(function(r){ return r.status === 'ordered' && r.branch === Mx.branch; })).length) items.push({t:n.length + ' order' + (n.length > 1 ? 's' : '') + ' coming — tap ✓ Received + upload bill when it arrives', s:n.slice(0, 3).map(function(r){ return r.id + ' · ' + r.vendorName; }).join(' · '), red:false, tab:'open'});
+        if((n = R.filter(function(r){ return r.status === 'received' && r.branch === Mx.branch; })).length) items.push({t:'EA sent ' + n.length + ' bill' + (n.length > 1 ? 's' : '') + ' back — please fix', s:n.map(function(r){ return r.id; }).join(' · '), red:true, tab:'open'});
+      }
       var box = $id('i2Note');
       if(!items.length){ if(box) box.remove(); return; }
-      var html = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b>🔔 Inventory</b><a href="javascript:void(0)" id="i2NoteGo" style="color:#DA1017;font-weight:700;font-size:13px">Open requests →</a></div>' +
-        items.map(function(x){ return '<div style="padding:6px 0;border-top:1px solid #f3dca0"><b style="color:' + (x.red ? '#c40d14' : 'inherit') + '">' + E(x.t) + '</b><div style="font-size:12px;color:#6b7280">' + E(x.s) + '</div></div>'; }).join('');
+      var html = '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><b>📦 Inventory</b><a href="javascript:void(0)" data-i3go="' + items[0].tab + '" style="color:#DA1017;font-weight:700;font-size:13px">Open →</a></div>' +
+        items.map(function(x){ return '<div data-i3go="' + x.tab + '" style="cursor:pointer;padding:6px 0;border-top:1px solid #f3dca0"><b style="color:' + (x.red ? '#c40d14' : 'inherit') + '">' + E(x.t) + '</b><div style="font-size:12px;color:#6b7280">' + E(x.s) + '</div></div>'; }).join('');
       if(!box){ box = document.createElement('div'); box.id = 'i2Note'; box.style.cssText = 'background:#fff8e6;border:1px solid #f3dca0;border-radius:14px;padding:10px 14px;margin:0 0 14px'; var ph = dash.querySelector('.page-head'); if(ph && ph.nextSibling) dash.insertBefore(box, ph.nextSibling); else dash.insertBefore(box, dash.firstChild); }
-      if(box.getAttribute('data-h') !== html){ box.innerHTML = html; box.setAttribute('data-h', html); }
-      var g = $id('i2NoteGo'); if(g) g.onclick = function(){ UI.tab = 'requests'; RQ.flt = 'open'; if(typeof go === 'function') go('inventory'); };
+      if(box.getAttribute('data-h') !== html){ box.innerHTML = html; box.setAttribute('data-h', html); box.querySelectorAll('[data-i3go]').forEach(function(x){ x.onclick = function(){ UI.tab = x.getAttribute('data-i3go'); if(typeof go === 'function') go('inventory'); }; }); }
     }catch(e){}
   }
+  try{ var st = document.createElement('style'); st.textContent = '@media(max-width:620px){table.i3t{display:table!important;width:100%!important}table.i3t tbody{display:table-row-group!important}table.i3t tr{display:table-row!important;border:0!important;margin:0!important;padding:0!important;border-radius:0!important}table.i3t td,table.i3t th{display:table-cell!important;text-align:left!important;padding:6px 4px!important;width:auto!important;font-size:13px}table.i3t td:before{content:none!important}}'; document.head.appendChild(st); }catch(e){}
+
+  /* ---------------- v553: every inventory step in My Tasks (who raised it · branch · items) ----------------
+     Added to the task list the MIS already loads (action 'tk' op 'all', own list only). Due = "Needed by" date;
+     no date = no TAT (never late). Urgent = red row + High tag. Tap → this request opens here.            */
+  function invTasks(){
+    if(!ST || !ST.requests) return [];
+    var Mx = me(), out = [], t0 = today();
+    ST.requests.forEach(function(r){
+      var who = 'Raised by ' + (r.byId === Mx.empId ? 'you' : r.byName) + ' · ' + r.branch + ' · ' + r.items.map(function(i){ return i.name + ' ×' + want(i); }).slice(0, 3).join(', ') + (r.items.length > 3 ? ' +' + (r.items.length - 3) : '');
+      var add = function(step, title, sub, info){
+        out.push({k:'inv|' + r.id + '|' + step + (r.urgency === 'urgent' ? '|u' : ''), app:'inv', src:'app', type:step, ref:r.id, title:title, sub:sub + (r.needBy ? ' · needed by ' + fd(r.needBy) : ' · no date'),
+          due:r.needBy || '', overdue:!info && !!r.needBy && r.needBy < t0, priority:r.urgency === 'urgent' ? 'High' : '', status:'pending', createdAt:r.at, byName:r.byName}); };
+      var mine = r.byId === Mx.empId || (!Mx.boss && r.branch === Mx.branch);
+      if(Mx.boss && r.status === 'requested') add('approve', 'Approve stock request ' + r.id, who);
+      if(Mx.boss && r.status === 'approved') add('order', 'Place order ' + r.id, who + ' · approved by ' + (r.approvedBy || ''));
+      if(Mx.ea && r.status === 'billed') add('bill', 'Check bill ' + r.id + (r.billAmt ? ' · ' + rs(r.billAmt) : ''), who + ' · received ' + fd(r.receivedAt));
+      if(mine && r.status === 'ordered') add('receive', 'Receive order ' + r.id + ' + upload bill', who + ' · ' + (r.vendorName || '') + (r.expected ? ' · expected ' + fd(r.expected) : ''));
+      if(mine && r.status === 'received'){ var sb = (r.events || []).filter(function(e){ return /sent back/i.test(e.text); }).pop(); add('fixbill', 'Fix bill ' + r.id, 'EA: ' + (sb ? sb.text.replace(/^Bill sent back to branch — /, '') : 'bill sent back')); }
+      if(r.byId === Mx.empId && r.status === 'requested' && !Mx.boss) add('waiting', r.id + ' waiting for approval', who + ' · info only', true);
+    });
+    return out;
+  }
+  function addInv(j){
+    var L = invTasks(); j.items = (j.items || []).filter(function(x){ return String(x.k || '').indexOf('inv|') !== 0; }).concat(L);
+    j.apps = j.apps || []; if(!j.apps.some(function(a){ return a.id === 'inv'; })) j.apps.push({id:'inv', name:'Inventory', color:'#7A3FE0'});
+    return j;
+  }
+  (function(){
+    var f1 = window.fetch; if(!f1 || f1.__inv3) return;
+    var w = function(u, o){
+      var b = null; try{ if(o && typeof o.body === 'string' && o.body.indexOf('"tk"') >= 0) b = JSON.parse(o.body); }catch(e){ b = null; }
+      if(!b || b.action !== 'tk' || b.op !== 'all' || b.who || !(window.S && S.user)) return f1.apply(this, arguments);
+      if(!ST) ST = lsGet();
+      var need = ST ? Promise.resolve() : api('state').then(function(r){ if(r && r.ok){ ST = r; lsPut(); } });
+      if(ST && !loading) refresh();   /* fresh inventory for the next paint */
+      var self = this, args = arguments;
+      return Promise.all([f1.apply(self, args), need.catch(function(){})]).then(function(a){ var res = a[0];
+        return res.clone().text().then(function(t){ try{ var j = JSON.parse(t); if(j && j.ok && j.mine !== false && j.items){ addInv(j); return new Response(JSON.stringify(j), {status:200, headers:{'Content-Type':'application/json'}}); } }catch(e){} return res; }, function(){ return res; }); });
+    };
+    w.__inv3 = 1; window.fetch = w;
+  })();
+  document.addEventListener('click', function(e){
+    var b = e.target && e.target.closest && e.target.closest('[data-k^="inv|"]'); if(!b) return;
+    var id = String(b.getAttribute('data-k')).split('|')[1]; e.preventDefault(); e.stopImmediatePropagation();
+    if(typeof go === 'function') go('inventory'); setTimeout(function(){ if(ST && ST.requests.some(function(r){ return r.id === id; })) openReq(id); }, 150);
+  }, true);
+  try{ var st2 = document.createElement('style'); st2.textContent = '.tk-row:has([data-k^="inv|"][data-k$="|u"]){background:#FDECEC!important;box-shadow:inset 4px 0 0 #C40D14}'; document.head.appendChild(st2); }catch(e){}
   var lastBg = 0;
   setInterval(function(){
     if(!(window.S && S.user)) return;
-    if(!ST){ ST = lsGet(SK, null); IDX = null; if(ST){ ['requests','transfers','orders','uploads','audits','vendors','reagents','tests','moves'].forEach(function(k){ ST[k] = ST[k] || []; }); } }
+    if(!ST) ST = lsGet();
     var dashOn = $id('page-dashboard') && !$id('page-dashboard').classList.contains('hidden');
-    if(dashOn && Date.now() - lastBg > 180000 && !Q.length && !loading){ lastBg = Date.now(); refresh(false); }
+    if(dashOn && Date.now() - lastBg > 180000 && !loading){ lastBg = Date.now(); refresh(); }
     notice();
   }, 5000);
 
   /* ---------------- start ---------------- */
   window.renderInventory = function(){
-    if(!ST){ ST = lsGet(SK, null); IDX = null; }
-    if(ST) ['requests','transfers','orders','uploads','audits','vendors','reagents','tests','moves'].forEach(function(k){ ST[k] = ST[k] || []; });
-    Q = lsGet(QK, []);
-    render();
-    if(Q.length) pump(); else refresh(false);
+    if(!ST) ST = lsGet();
+    if(ST){ ST.requests = ST.requests || []; ST.vendors = ST.vendors || []; paint(); }
+    else{ var v = $id('page-inventory'); if(v) v.innerHTML = '<div class="card" style="padding:18px;color:#888">Loading inventory…</div>'; }
+    refresh();
   };
-  window.inv2Debug = function(){ return {state:ST, queue:Q}; };
+  window.inv3Debug = function(){ return ST; };
+  try{ localStorage.removeItem('inv2_state_v1'); localStorage.removeItem('inv2_q_v1'); }catch(e){}   /* old inventory copy on the phone */
 })();
-
 
 /* ==== combo.js ============================================================ */
 /* Nakoda MIS — turns every <select> into a typeable combo box that still looks
